@@ -1,35 +1,50 @@
+```
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>私の推し活貯金箱</title>
   <style>
     :root {
+      /* 推しカラー（要所1割のみに使用） */
       --theme: #ec4899;
       --theme-dark: #be185d;
-      --theme-soft: rgba(236, 72, 153, 0.13);
-      --theme-softer: rgba(236, 72, 153, 0.06);
-      --theme-border: rgba(236, 72, 153, 0.30);
-      --bg-outer: #e2e8f0;
-      --bg-app: #f8fafc;
+      --theme-soft: rgba(236, 72, 153, 0.10);
+      --theme-softer: rgba(236, 72, 153, 0.05);
+      --theme-border: rgba(236, 72, 153, 0.25);
+
+      /* 無彩色ベース（9割） */
+      --bg-outer: #e5e7eb;
+      --bg-app: #f6f7f9;
       --bg-card: #ffffff;
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --text-muted: #94a3b8;
-      --border: #e2e8f0;
+      --bg-subtle: #f1f3f6;
+      --text-main: #111827;
+      --text-sub: #6b7280;
+      --text-muted: #9ca3af;
+      --border: #e8ebf0;
+
+      /* セマンティックカラー（控えめ・洗練） */
       --danger: #e11d48;
-      --danger-soft: #ffe4e6;
+      --danger-soft: #fff1f2;
+      --danger-border: rgba(225, 29, 72, 0.24);
       --sky: #0284c7;
-      --sky-soft: #e0f2fe;
+      --sky-soft: #f0f9ff;
       --indigo: #4f46e5;
-      --indigo-soft: #e0e7ff;
+      --indigo-soft: #eef2ff;
       --amber: #d97706;
-      --amber-soft: #fef3c7;
+      --amber-soft: #fffbeb;
       --emerald: #059669;
-      --emerald-soft: #d1fae5;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
-      --radius-lg: 20px;
+      --emerald-soft: #ecfdf5;
+
+      /* シャドウ・角丸 */
+      --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-sm: 0 4px 14px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 10px 28px rgba(17, 24, 39, 0.08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
     * {
@@ -43,8 +58,9 @@
       background-color: var(--bg-outer);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
-      line-height: 1.45;
+      line-height: 1.5;
       min-height: 100%;
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input, select, textarea {
@@ -57,10 +73,11 @@
       background: none;
       padding: 0;
       color: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
     button:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .hidden {
@@ -77,99 +94,27 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
-      padding-bottom: 84px;
+      box-shadow: 0 0 48px rgba(17, 24, 39, 0.08);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* Header */
-    .app-header {
+    /* Top Sticky Switcher Bar (No redundant app header) */
+    .switcher-wrap {
       position: sticky;
       top: 0;
       z-index: 35;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: rgba(246, 247, 249, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(232, 235, 240, 0.75);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
     }
 
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .header-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: var(--theme);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-      box-shadow: 0 3px 10px var(--theme-border);
-    }
-
-    .header-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .header-titles {
-      min-width: 0;
-    }
-
-    .header-title {
-      font-size: 14px;
-      font-weight: 900;
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-sub {
-      font-size: 11px;
-      color: var(--text-sub);
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .btn-primary-pill {
-      background: var(--theme);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 8px 13px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      box-shadow: 0 4px 12px var(--theme-border);
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    /* Switcher Bar */
     .switcher-bar {
       display: flex;
       align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding: 10px 14px 4px;
       scrollbar-width: none;
     }
     .switcher-bar::-webkit-scrollbar {
@@ -179,34 +124,37 @@
     .switcher-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px 5px 7px;
+      gap: 7px;
+      padding: 5px 13px 5px 6px;
       border-radius: 999px;
-      background: #ffffff;
-      border: 2px solid var(--border);
-      font-size: 11px;
-      font-weight: 800;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-sub);
       white-space: nowrap;
       flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
     }
 
     .switcher-pill.active {
       color: #ffffff;
       border-color: transparent;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 12px var(--theme-border);
     }
 
     .switcher-avatar {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11px;
+      font-weight: 800;
       overflow: hidden;
-      background: #f1f5f9;
+      background: var(--bg-subtle);
+      color: var(--text-sub);
       flex-shrink: 0;
     }
 
@@ -222,32 +170,32 @@
       height: 10px;
       border-radius: 50%;
       display: inline-block;
-      margin-left: 3px;
+      margin-left: 5px;
       flex-shrink: 0;
     }
 
     .switcher-add {
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1.5px dashed #94a3b8;
-      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      background: transparent;
       color: var(--text-sub);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Main */
+    /* Main Content */
     .app-main {
       flex: 1;
-      padding: 10px 14px 20px;
+      padding: 14px 16px 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    /* Bottom Navigation */
+    /* 5-Slot Bottom Navigation with Floating Center "+" */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -255,14 +203,14 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
       z-index: 40;
     }
 
@@ -271,31 +219,66 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6px 4px;
+      padding: 5px 2px;
       border-radius: 12px;
-      color: var(--text-sub);
+      color: var(--text-muted);
       font-size: 10px;
       font-weight: 700;
-      gap: 2px;
+      gap: 3px;
       white-space: nowrap;
     }
 
-    .nav-btn .nav-emoji {
-      font-size: 18px;
-      line-height: 1.1;
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .nav-btn.active {
       color: var(--theme);
-      background: var(--theme-softer);
-      font-weight: 900;
     }
 
-    /* Cards */
+    .nav-btn.active svg {
+      stroke-width: 2.3;
+    }
+
+    .nav-fab-slot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .nav-fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--theme);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -22px;
+      box-shadow: 0 8px 20px var(--theme-border), 0 0 0 4px var(--bg-app);
+    }
+
+    .nav-fab svg {
+      width: 24px;
+      height: 24px;
+      stroke: #ffffff;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+
+    /* Cards & Section Headers */
     .card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 16px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
     }
@@ -310,8 +293,10 @@
 
     .section-title {
       font-size: 13px;
-      font-weight: 900;
+      font-weight: 800;
+      color: var(--text-main);
       margin: 0;
+      letter-spacing: -0.01em;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -319,25 +304,33 @@
 
     .link-btn {
       font-size: 11px;
-      font-weight: 800;
-      color: var(--theme);
+      font-weight: 700;
+      color: var(--text-sub);
       padding: 4px 6px;
       white-space: nowrap;
     }
 
-    /* Hero Card */
+    .link-btn.accent {
+      color: var(--theme);
+    }
+
+    /* Hero Card: Magazine / Lock-screen 2-Layer Layout */
     .hero-card {
-      background: linear-gradient(135deg, var(--theme) 0%, var(--theme-dark) 100%);
+      border-radius: var(--radius-xl);
+      min-height: 224px;
+      padding: 16px 18px 18px;
       color: #ffffff;
-      border-radius: 24px;
-      padding: 18px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 10px 25px -5px var(--theme-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      user-select: none;
     }
 
     .hero-card.has-bg-img {
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.38);
     }
 
     .hero-bg-img {
@@ -357,220 +350,199 @@
       pointer-events: none;
     }
 
-    .hero-preview-card {
-      border-radius: 18px;
-      padding: 12px 14px;
-      color: #ffffff;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
-    }
-
-    .hero-preview-card.has-bg-img {
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-    }
-
-    .bg-opt-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .bg-opt-pills-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .bg-opt-btn {
-      padding: 7px 6px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text-sub);
-      font-size: 11px;
-      font-weight: 800;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .bg-opt-btn.active {
-      border-color: var(--theme);
-      background: var(--theme-soft);
-      color: var(--theme);
-    }
-
-    .hero-circle-1 {
+    .hero-orb-1 {
       position: absolute;
-      right: -28px;
-      top: -28px;
-      width: 120px;
-      height: 120px;
+      right: -32px;
+      top: -32px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.10);
       pointer-events: none;
+      z-index: 1;
     }
 
-    .hero-circle-2 {
+    .hero-orb-2 {
       position: absolute;
-      left: -34px;
-      bottom: -34px;
-      width: 110px;
-      height: 110px;
+      left: -40px;
+      bottom: -40px;
+      width: 130px;
+      height: 130px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.07);
       pointer-events: none;
+      z-index: 1;
     }
 
-    .hero-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      position: relative;
-      z-index: 2;
-      margin-bottom: 14px;
-    }
-
-    .hero-profile {
+    .hero-top-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
-      text-align: left;
-    }
-
-    .hero-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.22);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: #ffffff;
-    }
-
-    .hero-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-oshi-pill {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.22);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 3px;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .hero-goal-title {
-      font-size: 14px;
-      font-weight: 900;
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .hero-right-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .streak-pill {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 5px 10px;
-      border-radius: 14px;
-      font-size: 11px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
-    .hero-edit-btn {
-      background: rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      white-space: nowrap;
-    }
-
-    .hero-amount-row {
-      display: flex;
-      align-items: flex-end;
       justify-content: space-between;
       gap: 8px;
       position: relative;
       z-index: 2;
     }
 
+    .hero-glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(17, 24, 39, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px 4px 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      max-width: 65%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-glass-pill.streak {
+      padding: 4px 10px;
+      max-width: none;
+      flex-shrink: 0;
+    }
+
+    .hero-mini-av {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .hero-mini-av img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Clear middle space so the oshi's face is never blocked */
+    .hero-spacer {
+      flex: 1;
+      min-height: 44px;
+    }
+
+    .hero-bottom-block {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-goal-caption {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.88;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-amount-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .hero-amount {
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-top: 2px;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
     }
 
     .hero-percent {
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1;
+      font-size: 16px;
+      font-weight: 800;
+      opacity: 0.95;
     }
 
     .progress-track {
       width: 100%;
-      height: 10px;
-      background: rgba(255, 255, 255, 0.26);
+      height: 6px;
+      background: rgba(255, 255, 255, 0.28);
       border-radius: 999px;
       overflow: hidden;
       margin: 10px 0 8px;
-      position: relative;
-      z-index: 2;
     }
 
     .progress-fill {
       height: 100%;
       background: #ffffff;
       border-radius: 999px;
-      transition: width 0.4s ease;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .hero-meta-row {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
-      opacity: 0.94;
-      position: relative;
-      z-index: 2;
+      font-weight: 600;
+      opacity: 0.9;
     }
 
-    /* Mini Oshi Cards */
+    /* Hero Preview in Edit Modal */
+    .hero-preview-card {
+      border-radius: 18px;
+      min-height: 148px;
+      padding: 12px 14px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-preview-card.has-bg-img {
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Notification Banner (Only shown when uncounted > 0) */
+    .pending-banner {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1.5px solid var(--theme-border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pending-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--theme);
+      flex-shrink: 0;
+    }
+
+    /* Mini Oshi Cards (All View) */
     .oshi-mini-list {
       display: flex;
       flex-direction: column;
@@ -579,9 +551,9 @@
 
     .oshi-mini-card {
       width: 100%;
-      background: #f8fafc;
+      background: var(--bg-app);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       padding: 10px 12px;
       text-align: left;
       display: flex;
@@ -591,31 +563,16 @@
 
     .oshi-mini-bar {
       width: 100%;
-      height: 6px;
-      background: #e2e8f0;
+      height: 5px;
+      background: #e5e7eb;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .oshi-mini-bar-fill {
       height: 100%;
       border-radius: 999px;
-    }
-
-    /* Notification Banner */
-    .pending-banner {
-      width: 100%;
-      background: linear-gradient(90deg, var(--theme), #6366f1);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: left;
-      box-shadow: 0 6px 18px var(--theme-border);
     }
 
     /* Counter Grid */
@@ -626,16 +583,15 @@
     }
 
     .counter-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 8px;
+      background: var(--bg-app);
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
       text-align: center;
     }
 
     .counter-label {
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-sub);
       display: block;
     }
@@ -648,70 +604,33 @@
       display: block;
     }
 
-    /* Buttons */
-    .yt-actions-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .btn-soft {
-      background: var(--theme-soft);
-      color: var(--theme);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 9px 6px;
-      border-radius: 12px;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .btn-gray {
-      background: #f1f5f9;
-      color: var(--text-main);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 9px 6px;
-      border-radius: 12px;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .btn-cta-full {
-      width: 100%;
-      background: var(--theme);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 900;
-      padding: 13px 16px;
-      border-radius: 16px;
+    .subtle-icon-actions {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 6px 16px var(--theme-border);
+      gap: 6px;
     }
 
-    .btn-danger-outline {
-      width: 100%;
-      border: 1.5px solid #fecdd3;
-      background: #fff1f2;
-      color: var(--danger);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 11px;
-      border-radius: 14px;
+    .subtle-icon-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
     }
 
-    /* Target Oshi Row */
+    /* Quick Target Row */
     .target-row {
       display: flex;
       align-items: center;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 6px;
+      padding-bottom: 8px;
       scrollbar-width: none;
     }
     .target-row::-webkit-scrollbar {
@@ -719,18 +638,18 @@
     }
 
     .target-pill {
-      padding: 5px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 800;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
       color: var(--text-sub);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Rules Grid */
+    /* Quick Rules Grid (Clean White Cards) */
     .rules-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -738,15 +657,20 @@
     }
 
     .rule-btn {
-      background: #ffffff;
-      border: 1.5px solid var(--theme-border);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px;
+      padding: 13px 12px;
       text-align: left;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      box-shadow: var(--shadow-sm);
+      gap: 8px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .rule-btn:active {
+      border-color: var(--theme);
+      background: var(--theme-softer);
     }
 
     .rule-btn-top {
@@ -757,22 +681,22 @@
     }
 
     .rule-emoji {
-      font-size: 20px;
+      font-size: 19px;
       line-height: 1;
     }
 
     .rule-amt {
       font-size: 11px;
-      font-weight: 900;
-      background: var(--theme-soft);
+      font-weight: 800;
       color: var(--theme);
+      background: var(--theme-soft);
       padding: 2px 8px;
       border-radius: 999px;
     }
 
     .rule-label {
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
@@ -785,15 +709,15 @@
       align-items: center;
       gap: 3px;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
       padding: 2px 7px;
       border-radius: 6px;
       white-space: nowrap;
     }
     .badge-save { background: var(--theme-soft); color: var(--theme); }
     .badge-spend { background: var(--danger-soft); color: var(--danger); }
-    .badge-memory { background: #f1f5f9; color: var(--text-sub); }
-    .badge-live { background: #fee2e2; color: #dc2626; }
+    .badge-memory { background: var(--bg-subtle); color: var(--text-sub); }
+    .badge-live { background: #fef2f2; color: #dc2626; }
     .badge-collab { background: var(--indigo-soft); color: var(--indigo); }
     .badge-video { background: var(--sky-soft); color: var(--sky); }
     .badge-shorts { background: var(--amber-soft); color: var(--amber); }
@@ -807,22 +731,23 @@
     }
 
     .record-item {
-      background: #ffffff;
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       gap: 10px;
+      box-shadow: var(--shadow-xs);
     }
 
     .record-thumb {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 11px;
       overflow: hidden;
       flex-shrink: 0;
-      background: #e2e8f0;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
     }
 
@@ -847,7 +772,7 @@
 
     .record-title {
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
@@ -867,13 +792,13 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .record-amt {
       font-size: 13px;
-      font-weight: 900;
+      font-weight: 800;
       white-space: nowrap;
     }
 
@@ -886,143 +811,137 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: #f1f5f9;
+      background: var(--bg-subtle);
+      color: var(--text-sub);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .icon-btn-sm.del {
-      background: #fff1f2;
+      background: var(--danger-soft);
       color: var(--danger);
     }
 
-    /* Calendar */
-    .cal-header {
+    /* Calendar: Compact 2-Row Top Control */
+    .cal-row-1 {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
     .cal-nav {
       display: flex;
       align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
+      gap: 6px;
     }
 
     .cal-nav-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: #f1f5f9;
-      font-weight: 900;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-weight: 800;
       font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
     .cal-month-title {
-      font-size: 13px;
-      font-weight: 900;
-      min-width: 76px;
+      font-size: 14px;
+      font-weight: 800;
+      min-width: 82px;
       text-align: center;
       white-space: nowrap;
     }
 
-    .seg-toggle {
+    .cal-mode-toggle {
       display: inline-flex;
-      background: #f1f5f9;
+      background: var(--bg-subtle);
       padding: 3px;
       border-radius: 11px;
       gap: 2px;
       flex-shrink: 0;
     }
 
-    .seg-btn {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 5px 8px;
+    .cal-mode-btn {
+      width: 34px;
+      height: 28px;
       border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
       color: var(--text-sub);
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
-    .seg-btn.active {
-      background: #ffffff;
+    .cal-mode-btn.active {
+      background: var(--bg-card);
       color: var(--text-main);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 4px rgba(17, 24, 39, 0.08);
     }
 
-    .cal-filter-bar {
+    /* Row 2: Merged Filter + Monthly Summary Segment Tabs */
+    .cal-merged-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: #f1f5f9;
+      background: var(--bg-subtle);
       padding: 3px;
-      border-radius: 12px;
+      border-radius: 14px;
       gap: 3px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .cal-filter-btn {
-      font-size: 11px;
-      font-weight: 800;
+    .cal-tab-btn {
       padding: 7px 4px;
-      border-radius: 9px;
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
       color: var(--text-sub);
-      text-align: center;
+      min-width: 0;
+    }
+
+    .cal-tab-label {
+      font-size: 10px;
+      font-weight: 700;
       white-space: nowrap;
     }
 
-    .cal-filter-btn.active-all {
-      background: #ffffff;
-      color: var(--text-main);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    .cal-tab-val {
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
-    .cal-filter-btn.active-save {
+    .cal-tab-btn.active-all {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 1px 4px rgba(17, 24, 39, 0.08);
+    }
+
+    .cal-tab-btn.active-save {
       background: var(--theme);
       color: #ffffff;
-      box-shadow: 0 2px 6px var(--theme-border);
+      box-shadow: 0 2px 8px var(--theme-border);
     }
 
-    .cal-filter-btn.active-spend {
+    .cal-tab-btn.active-spend {
       background: var(--danger);
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.28);
-    }
-
-    .cal-month-summary {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .cal-sum-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 10px;
-      border-radius: 11px;
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .cal-sum-pill.hl-save {
-      background: var(--theme-softer);
-      border-color: var(--theme);
-    }
-
-    .cal-sum-pill.hl-spend {
-      background: var(--danger-soft);
-      border-color: var(--danger);
+      box-shadow: 0 2px 8px var(--danger-border);
     }
 
     .cal-weekdays {
@@ -1030,7 +949,7 @@
       grid-template-columns: repeat(7, 1fr);
       text-align: center;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
@@ -1038,21 +957,21 @@
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 5px;
     }
 
     .cal-cell {
-      height: 64px;
-      border-radius: 11px;
-      border: 2px solid transparent;
-      padding: 3px;
+      height: 62px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      padding: 4px 3px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       position: relative;
       overflow: hidden;
-      background: #f8fafc;
+      background: var(--bg-app);
     }
 
     .cal-cell.empty {
@@ -1070,7 +989,7 @@
     }
 
     .cal-cell.has-photo {
-      background: #1e293b;
+      background: #1f2937;
     }
 
     .cal-cell-bg {
@@ -1084,7 +1003,7 @@
     .cal-cell-shade {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.72));
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.72));
     }
 
     .cal-cell-top {
@@ -1095,7 +1014,7 @@
       position: relative;
       z-index: 2;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .cal-cell-bot {
@@ -1104,7 +1023,7 @@
       position: relative;
       z-index: 2;
       font-size: 9px;
-      font-weight: 900;
+      font-weight: 800;
       line-height: 1.15;
     }
 
@@ -1115,9 +1034,9 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       padding: 1px 4px;
-      border-radius: 6px;
+      border-radius: 5px;
       font-size: 8.5px;
-      font-weight: 900;
+      font-weight: 800;
     }
 
     .cal-amt-save {
@@ -1131,7 +1050,7 @@
     }
 
     .cal-photo-count {
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.68);
       color: #ffffff;
       font-size: 8px;
       padding: 1px 4px;
@@ -1146,11 +1065,12 @@
     }
 
     .summary-box {
-      background: #ffffff;
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 10px 6px;
+      padding: 12px 6px;
       text-align: center;
+      box-shadow: var(--shadow-xs);
     }
 
     .summary-label {
@@ -1170,28 +1090,53 @@
 
     .share-bar {
       width: 100%;
-      height: 14px;
+      height: 10px;
       border-radius: 999px;
       overflow: hidden;
       display: flex;
-      background: #e2e8f0;
+      background: var(--bg-subtle);
     }
 
     .share-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 10px;
+      margin-top: 10px;
       font-size: 11px;
       font-weight: 700;
+      color: var(--text-sub);
     }
 
     .share-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       display: inline-block;
       margin-right: 4px;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 1px 4px rgba(17, 24, 39, 0.08);
     }
 
     .gallery-grid {
@@ -1205,7 +1150,7 @@
       border-radius: 14px;
       overflow: hidden;
       position: relative;
-      background: #e2e8f0;
+      background: var(--bg-subtle);
     }
 
     .gallery-tile img {
@@ -1221,11 +1166,11 @@
       right: 0;
       bottom: 0;
       padding: 6px 6px 5px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
       color: #ffffff;
       text-align: left;
       font-size: 9px;
-      font-weight: 800;
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1242,9 +1187,9 @@
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: var(--bg-card);
       color: var(--text-sub);
       white-space: nowrap;
     }
@@ -1255,7 +1200,70 @@
       color: #ffffff;
     }
 
-    /* Forms */
+    /* Buttons */
+    .btn-primary-pill {
+      background: var(--theme);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-soft {
+      background: var(--theme-soft);
+      color: var(--theme);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 12px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-gray {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 12px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-cta-full {
+      width: 100%;
+      background: var(--theme);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px var(--theme-border);
+    }
+
+    .btn-danger-outline {
+      width: 100%;
+      border: 1px solid #fecdd3;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 11px;
+      border-radius: 14px;
+    }
+
+    /* Forms & Modals */
     .form-group {
       margin-bottom: 12px;
     }
@@ -1263,7 +1271,7 @@
     .form-label {
       display: block;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-sub);
       margin-bottom: 5px;
     }
@@ -1272,15 +1280,16 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       font-size: 13px;
-      background: #ffffff;
+      background: var(--bg-app);
       color: var(--text-main);
     }
 
     .form-input:focus {
       outline: none;
       border-color: var(--theme);
+      background: #ffffff;
     }
 
     .form-row-2 {
@@ -1294,14 +1303,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 0;
-      border-top: 1px solid #f1f5f9;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
       cursor: pointer;
     }
 
     .toggle-title {
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-main);
     }
 
@@ -1326,22 +1335,53 @@
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-size: 13px;
-      font-weight: 900;
+      font-size: 12px;
+      font-weight: 800;
     }
 
     .swatch-btn.active {
-      border-color: #0f172a;
+      border-color: var(--text-main);
       transform: scale(1.08);
     }
 
-    /* Modals */
+    .bg-opt-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .bg-opt-pills-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .bg-opt-btn {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .bg-opt-btn.active {
+      border-color: var(--theme);
+      background: var(--theme-soft);
+      color: var(--theme);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(3px);
+      background: rgba(17, 24, 39, 0.48);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -1359,10 +1399,10 @@
       max-width: 460px;
       max-height: 90vh;
       overflow-y: auto;
-      background: #ffffff;
+      background: var(--bg-card);
       border-radius: 24px 24px 0 0;
-      padding: 18px 16px 24px;
-      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+      padding: 18px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 32px rgba(17, 24, 39, 0.16);
     }
 
     @media (min-width: 520px) {
@@ -1380,18 +1420,18 @@
 
     .modal-title {
       font-size: 15px;
-      font-weight: 900;
+      font-weight: 800;
       margin: 0;
     }
 
     .btn-close-circle {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: #f1f5f9;
+      background: var(--bg-subtle);
       color: var(--text-sub);
-      font-size: 15px;
-      font-weight: 900;
+      font-size: 13px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1399,21 +1439,21 @@
 
     /* Stream Review Card */
     .stream-card {
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 12px;
-      background: #ffffff;
+      background: var(--bg-card);
     }
 
     .stream-card.unchecked {
-      opacity: 0.56;
+      opacity: 0.52;
     }
 
     .stream-thumb-wrap {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #0f172a;
+      background: #111827;
       position: relative;
       display: block;
       overflow: hidden;
@@ -1439,7 +1479,7 @@
       position: absolute;
       right: 8px;
       bottom: 8px;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(17, 24, 39, 0.68);
       color: #ffffff;
       font-size: 10px;
       font-weight: 700;
@@ -1468,25 +1508,25 @@
     .type-pill-btn {
       padding: 7px 6px;
       border-radius: 10px;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-sub);
-      background: #ffffff;
+      background: var(--bg-app);
       text-align: center;
     }
 
-    .type-pill-btn.active-live { border-color: #ef4444; background: #fee2e2; color: #dc2626; }
-    .type-pill-btn.active-video { border-color: #0284c7; background: #e0f2fe; color: #0284c7; }
-    .type-pill-btn.active-shorts { border-color: #f59e0b; background: #fef3c7; color: #d97706; }
-    .type-pill-btn.active-solo { border-color: #0284c7; background: #e0f2fe; color: #0284c7; }
-    .type-pill-btn.active-collab { border-color: #4f46e5; background: #e0e7ff; color: #4f46e5; }
+    .type-pill-btn.active-live { border-color: #ef4444; background: #fef2f2; color: #dc2626; }
+    .type-pill-btn.active-video { border-color: #0284c7; background: #f0f9ff; color: #0284c7; }
+    .type-pill-btn.active-shorts { border-color: #f59e0b; background: #fffbeb; color: #d97706; }
+    .type-pill-btn.active-solo { border-color: #0284c7; background: #f0f9ff; color: #0284c7; }
+    .type-pill-btn.active-collab { border-color: #4f46e5; background: #eef2ff; color: #4f46e5; }
 
     .empty-box {
-      background: #ffffff;
-      border: 1.5px dashed var(--border);
+      background: var(--bg-card);
+      border: 1px dashed #d1d5db;
       border-radius: 16px;
-      padding: 20px 14px;
+      padding: 22px 14px;
       text-align: center;
       font-size: 12px;
       color: var(--text-sub);
@@ -1495,22 +1535,23 @@
     /* Toast & Confetti */
     .toast {
       position: fixed;
-      bottom: 86px;
+      bottom: calc(92px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 90;
-      background: rgba(15, 23, 42, 0.94);
+      background: rgba(17, 24, 39, 0.92);
       color: #ffffff;
       padding: 10px 16px;
-      border-radius: 14px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       max-width: 90vw;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.2);
       display: flex;
       align-items: center;
       gap: 8px;
       pointer-events: none;
+      white-space: nowrap;
     }
 
     .confetti-layer {
@@ -1523,50 +1564,49 @@
 
     .confetti-piece {
       position: absolute;
-      width: 9px;
-      height: 6px;
+      width: 7px;
+      height: 5px;
       border-radius: 2px;
-      animation: confettiFall 1s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+      animation: confettiFall 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
     }
 
     @keyframes confettiFall {
       0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
-      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(360deg) scale(0.5); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(320deg) scale(0.4); }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <header class="app-header">
-      <div class="header-brand">
-        <div class="header-icon" id="header-icon"></div>
-        <div class="header-titles">
-          <h1 class="header-title">私の推し活貯金箱</h1>
-          <p class="header-sub" id="header-oshi-name">私の推し</p>
-        </div>
-      </div>
-      <button type="button" class="btn-primary-pill" data-action="open-add-record">＋ 記録する</button>
-    </header>
+    <!-- Top Sticky Switcher Bar (App Header Removed for Clean First View) -->
+    <div class="switcher-wrap" id="switcher-wrap">
+      <div class="switcher-bar" id="switcher-bar"></div>
+    </div>
 
-    <div class="switcher-bar" id="switcher-bar"></div>
     <main class="app-main" id="app-main"></main>
 
+    <!-- 5-Slot Bottom Navigation with Floating Center "+" Button -->
     <nav class="bottom-nav" id="bottom-nav">
-      <button type="button" class="nav-btn active" data-action="switch-tab" data-id="home">
-        <span class="nav-emoji">🏠</span>
+      <button type="button" class="nav-btn active" data-action="switch-tab" data-id="home" aria-label="ホーム">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
         <span>ホーム</span>
       </button>
-      <button type="button" class="nav-btn" data-action="switch-tab" data-id="calendar">
-        <span class="nav-emoji">📅</span>
+      <button type="button" class="nav-btn" data-action="switch-tab" data-id="calendar" aria-label="カレンダー">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
         <span>カレンダー</span>
       </button>
-      <button type="button" class="nav-btn" data-action="switch-tab" data-id="stats">
-        <span class="nav-emoji">📊</span>
-        <span>グラフ・履歴</span>
+      <div class="nav-fab-slot">
+        <button type="button" class="nav-fab" data-action="open-add-record" aria-label="記録を追加">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <button type="button" class="nav-btn" data-action="switch-tab" data-id="stats" aria-label="グラフ">
+        <svg viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1"/><rect x="11" y="7" width="3" height="13" rx="1"/><rect x="16" y="4" width="3" height="16" rx="1"/></svg>
+        <span>グラフ</span>
       </button>
-      <button type="button" class="nav-btn" data-action="switch-tab" data-id="settings">
-        <span class="nav-emoji">⚙️</span>
-        <span>推し設定</span>
+      <button type="button" class="nav-btn" data-action="switch-tab" data-id="settings" aria-label="設定">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>設定</span>
       </button>
     </nav>
   </div>
@@ -1580,7 +1620,7 @@
       'use strict';
 
       // ==========================================
-      // 1. 定数・デフォルト状態
+      // 1. 定数・デフォルト状態（既存データ互換）
       // ==========================================
       const STORAGE_KEYS = [
         'watashi_no_oshikatsu_chokinbako_v3',
@@ -1596,12 +1636,9 @@
       const DB_KEY = 'main';
 
       const PRESET_COLORS = [
-        '#ec4899', '#ef4444', '#3b82f6', '#8b5cf6',
-        '#10b981', '#f59e0b', '#f97316', '#14b8a6', '#1e293b'
+        '#ec4899', '#e11d48', '#2563eb', '#7c3aed',
+        '#059669', '#d97706', '#ea580c', '#0d9488', '#1f2937'
       ];
-
-      const HEART_SVG_SM = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(255,255,255,0.28)"/></svg>';
-      const HEART_SVG_LG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(255,255,255,0.28)"/></svg>';
 
       function getTodayStr() {
         const d = new Date();
@@ -1633,10 +1670,10 @@
           allProfile: {
             name: '全員まとめ',
             goalTitle: 'みんなの推し活資金',
-            themeColor: '#8b5cf6',
+            themeColor: '#7c3aed',
             avatarDataUrl: null,
             heroBgType: 'theme',
-            heroBgColor: '#8b5cf6',
+            heroBgColor: '#7c3aed',
             heroBgGradient: true,
             heroBgImageDataUrl: null,
             heroBgPosition: 'center',
@@ -1805,7 +1842,7 @@
       };
 
       // ==========================================
-      // 2. ストレージ層（IndexedDB / localStorage / メモリ保護）
+      // 2. ストレージ層（IndexedDB / localStorage）
       // ==========================================
       function openIDB() {
         return new Promise(function (resolve, reject) {
@@ -1892,7 +1929,7 @@
       }
 
       // ==========================================
-      // 3. ユーティリティ関数
+      // 3. ユーティリティ
       // ==========================================
       function escapeHtml(str) {
         return String(str == null ? '' : str)
@@ -1908,11 +1945,22 @@
         return (n < 0 ? '-' : '') + '¥' + Math.abs(n).toLocaleString('ja-JP');
       }
 
+      function formatShortYen(val) {
+        const n = Math.abs(Math.round(Number(val) || 0));
+        if (n >= 100000) return '¥' + (n / 10000).toFixed(1) + '万';
+        return '¥' + n.toLocaleString('ja-JP');
+      }
+
       function formatTime(ts) {
         if (!ts) return '未チェック';
         const d = new Date(ts);
         if (isNaN(d.getTime())) return '未チェック';
         return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function getInitial(name) {
+        const s = String(name || '').trim();
+        return s ? s.charAt(0) : '推';
       }
 
       function hexToRgb(hex) {
@@ -2038,16 +2086,16 @@
         const layer = document.getElementById('confetti-layer');
         if (!layer) return;
         const colors = [baseColor || state.allProfile.themeColor || '#ec4899', '#f59e0b', '#3b82f6', '#10b981', '#8b5cf6'];
-        for (let i = 0; i < 24; i++) {
+        for (let i = 0; i < 18; i++) {
           const el = document.createElement('div');
           el.className = 'confetti-piece';
-          el.style.left = (30 + Math.random() * 40) + 'vw';
-          el.style.top = (35 + Math.random() * 20) + 'vh';
+          el.style.left = (35 + Math.random() * 30) + 'vw';
+          el.style.top = (42 + Math.random() * 16) + 'vh';
           el.style.background = colors[i % colors.length];
-          el.style.setProperty('--tx', ((Math.random() - 0.5) * 260) + 'px');
-          el.style.setProperty('--ty', ((Math.random() - 0.7) * 260) + 'px');
+          el.style.setProperty('--tx', ((Math.random() - 0.5) * 200) + 'px');
+          el.style.setProperty('--ty', ((Math.random() - 0.75) * 200) + 'px');
           layer.appendChild(el);
-          setTimeout(function () { el.remove(); }, 1050);
+          setTimeout(function () { el.remove(); }, 950);
         }
       }
 
@@ -2115,29 +2163,18 @@
 
       function applyTheme() {
         const active = getActiveOshi();
-        const allProf = state.allProfile;
-        const c = active ? active.themeColor : (allProf.themeColor || '#8b5cf6');
+        const c = active ? active.themeColor : (state.allProfile.themeColor || '#7c3aed');
         const rgb = hexToRgb(c);
         const root = document.documentElement;
         root.style.setProperty('--theme', c);
-        root.style.setProperty('--theme-dark', darkenHex(c, 0.78));
-        root.style.setProperty('--theme-soft', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.13)');
-        root.style.setProperty('--theme-softer', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.06)');
-        root.style.setProperty('--theme-border', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.30)');
-
-        const nameEl = document.getElementById('header-oshi-name');
-        if (nameEl) {
-          nameEl.textContent = active ? active.name : (allProf.name || '全員まとめ') + '（' + state.oshis.length + '人）';
-        }
-        const iconEl = document.getElementById('header-icon');
-        if (iconEl) {
-          const av = active ? active.avatarDataUrl : allProf.avatarDataUrl;
-          iconEl.innerHTML = av ? '<img src="' + av + '" alt="" />' : HEART_SVG_SM;
-        }
+        root.style.setProperty('--theme-dark', darkenHex(c, 0.76));
+        root.style.setProperty('--theme-soft', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.10)');
+        root.style.setProperty('--theme-softer', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.05)');
+        root.style.setProperty('--theme-border', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.26)');
       }
 
       // ==========================================
-      // 5. YouTube RSS 取得 & デモデータ
+      // 5. YouTube RSS 3枠取得（3段CORSプロキシフォールバック）
       // ==========================================
       function getUncountedVideos() {
         const done = new Set(state.processedVideoIds || []);
@@ -2151,14 +2188,32 @@
         });
       }
 
-      async function fetchRssItems(feedUrl) {
-        const proxies = [
-          'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl),
-          'https://api.allorigins.win/raw?url=' + encodeURIComponent(feedUrl)
-        ];
+      function parseAtomXml(xmlText) {
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const entries = Array.from(doc.querySelectorAll('entry'));
+        return entries.map(function (en) {
+          const idNode = en.querySelector('videoId') || en.getElementsByTagName('yt:videoId')[0];
+          const linkNode = en.querySelector('link');
+          const href = linkNode ? linkNode.getAttribute('href') : '';
+          const vid = (idNode && idNode.textContent) || extractVideoId(href);
+          const titleNode = en.querySelector('title');
+          const pubNode = en.querySelector('published');
+          const pub = pubNode ? pubNode.textContent : '';
+          return {
+            videoId: vid,
+            title: titleNode ? titleNode.textContent : '無題',
+            published: pub,
+            date: pub.slice(0, 10) || getTodayStr(),
+            watchUrl: href || ('https://www.youtube.com/watch?v=' + vid),
+            thumbUrl: vid ? ('https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg') : ''
+          };
+        }).filter(function (x) { return Boolean(x.videoId); });
+      }
 
+      async function fetchRssItems(feedUrl) {
+        // 1. rss2json
         try {
-          const r1 = await fetch(proxies[0]);
+          const r1 = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl));
           if (r1.ok) {
             const j = await r1.json();
             if (j && j.status === 'ok' && Array.isArray(j.items)) {
@@ -2177,29 +2232,21 @@
           }
         } catch (e) {}
 
+        // 2. allorigins
         try {
-          const r2 = await fetch(proxies[1]);
+          const r2 = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(feedUrl));
           if (r2.ok) {
-            const xmlText = await r2.text();
-            const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-            const entries = Array.from(doc.querySelectorAll('entry'));
-            return entries.map(function (en) {
-              const idNode = en.querySelector('videoId') || en.getElementsByTagName('yt:videoId')[0];
-              const linkNode = en.querySelector('link');
-              const href = linkNode ? linkNode.getAttribute('href') : '';
-              const vid = (idNode && idNode.textContent) || extractVideoId(href);
-              const titleNode = en.querySelector('title');
-              const pubNode = en.querySelector('published');
-              const pub = pubNode ? pubNode.textContent : '';
-              return {
-                videoId: vid,
-                title: titleNode ? titleNode.textContent : '無題',
-                published: pub,
-                date: pub.slice(0, 10) || getTodayStr(),
-                watchUrl: href || ('https://www.youtube.com/watch?v=' + vid),
-                thumbUrl: vid ? ('https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg') : ''
-              };
-            }).filter(function (x) { return Boolean(x.videoId); });
+            const items2 = parseAtomXml(await r2.text());
+            if (items2.length > 0) return items2;
+          }
+        } catch (e) {}
+
+        // 3. codetabs
+        try {
+          const r3 = await fetch('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(feedUrl));
+          if (r3.ok) {
+            const items3 = parseAtomXml(await r3.text());
+            if (items3.length > 0) return items3;
           }
         } catch (e) {}
 
@@ -2213,7 +2260,7 @@
           : [getActiveOshi()].filter(function (o) { return o && Boolean(extractChannelId(o.youtubeChannelId)); });
 
         if (targets.length === 0) {
-          if (!silent) showToast('推し設定からYouTubeチャンネルID（UC...）を登録してください', '📺');
+          if (!silent) showToast('設定タブからYouTubeチャンネルIDを登録してください', '📺');
           return;
         }
 
@@ -2234,9 +2281,9 @@
               { kind: 'shorts', url: 'https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH' + suffix }
             ];
 
+            const results = await Promise.all(feeds.map(function (f) { return fetchRssItems(f.url); }));
             let foundAny = false;
-            for (let f = 0; f < feeds.length; f++) {
-              const items = await fetchRssItems(feeds[f].url);
+            results.forEach(function (items, idx) {
               if (items.length > 0) foundAny = true;
               items.forEach(function (it) {
                 collectedMap[it.videoId] = {
@@ -2245,13 +2292,13 @@
                   title: it.title,
                   published: it.published,
                   date: it.date,
-                  kind: feeds[f].kind,
+                  kind: feeds[idx].kind,
                   streamType: detectCollab(it.title),
                   watchUrl: it.watchUrl,
                   thumbUrl: it.thumbUrl
                 };
               });
-            }
+            });
 
             if (!foundAny) {
               const fallbackItems = await fetchRssItems('https://www.youtube.com/feeds/videos.xml?channel_id=' + cid);
@@ -2283,11 +2330,8 @@
           render();
           const uncounted = getUncountedVideos();
           if (!silent) {
-            if (uncounted.length > 0) {
-              openReviewModal();
-            } else {
-              showToast('対象期間（' + state.rss.startDate + '〜' + state.rss.endDate + '）の新着はありませんでした', '📺');
-            }
+            if (uncounted.length > 0) openReviewModal();
+            else showToast('対象期間内の新着はありませんでした', '📺');
           }
         }
       }
@@ -2298,12 +2342,11 @@
           '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
           '<stop offset="0%" stop-color="' + c1 + '"/><stop offset="100%" stop-color="' + c2 + '"/></linearGradient></defs>' +
           '<rect width="640" height="360" fill="url(#g)"/>' +
-          '<circle cx="540" cy="70" r="90" fill="rgba(255,255,255,0.16)"/>' +
-          '<circle cx="90" cy="310" r="110" fill="rgba(255,255,255,0.12)"/>' +
-          '<rect x="36" y="34" width="230" height="40" rx="20" fill="rgba(15,23,42,0.55)"/>' +
-          '<text x="151" y="60" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold" font-family="sans-serif">' + escapeHtml(badgeText) + '</text>' +
-          '<text x="40" y="210" fill="#ffffff" font-size="30" font-weight="bold" font-family="sans-serif">' + escapeHtml(titleText) + '</text>' +
-          '<text x="40" y="255" fill="rgba(255,255,255,0.88)" font-size="18" font-family="sans-serif">2027年 デモ配信サムネイル</text>' +
+          '<circle cx="540" cy="70" r="90" fill="rgba(255,255,255,0.14)"/>' +
+          '<rect x="36" y="34" width="220" height="38" rx="19" fill="rgba(17,24,39,0.52)"/>' +
+          '<text x="146" y="59" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="bold" font-family="sans-serif">' + escapeHtml(badgeText) + '</text>' +
+          '<text x="40" y="214" fill="#ffffff" font-size="28" font-weight="bold" font-family="sans-serif">' + escapeHtml(titleText) + '</text>' +
+          '<text x="40" y="254" fill="rgba(255,255,255,0.85)" font-size="16" font-family="sans-serif">2027年1月 サンプルサムネイル</text>' +
           '</svg>';
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
@@ -2322,7 +2365,7 @@
             kind: 'live',
             streamType: 'solo',
             watchUrl: 'https://www.youtube.com/',
-            thumbUrl: makeDemoThumb('🔴 ライブ（個人）', o1.name + ' あけおめ雑談', o1.themeColor, '#6366f1')
+            thumbUrl: makeDemoThumb('🔴 ライブ（個人）', o1.name + ' あけおめ雑談', o1.themeColor, '#4f46e5')
           },
           {
             videoId: 'demo-lc-' + uid,
@@ -2333,7 +2376,7 @@
             kind: 'live',
             streamType: 'collab',
             watchUrl: 'https://www.youtube.com/',
-            thumbUrl: makeDemoThumb('🤝 ライブ（コラボ）', '新春わいわいコラボ', '#f97316', o2.themeColor)
+            thumbUrl: makeDemoThumb('🤝 ライブ（コラボ）', '新春わいわいコラボ', '#ea580c', o2.themeColor)
           },
           {
             videoId: 'demo-vd-' + uid,
@@ -2355,7 +2398,7 @@
             kind: 'shorts',
             streamType: 'solo',
             watchUrl: 'https://www.youtube.com/',
-            thumbUrl: makeDemoThumb('📱 ショート動画', '今日の推しポイント✨', '#f59e0b', o2.themeColor)
+            thumbUrl: makeDemoThumb('📱 ショート動画', '今日の推しポイント✨', '#d97706', o2.themeColor)
           }
         ];
         saveState();
@@ -2382,15 +2425,16 @@
         const darkness = (profile && profile.heroBgDarkness) || 'medium';
 
         if (bgType === 'image' && imgUrl) {
+          /* 上半分クリア、下半分に自然なダークグラデーション */
           const overlayMap = {
-            light: 'linear-gradient(135deg, rgba(15,23,42,0.22) 0%, rgba(15,23,42,0.38) 100%)',
-            medium: 'linear-gradient(135deg, rgba(15,23,42,0.40) 0%, rgba(15,23,42,0.62) 100%)',
-            dark: 'linear-gradient(135deg, rgba(15,23,42,0.60) 0%, rgba(15,23,42,0.80) 100%)'
+            light: 'linear-gradient(to bottom, rgba(17,24,39,0.06) 0%, rgba(17,24,39,0.08) 45%, rgba(17,24,39,0.58) 100%)',
+            medium: 'linear-gradient(to bottom, rgba(17,24,39,0.10) 0%, rgba(17,24,39,0.18) 42%, rgba(17,24,39,0.78) 100%)',
+            dark: 'linear-gradient(to bottom, rgba(17,24,39,0.18) 0%, rgba(17,24,39,0.34) 40%, rgba(17,24,39,0.90) 100%)'
           };
           const objPos = pos === 'top' ? 'center top' : pos === 'bottom' ? 'center bottom' : 'center center';
           return {
             hasImg: true,
-            cardStyle: 'background:#0f172a;',
+            cardStyle: 'background:#111827;',
             layersHtml:
               '<img class="hero-bg-img" src="' + imgUrl + '" alt="" style="object-position:' + objPos + ';" />' +
               '<div class="hero-bg-overlay" style="background:' + (overlayMap[darkness] || overlayMap.medium) + ';"></div>'
@@ -2399,19 +2443,19 @@
 
         if (bgType === 'color') {
           const bgVal = useGrad
-            ? 'linear-gradient(135deg, ' + escapeHtml(customColor) + ' 0%, ' + darkenHex(customColor, 0.78) + ' 100%)'
+            ? 'linear-gradient(145deg, ' + escapeHtml(customColor) + ' 0%, ' + darkenHex(customColor, 0.74) + ' 100%)'
             : escapeHtml(customColor);
           return {
             hasImg: false,
             cardStyle: 'background:' + bgVal + ';',
-            layersHtml: '<div class="hero-circle-1"></div><div class="hero-circle-2"></div>'
+            layersHtml: '<div class="hero-orb-1"></div><div class="hero-orb-2"></div>'
           };
         }
 
         return {
           hasImg: false,
-          cardStyle: 'background:linear-gradient(135deg, ' + escapeHtml(baseColor) + ' 0%, ' + darkenHex(baseColor, 0.78) + ' 100%);',
-          layersHtml: '<div class="hero-circle-1"></div><div class="hero-circle-2"></div>'
+          cardStyle: 'background:linear-gradient(145deg, ' + escapeHtml(baseColor) + ' 0%, ' + darkenHex(baseColor, 0.74) + ' 100%);',
+          layersHtml: '<div class="hero-orb-1"></div><div class="hero-orb-2"></div>'
         };
       }
 
@@ -2422,7 +2466,7 @@
         const useGrad = draft.heroBgGradient !== false;
         const pos = draft.heroBgPosition || 'center';
         const darkness = draft.heroBgDarkness || 'medium';
-        const avHtml = draft.avatarDataUrl ? '<img src="' + draft.avatarDataUrl + '" alt="" />' : HEART_SVG_SM;
+        const avHtml = draft.avatarDataUrl ? '<img src="' + draft.avatarDataUrl + '" alt="" />' : escapeHtml(getInitial(draft.name));
 
         const bgSwatches = PRESET_COLORS.map(function (hex) {
           const act = bgColor.toLowerCase() === hex.toLowerCase();
@@ -2435,7 +2479,7 @@
             '<div class="form-group" style="margin-bottom:8px;">' +
               '<label class="form-label">カードの背景カラー</label>' +
               '<div class="color-swatches">' + bgSwatches +
-                '<label class="swatch-btn" style="border:2px dashed #94a3b8;color:#475569;position:relative;overflow:hidden;">＋<input type="color" id="' + prefix + '-bg-custom-col" value="' + escapeHtml(bgColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
+                '<label class="swatch-btn" style="border:1.5px dashed #9ca3af;color:#4b5563;position:relative;overflow:hidden;">＋<input type="color" id="' + prefix + '-bg-custom-col" value="' + escapeHtml(bgColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
               '</div>' +
             '</div>' +
             '<div class="bg-opt-pills-2">' +
@@ -2449,13 +2493,13 @@
               '<button type="button" class="btn-soft" id="' + prefix + '-bgimg-pick" style="flex:1;">🖼️ 背景画像を選ぶ</button>' +
               (draft.heroBgImageDataUrl ? '<button type="button" class="btn-gray" id="' + prefix + '-bgimg-del" style="padding:0 12px;color:var(--danger);">削除</button>' : '') +
             '</div>' +
-            '<div class="form-label">画像の位置（顔が切れないよう調整）</div>' +
+            '<div class="form-label">画像の位置（推しの顔に合わせて調整）</div>' +
             '<div class="bg-opt-pills">' +
               '<button type="button" class="bg-opt-btn ' + (pos === 'top' ? 'active' : '') + '" data-' + prefix + '-bgpos="top">上寄せ</button>' +
               '<button type="button" class="bg-opt-btn ' + (pos === 'center' ? 'active' : '') + '" data-' + prefix + '-bgpos="center">中央</button>' +
               '<button type="button" class="bg-opt-btn ' + (pos === 'bottom' ? 'active' : '') + '" data-' + prefix + '-bgpos="bottom">下寄せ</button>' +
             '</div>' +
-            '<div class="form-label">文字の見やすさ（暗さ）</div>' +
+            '<div class="form-label">下部の文字見やすさ（暗さ）</div>' +
             '<div class="bg-opt-pills">' +
               '<button type="button" class="bg-opt-btn ' + (darkness === 'light' ? 'active' : '') + '" data-' + prefix + '-bgdark="light">薄め</button>' +
               '<button type="button" class="bg-opt-btn ' + (darkness === 'medium' ? 'active' : '') + '" data-' + prefix + '-bgdark="medium">標準</button>' +
@@ -2464,28 +2508,24 @@
         }
 
         return (
-          '<div class="form-group" style="padding-top:10px;border-top:1px solid var(--border);">' +
-            '<label class="form-label">ホームカードの背景カスタマイズ</label>' +
+          '<div class="form-group" style="padding-top:12px;border-top:1px solid var(--border);">' +
+            '<label class="form-label">ヒーローカードの背景</label>' +
             '<div class="hero-preview-card ' + (bgCfg.hasImg ? 'has-bg-img' : '') + '" style="' + bgCfg.cardStyle + '">' +
               bgCfg.layersHtml +
-              '<div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-                '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
-                  '<div class="hero-avatar" style="width:34px;height:34px;border-width:1.5px;">' + avHtml + '</div>' +
-                  '<div style="min-width:0;">' +
-                    '<div style="font-size:10px;font-weight:800;opacity:0.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(draft.name || '推し') + '</div>' +
-                    '<div style="font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(draft.goalTitle || '1年間の推し活資金') + '</div>' +
-                  '</div>' +
-                '</div>' +
-                '<div style="text-align:right;flex-shrink:0;">' +
-                  '<div style="font-size:9px;opacity:0.88;">プレビュー</div>' +
-                  '<div style="font-size:15px;font-weight:900;">¥120,000</div>' +
-                '</div>' +
+              '<div class="hero-top-bar">' +
+                '<div class="hero-glass-pill"><span class="hero-mini-av">' + avHtml + '</span><span>' + escapeHtml(draft.name || '推し') + '</span></div>' +
+                '<div class="hero-glass-pill streak">🔥 7日連続</div>' +
+              '</div>' +
+              '<div class="hero-bottom-block">' +
+                '<div class="hero-goal-caption">' + escapeHtml(draft.goalTitle || '1年間の推し活資金') + '</div>' +
+                '<div class="hero-amount-row"><div style="font-size:20px;font-weight:900;">¥120,000</div><div style="font-size:12px;font-weight:800;">33%</div></div>' +
+                '<div class="progress-track" style="margin:6px 0 0;"><div class="progress-fill" style="width:33%;"></div></div>' +
               '</div>' +
             '</div>' +
             '<div class="bg-opt-pills">' +
-              '<button type="button" class="bg-opt-btn ' + (bgType === 'theme' ? 'active' : '') + '" data-' + prefix + '-bgtype="theme">🎨 推しカラー</button>' +
-              '<button type="button" class="bg-opt-btn ' + (bgType === 'color' ? 'active' : '') + '" data-' + prefix + '-bgtype="color">🖍️ 背景カラー</button>' +
-              '<button type="button" class="bg-opt-btn ' + (bgType === 'image' ? 'active' : '') + '" data-' + prefix + '-bgtype="image">🖼️ 背景画像</button>' +
+              '<button type="button" class="bg-opt-btn ' + (bgType === 'theme' ? 'active' : '') + '" data-' + prefix + '-bgtype="theme">推しカラー</button>' +
+              '<button type="button" class="bg-opt-btn ' + (bgType === 'color' ? 'active' : '') + '" data-' + prefix + '-bgtype="color">背景カラー</button>' +
+              '<button type="button" class="bg-opt-btn ' + (bgType === 'image' ? 'active' : '') + '" data-' + prefix + '-bgtype="image">背景画像</button>' +
             '</div>' +
             detailHtml +
           '</div>'
@@ -2581,9 +2621,9 @@
       function recordItemHtml(rec, showDate) {
         const oshi = getOshiById(rec.oshiId);
         const typeBadge =
-          rec.type === 'save' ? '<span class="badge badge-save">💰 貯金</span>' :
-          rec.type === 'spend' ? '<span class="badge badge-spend">💸 出費</span>' :
-          '<span class="badge badge-memory">📝 メモ</span>';
+          rec.type === 'save' ? '<span class="badge badge-save">貯金</span>' :
+          rec.type === 'spend' ? '<span class="badge badge-spend">出費</span>' :
+          '<span class="badge badge-memory">メモ</span>';
 
         const thumbHtml = rec.photoDataUrl
           ? '<button type="button" class="record-thumb" data-action="lightbox-rec" data-id="' + escapeHtml(rec.id) + '"><img src="' + rec.photoDataUrl + '" alt="写真" /></button>'
@@ -2602,7 +2642,7 @@
           '<div class="record-item">' +
             thumbHtml +
             '<div class="record-body">' +
-              '<div class="record-badges">' + oshiBadgeHtml(rec.oshiId) + typeBadge + roleBadgeHtml(rec.streamRole) + '</div>' +
+              '<div class="record-badges">' + (state.selectedOshiId === 'all' ? oshiBadgeHtml(rec.oshiId) : '') + typeBadge + roleBadgeHtml(rec.streamRole) + '</div>' +
               '<div class="record-title">' + escapeHtml(rec.title || '記録') + '</div>' +
               (meta.length ? '<div class="record-meta">' + meta.join(' ・ ') + '</div>' : '') +
             '</div>' +
@@ -2618,33 +2658,37 @@
       }
 
       function renderSwitcher() {
+        const wrap = document.getElementById('switcher-wrap');
         const bar = document.getElementById('switcher-bar');
-        if (!bar) return;
+        if (!wrap || !bar) return;
+
         if (ui.activeTab === 'settings') {
-          bar.classList.add('hidden');
+          wrap.classList.add('hidden');
           return;
         }
-        bar.classList.remove('hidden');
+        wrap.classList.remove('hidden');
 
         const isAll = state.selectedOshiId === 'all';
         const allProf = state.allProfile;
-        const allColor = allProf.themeColor || '#8b5cf6';
+        const allColor = allProf.themeColor || '#7c3aed';
         const allIconHtml = allProf.avatarDataUrl
           ? '<span class="switcher-avatar"><img src="' + allProf.avatarDataUrl + '" alt="" /></span>'
           : '<span class="switcher-dot" style="background:' + (isAll ? '#ffffff' : allColor) + ';"></span>';
 
         let html =
-          '<button type="button" class="switcher-pill ' + (isAll ? 'active' : '') + '" data-action="select-oshi" data-id="all" style="' + (isAll ? 'background:' + allColor + ';' : 'border-color:' + allColor + ';') + '">' +
+          '<button type="button" class="switcher-pill ' + (isAll ? 'active' : '') + '" data-action="select-oshi" data-id="all" style="' + (isAll ? 'background:' + allColor + ';' : '') + '">' +
             allIconHtml +
             '<span>' + escapeHtml(allProf.name || '全員まとめ') + '</span>' +
           '</button>';
 
         state.oshis.forEach(function (o) {
           const active = state.selectedOshiId === o.id;
-          const av = o.avatarDataUrl ? '<img src="' + o.avatarDataUrl + '" alt="" />' : '💖';
+          const av = o.avatarDataUrl
+            ? '<img src="' + o.avatarDataUrl + '" alt="" />'
+            : escapeHtml(getInitial(o.name));
           html +=
-            '<button type="button" class="switcher-pill ' + (active ? 'active' : '') + '" data-action="select-oshi" data-id="' + escapeHtml(o.id) + '" style="' + (active ? 'background:' + o.themeColor + ';' : 'border-color:' + o.themeColor + ';') + '">' +
-              '<span class="switcher-avatar">' + av + '</span>' +
+            '<button type="button" class="switcher-pill ' + (active ? 'active' : '') + '" data-action="select-oshi" data-id="' + escapeHtml(o.id) + '" style="' + (active ? 'background:' + o.themeColor + ';' : '') + '">' +
+              '<span class="switcher-avatar" style="' + (active && !o.avatarDataUrl ? 'background:rgba(255,255,255,0.22);color:#ffffff;' : '') + '">' + av + '</span>' +
               '<span>' + escapeHtml(o.name) + '</span>' +
             '</button>';
         });
@@ -2662,19 +2706,25 @@
         const allProf = state.allProfile;
         const uncounted = getUncountedVideos();
 
+        /* 新着があるときだけ静かに通知カードを表示 */
         const bannerHtml = uncounted.length > 0
           ? '<button type="button" class="pending-banner" data-action="open-review">' +
-              '<div><div style="font-size:12px;font-weight:900;">📺 新着の配信・動画が' + uncounted.length + '件あります</div>' +
-              '<div style="font-size:10px;opacity:0.9;">タップしてサムネイル確認＆まとめて貯金</div></div>' +
-              '<span style="font-size:16px;font-weight:900;">›</span>' +
+              '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+                '<span class="pending-dot"></span>' +
+                '<div style="min-width:0;">' +
+                  '<div style="font-size:12px;font-weight:800;color:var(--text-main);">新着の配信・動画が ' + uncounted.length + '件あります</div>' +
+                  '<div style="font-size:10px;color:var(--text-sub);">タップしてサムネイル確認＆まとめて貯金</div>' +
+                '</div>' +
+              '</div>' +
+              '<span style="font-size:15px;font-weight:800;color:var(--theme);">›</span>' +
             '</button>'
           : '';
 
-        const heroAvatarHtml = isAll
-          ? (allProf.avatarDataUrl ? '<img src="' + allProf.avatarDataUrl + '" alt="" />' : HEART_SVG_LG)
-          : (active.avatarDataUrl ? '<img src="' + active.avatarDataUrl + '" alt="" />' : HEART_SVG_LG);
+        const heroAvHtml = isAll
+          ? (allProf.avatarDataUrl ? '<img src="' + allProf.avatarDataUrl + '" alt="" />' : escapeHtml(getInitial(allProf.name || '全')))
+          : (active.avatarDataUrl ? '<img src="' + active.avatarDataUrl + '" alt="" />' : escapeHtml(getInitial(active.name)));
 
-        const heroPillText = isAll ? (allProf.name || '全員まとめ') + '（' + state.oshis.length + '人）' : active.name;
+        const heroPillText = isAll ? (allProf.name || '全員まとめ') : active.name;
         const heroGoalTitle = isAll ? (allProf.goalTitle || 'みんなの推し活資金') : active.goalTitle;
         const heroBgCfg = buildHeroBgConfig(isAll ? allProf : active);
 
@@ -2683,27 +2733,27 @@
           const cards = state.oshis.map(function (o) {
             const oRecs = state.records.filter(function (r) { return r.oshiId === o.id; });
             const oStat = computeStatsForRecords(oRecs, o.goalAmount);
-            const av = o.avatarDataUrl ? '<img src="' + o.avatarDataUrl + '" alt="" />' : '💖';
+            const av = o.avatarDataUrl ? '<img src="' + o.avatarDataUrl + '" alt="" />' : escapeHtml(getInitial(o.name));
             return (
               '<button type="button" class="oshi-mini-card" data-action="select-oshi" data-id="' + escapeHtml(o.id) + '">' +
-                '<div class="switcher-avatar" style="width:36px;height:36px;border:2px solid ' + o.themeColor + ';">' + av + '</div>' +
+                '<div class="switcher-avatar" style="width:34px;height:34px;border:1.5px solid ' + o.themeColor + ';">' + av + '</div>' +
                 '<div style="flex:1;min-width:0;">' +
                   '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;">' +
-                    '<span style="font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(o.name) + '</span>' +
-                    '<span style="font-size:12px;font-weight:900;color:' + o.themeColor + ';">' + formatYen(oStat.totalSaved) + ' <span style="font-size:10px;color:var(--text-muted);">(' + oStat.progress + '%)</span></span>' +
+                    '<span style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(o.name) + '</span>' +
+                    '<span style="font-size:12px;font-weight:800;color:' + o.themeColor + ';">' + formatYen(oStat.totalSaved) + ' <span style="font-size:10px;color:var(--text-muted);font-weight:600;">' + oStat.progress + '%</span></span>' +
                   '</div>' +
                   '<div class="oshi-mini-bar"><div class="oshi-mini-bar-fill" style="width:' + oStat.progress + '%;background:' + o.themeColor + ';"></div></div>' +
                 '</div>' +
               '</button>'
             );
           }).join('');
-          miniListHtml = '<section class="card"><div class="section-header"><h3 class="section-title">💖 推し別の達成状況</h3><button type="button" class="link-btn" data-action="open-add-oshi">＋ 推しを追加</button></div><div class="oshi-mini-list">' + cards + '</div></section>';
+          miniListHtml = '<section class="card"><div class="section-header"><h3 class="section-title">推し別の達成状況</h3></div><div class="oshi-mini-list">' + cards + '</div></section>';
         }
 
         let targetRowHtml = '';
         if (isAll) {
           targetRowHtml =
-            '<div class="target-row"><span style="font-size:10px;font-weight:800;color:var(--text-sub);flex-shrink:0;">貯金先：</span>' +
+            '<div class="target-row"><span style="font-size:10px;font-weight:700;color:var(--text-sub);flex-shrink:0;">貯金先</span>' +
             state.oshis.map(function (o) {
               const sel = state.quickTargetOshiId === o.id;
               return '<button type="button" class="target-pill" data-action="set-quick-target" data-id="' + escapeHtml(o.id) + '" style="' + (sel ? 'background:' + o.themeColor + ';border-color:' + o.themeColor + ';color:#ffffff;' : '') + '">' + escapeHtml(o.name) + '</button>';
@@ -2719,61 +2769,57 @@
           );
         }).join('');
 
-        const recent = getScopedRecords().slice(0, 5);
+        const recent = getScopedRecords().slice(0, 4);
         const recentHtml = recent.length
           ? '<div class="record-list">' + recent.map(function (r) { return recordItemHtml(r, true); }).join('') + '</div>'
-          : '<div class="empty-box">まだ記録がありません。<br>ワンタップ貯金や「＋ 記録する」から始めましょう！</div>';
-
-        const checkLabel = ui.isFetchingRss ? '取得中...' : (isAll ? '🔄 全推しチェック' : '🔄 新着チェック');
+          : '<div class="empty-box">まだ記録がありません。<br>下のワンタップ貯金か中央の「＋」から始めましょう。</div>';
 
         return (
           bannerHtml +
+          /* Magazine / Lock-screen 2-Layer Hero Card (No Edit Buttons) */
           '<section class="hero-card ' + (heroBgCfg.hasImg ? 'has-bg-img' : '') + '" style="' + heroBgCfg.cardStyle + '">' +
             heroBgCfg.layersHtml +
-            '<div class="hero-top">' +
-              '<div class="hero-profile">' +
-                '<div class="hero-avatar">' + heroAvatarHtml + '</div>' +
-                '<div style="min-width:0;"><span class="hero-oshi-pill">' + escapeHtml(heroPillText) + '</span><h2 class="hero-goal-title">' + escapeHtml(heroGoalTitle) + '</h2></div>' +
-              '</div>' +
-              '<div class="hero-right-col">' +
-                '<div class="streak-pill">🔥 ' + stats.streak + '日連続</div>' +
-              '</div>' +
+            '<div class="hero-top-bar">' +
+              '<div class="hero-glass-pill"><span class="hero-mini-av">' + heroAvHtml + '</span><span>' + escapeHtml(heroPillText) + '</span></div>' +
+              '<div class="hero-glass-pill streak">🔥 ' + stats.streak + '日連続</div>' +
             '</div>' +
-            '<div class="hero-amount-row">' +
-              '<div><div style="font-size:11px;opacity:0.9;">累計貯金額</div><div class="hero-amount">' + formatYen(stats.totalSaved) + '</div></div>' +
-              '<div style="text-align:right;"><div class="hero-percent">' + stats.progress + '%</div><div style="font-size:10px;opacity:0.85;">達成率</div></div>' +
+            '<div class="hero-spacer"></div>' +
+            '<div class="hero-bottom-block">' +
+              '<div class="hero-goal-caption">' + escapeHtml(heroGoalTitle) + '</div>' +
+              '<div class="hero-amount-row">' +
+                '<div class="hero-amount">' + formatYen(stats.totalSaved) + '</div>' +
+                '<div class="hero-percent">' + stats.progress + '%</div>' +
+              '</div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + stats.progress + '%;"></div></div>' +
+              '<div class="hero-meta-row"><span>目標 ' + formatYen(stats.goal) + '</span><span>あと ' + formatYen(stats.remaining) + '</span></div>' +
             '</div>' +
-            '<div class="progress-track"><div class="progress-fill" style="width:' + stats.progress + '%;"></div></div>' +
-            '<div class="hero-meta-row"><span>目標 ' + formatYen(stats.goal) + '</span><span>あと <strong>' + formatYen(stats.remaining) + '</strong></span></div>' +
           '</section>' +
 
           miniListHtml +
 
-          '<section class="card">' +
-            '<div class="section-header">' +
-              '<h3 class="section-title">📺 配信・動画カウント</h3>' +
-              '<span style="font-size:10px;color:var(--text-muted);font-weight:700;">最終: ' + escapeHtml(formatTime(state.rss.lastCheckedAt)) + '</span>' +
-            '</div>' +
-            '<div class="counter-grid-3">' +
-              '<div class="counter-box"><span class="counter-label">🔴 ライブ</span><span class="counter-val">' + stats.liveCount + '回</span></div>' +
-              '<div class="counter-box"><span class="counter-label">🎬 動画</span><span class="counter-val">' + stats.videoCount + '本</span></div>' +
-              '<div class="counter-box"><span class="counter-label">📱 ショート</span><span class="counter-val">' + stats.shortsCount + '本</span></div>' +
-            '</div>' +
-            '<div class="yt-actions-3">' +
-              '<button type="button" class="btn-soft" data-action="check-rss">' + checkLabel + '</button>' +
-              '<button type="button" class="btn-gray" data-action="load-demo">🎬 デモで試す</button>' +
-              '<button type="button" class="btn-gray" data-action="open-url-add">🔗 URLで追加</button>' +
-            '</div>' +
-          '</section>' +
-
           '<section>' +
-            '<div class="section-header"><h3 class="section-title">✨ ワンタップ貯金</h3><button type="button" class="link-btn" data-action="switch-tab" data-id="settings">ルール編集</button></div>' +
+            '<div class="section-header"><h3 class="section-title">ワンタップ貯金</h3><button type="button" class="link-btn" data-action="switch-tab" data-id="settings">編集</button></div>' +
             targetRowHtml +
             '<div class="rules-grid">' + rulesHtml + '</div>' +
           '</section>' +
 
+          '<section class="card">' +
+            '<div class="section-header">' +
+              '<h3 class="section-title">配信・動画カウント</h3>' +
+              '<div class="subtle-icon-actions">' +
+                '<button type="button" class="subtle-icon-btn" data-action="check-rss" title="YouTube新着を更新">' + (ui.isFetchingRss ? '取得中...' : '↻ 更新') + '</button>' +
+                '<button type="button" class="subtle-icon-btn" data-action="open-url-add" title="URLから追加">🔗 URL</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="counter-grid-3">' +
+              '<div class="counter-box"><span class="counter-label">🔴 ライブ</span><span class="counter-val">' + stats.liveCount + '</span></div>' +
+              '<div class="counter-box"><span class="counter-label">🎬 動画</span><span class="counter-val">' + stats.videoCount + '</span></div>' +
+              '<div class="counter-box"><span class="counter-label">📱 ショート</span><span class="counter-val">' + stats.shortsCount + '</span></div>' +
+            '</div>' +
+          '</section>' +
+
           '<section>' +
-            '<div class="section-header"><h3 class="section-title">📝 最近の記録</h3><button type="button" class="link-btn" data-action="switch-tab" data-id="stats">すべて見る ›</button></div>' +
+            '<div class="section-header"><h3 class="section-title">最近の記録</h3><button type="button" class="link-btn accent" data-action="switch-tab" data-id="stats">すべて見る ›</button></div>' +
             recentHtml +
           '</section>'
         );
@@ -2787,10 +2833,12 @@
         const dailyMap = {};
         let monthSaveTotal = 0;
         let monthSpendTotal = 0;
+        let monthCount = 0;
 
         scoped.forEach(function (r) {
           if (r.date.indexOf(prefix) !== 0) return;
           const amt = Number(r.amount) || 0;
+          monthCount++;
           if (r.type === 'save') monthSaveTotal += amt;
           if (r.type === 'spend') monthSpendTotal += amt;
 
@@ -2843,12 +2891,12 @@
               }
             } else {
               if (ui.calFilter === 'spend') {
-                if (info.spend > 0) botHtml = '<div style="color:var(--danger);">💸<br>-' + shortAmt(info.spend) + '</div>';
+                if (info.spend > 0) botHtml = '<div style="color:var(--danger);">-' + shortAmt(info.spend) + '</div>';
               } else if (ui.calFilter === 'save') {
-                if (info.save > 0) botHtml = '<div style="color:var(--theme);">💖<br>+' + shortAmt(info.save) + '</div>';
+                if (info.save > 0) botHtml = '<div style="color:var(--theme);">♥<br>+' + shortAmt(info.save) + '</div>';
               } else {
-                if (info.save > 0) botHtml = '<div style="color:var(--theme);">💖<br>+' + shortAmt(info.save) + '</div>';
-                else if (info.spend > 0) botHtml = '<div style="color:var(--danger);">💸<br>-' + shortAmt(info.spend) + '</div>';
+                if (info.save > 0) botHtml = '<div style="color:var(--theme);">♥<br>+' + shortAmt(info.save) + '</div>';
+                else if (info.spend > 0) botHtml = '<div style="color:var(--danger);">-' + shortAmt(info.spend) + '</div>';
                 else if (info.photos.length > 0) botHtml = '<div>📷</div>';
               }
             }
@@ -2864,30 +2912,31 @@
 
         return (
           '<section class="card">' +
-            '<div class="cal-header">' +
+            /* Row 1: Month Nav + Minimal Icon Toggle */
+            '<div class="cal-row-1">' +
               '<div class="cal-nav">' +
-                '<button type="button" class="cal-nav-btn" data-action="cal-prev">◀</button>' +
+                '<button type="button" class="cal-nav-btn" data-action="cal-prev" aria-label="前の月">◀</button>' +
                 '<div class="cal-month-title">' + y + '年' + (m + 1) + '月</div>' +
-                '<button type="button" class="cal-nav-btn" data-action="cal-next">▶</button>' +
+                '<button type="button" class="cal-nav-btn" data-action="cal-next" aria-label="次の月">▶</button>' +
               '</div>' +
-              '<div class="seg-toggle">' +
-                '<button type="button" class="seg-btn ' + (ui.calMode === 'photo' ? 'active' : '') + '" data-action="cal-mode" data-id="photo">📷 写真</button>' +
-                '<button type="button" class="seg-btn ' + (ui.calMode === 'stamp' ? 'active' : '') + '" data-action="cal-mode" data-id="stamp">💖 スタンプ</button>' +
+              '<div class="cal-mode-toggle">' +
+                '<button type="button" class="cal-mode-btn ' + (ui.calMode === 'photo' ? 'active' : '') + '" data-action="cal-mode" data-id="photo" title="写真表示">📷</button>' +
+                '<button type="button" class="cal-mode-btn ' + (ui.calMode === 'stamp' ? 'active' : '') + '" data-action="cal-mode" data-id="stamp" title="スタンプ表示">♥</button>' +
               '</div>' +
             '</div>' +
-            '<div class="cal-filter-bar">' +
-              '<button type="button" class="cal-filter-btn ' + (ui.calFilter === 'all' ? 'active-all' : '') + '" data-action="cal-filter" data-id="all">✨ すべて</button>' +
-              '<button type="button" class="cal-filter-btn ' + (ui.calFilter === 'save' ? 'active-save' : '') + '" data-action="cal-filter" data-id="save">💰 貯金</button>' +
-              '<button type="button" class="cal-filter-btn ' + (ui.calFilter === 'spend' ? 'active-spend' : '') + '" data-action="cal-filter" data-id="spend">💸 出費</button>' +
-            '</div>' +
-            '<div class="cal-month-summary">' +
-              '<button type="button" class="cal-sum-pill ' + (ui.calFilter === 'save' ? 'hl-save' : '') + '" data-action="cal-filter" data-id="save">' +
-                '<span style="color:var(--text-sub);">💰 月間貯金</span>' +
-                '<span style="color:var(--theme);">' + formatYen(monthSaveTotal) + '</span>' +
+            /* Row 2: Merged Filter + Monthly Summary Tabs */
+            '<div class="cal-merged-tabs">' +
+              '<button type="button" class="cal-tab-btn ' + (ui.calFilter === 'all' ? 'active-all' : '') + '" data-action="cal-filter" data-id="all">' +
+                '<span class="cal-tab-label">すべて</span>' +
+                '<span class="cal-tab-val">' + monthCount + '件</span>' +
               '</button>' +
-              '<button type="button" class="cal-sum-pill ' + (ui.calFilter === 'spend' ? 'hl-spend' : '') + '" data-action="cal-filter" data-id="spend">' +
-                '<span style="color:var(--text-sub);">💸 月間出費</span>' +
-                '<span style="color:var(--danger);">' + formatYen(monthSpendTotal) + '</span>' +
+              '<button type="button" class="cal-tab-btn ' + (ui.calFilter === 'save' ? 'active-save' : '') + '" data-action="cal-filter" data-id="save">' +
+                '<span class="cal-tab-label">貯金</span>' +
+                '<span class="cal-tab-val">+' + formatShortYen(monthSaveTotal) + '</span>' +
+              '</button>' +
+              '<button type="button" class="cal-tab-btn ' + (ui.calFilter === 'spend' ? 'active-spend' : '') + '" data-action="cal-filter" data-id="spend">' +
+                '<span class="cal-tab-label">出費</span>' +
+                '<span class="cal-tab-val">-' + formatShortYen(monthSpendTotal) + '</span>' +
               '</button>' +
             '</div>' +
             '<div class="cal-weekdays"><div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div></div>' +
@@ -2919,7 +2968,7 @@
             const pct = grand > 0 ? Math.round((t.sum / grand) * 100) : 0;
             return '<span><span class="share-dot" style="background:' + t.oshi.themeColor + ';"></span>' + escapeHtml(t.oshi.name) + ' ' + pct + '%</span>';
           }).join('');
-          shareHtml = '<section class="card"><div class="section-header"><h3 class="section-title">📊 推し別の貯金割合</h3></div><div class="share-bar">' + barSegs + '</div><div class="share-legend">' + legend + '</div></section>';
+          shareHtml = '<section class="card"><div class="section-header"><h3 class="section-title">推し別の貯金割合</h3></div><div class="share-bar">' + barSegs + '</div><div class="share-legend">' + legend + '</div></section>';
         }
 
         const months = [];
@@ -2945,9 +2994,9 @@
         const maxVal = Math.max(targetPace * 1.2, 10000, Math.max.apply(null, months.map(function (m) { return m.saved; })));
         const targetY = 120 - (targetPace / maxVal) * 100;
         const is12 = months.length === 12;
-        const barW = is12 ? 15 : 28;
+        const barW = is12 ? 14 : 26;
         const step = is12 ? 25 : 50;
-        const startX = is12 ? 12 : 18;
+        const startX = is12 ? 12 : 20;
 
         const barsSvg = months.map(function (m, idx) {
           const h = Math.max(3, (m.saved / maxVal) * 100);
@@ -2955,9 +3004,9 @@
           const y = 120 - h;
           const valLabel = m.saved > 0 ? (m.saved >= 10000 ? (m.saved / 10000).toFixed(1) + '万' : Math.round(m.saved / 1000) + 'k') : '';
           return (
-            '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="4" fill="' + (m.saved > 0 ? 'var(--theme)' : '#e2e8f0') + '" />' +
-            (valLabel && !is12 ? '<text x="' + (x + barW / 2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">' + valLabel + '</text>' : '') +
-            '<text x="' + (x + barW / 2) + '" y="138" text-anchor="middle" font-size="' + (is12 ? '8' : '10') + '" font-weight="700" fill="#64748b">' + m.label + '</text>'
+            '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="4" fill="' + (m.saved > 0 ? 'var(--theme)' : '#e5e7eb') + '" />' +
+            (valLabel && !is12 ? '<text x="' + (x + barW / 2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#6b7280">' + valLabel + '</text>' : '') +
+            '<text x="' + (x + barW / 2) + '" y="138" text-anchor="middle" font-size="' + (is12 ? '8' : '10') + '" font-weight="700" fill="#9ca3af">' + m.label + '</text>'
           );
         }).join('');
 
@@ -2972,7 +3021,7 @@
             ? '<div class="gallery-grid">' + photosOnly.map(function (r) {
                 return '<button type="button" class="gallery-tile" data-action="lightbox-rec" data-id="' + escapeHtml(r.id) + '"><img src="' + r.photoDataUrl + '" alt="" /><div class="gallery-cap">' + r.date.slice(5).replace('-', '/') + ' ' + escapeHtml(r.title) + '</div></button>';
               }).join('') + '</div>'
-            : '<div class="empty-box">写真付きの記録がまだありません📸</div>';
+            : '<div class="empty-box">写真付きの記録がまだありません。</div>';
         } else {
           contentHtml = filtered.length
             ? '<div class="record-list">' + filtered.map(function (r) { return recordItemHtml(r, true); }).join('') + '</div>'
@@ -2981,8 +3030,8 @@
 
         return (
           '<div class="summary-3">' +
-            '<div class="summary-box"><div class="summary-label">累計貯金額</div><div class="summary-val" style="color:var(--theme);">' + formatYen(stats.totalSaved) + '</div></div>' +
-            '<div class="summary-box"><div class="summary-label">累計出費額</div><div class="summary-val" style="color:var(--danger);">' + formatYen(stats.totalSpent) + '</div></div>' +
+            '<div class="summary-box"><div class="summary-label">累計貯金</div><div class="summary-val" style="color:var(--theme);">' + formatYen(stats.totalSaved) + '</div></div>' +
+            '<div class="summary-box"><div class="summary-label">累計出費</div><div class="summary-val" style="color:var(--danger);">' + formatYen(stats.totalSpent) + '</div></div>' +
             '<div class="summary-box"><div class="summary-label">純残高</div><div class="summary-val">' + formatYen(stats.balance) + '</div></div>' +
           '</div>' +
 
@@ -2990,33 +3039,33 @@
 
           '<section class="card">' +
             '<div class="section-header">' +
-              '<h3 class="section-title">📈 貯金推移グラフ</h3>' +
+              '<h3 class="section-title">貯金推移</h3>' +
               '<div class="seg-toggle">' +
                 '<button type="button" class="seg-btn ' + (ui.chartMode === '6m' ? 'active' : '') + '" data-action="chart-mode" data-id="6m">直近6ヶ月</button>' +
                 '<button type="button" class="seg-btn ' + (ui.chartMode === '2027' ? 'active' : '') + '" data-action="chart-mode" data-id="2027">2027年間</button>' +
               '</div>' +
             '</div>' +
             '<div style="font-size:10px;color:var(--text-muted);margin-bottom:4px;">点線：月間目標ペース（約 ' + formatYen(targetPace) + '）</div>' +
-            '<svg viewBox="0 0 320 148" style="width:100%;height:150px;display:block;">' +
-              '<line x1="10" y1="' + targetY + '" x2="310" y2="' + targetY + '" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3" />' +
+            '<svg viewBox="0 0 320 148" style="width:100%;height:148px;display:block;">' +
+              '<line x1="10" y1="' + targetY + '" x2="310" y2="' + targetY + '" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="4 3" />' +
               barsSvg +
             '</svg>' +
           '</section>' +
 
           '<section>' +
             '<div class="section-header">' +
-              '<h3 class="section-title">🗂️ 履歴・アルバム</h3>' +
+              '<h3 class="section-title">履歴・ギャラリー</h3>' +
               '<div class="seg-toggle">' +
-                '<button type="button" class="seg-btn ' + (ui.historyView === 'list' ? 'active' : '') + '" data-action="history-view" data-id="list">履歴一覧</button>' +
-                '<button type="button" class="seg-btn ' + (ui.historyView === 'gallery' ? 'active' : '') + '" data-action="history-view" data-id="gallery">写真ギャラリー</button>' +
+                '<button type="button" class="seg-btn ' + (ui.historyView === 'list' ? 'active' : '') + '" data-action="history-view" data-id="list">一覧</button>' +
+                '<button type="button" class="seg-btn ' + (ui.historyView === 'gallery' ? 'active' : '') + '" data-action="history-view" data-id="gallery">写真</button>' +
               '</div>' +
             '</div>' +
             '<div class="filter-row">' +
               [
                 { id: 'all', label: 'すべて' },
-                { id: 'save', label: '💰 貯金' },
-                { id: 'spend', label: '💸 出費' },
-                { id: 'memory', label: '📝 メモ' }
+                { id: 'save', label: '貯金' },
+                { id: 'spend', label: '出費' },
+                { id: 'memory', label: 'メモ' }
               ].map(function (f) {
                 return '<button type="button" class="filter-pill ' + (ui.historyFilter === f.id ? 'active' : '') + '" data-action="history-filter" data-id="' + f.id + '">' + f.label + '</button>';
               }).join('') +
@@ -3031,29 +3080,29 @@
         const allProf = state.allProfile;
         const allAvHtml = allProf.avatarDataUrl
           ? '<img src="' + allProf.avatarDataUrl + '" alt="" />'
-          : '<span style="color:#ffffff;display:flex;align-items:center;justify-content:center;">' + HEART_SVG_SM + '</span>';
+          : '<span style="color:#ffffff;font-weight:800;">' + escapeHtml(getInitial(allProf.name || '全')) + '</span>';
 
         const oshisListHtml = state.oshis.map(function (o) {
-          const av = o.avatarDataUrl ? '<img src="' + o.avatarDataUrl + '" alt="" />' : '💖';
+          const av = o.avatarDataUrl ? '<img src="' + o.avatarDataUrl + '" alt="" />' : escapeHtml(getInitial(o.name));
           const hasYt = Boolean(extractChannelId(o.youtubeChannelId));
           return (
             '<div class="record-item">' +
-              '<div class="switcher-avatar" style="width:42px;height:42px;border:2px solid ' + o.themeColor + ';font-size:18px;">' + av + '</div>' +
+              '<div class="switcher-avatar" style="width:40px;height:40px;border:1.5px solid ' + o.themeColor + ';font-size:14px;">' + av + '</div>' +
               '<div class="record-body">' +
                 '<div class="record-title">' + escapeHtml(o.name) + '</div>' +
-                '<div class="record-meta">目標 ' + formatYen(o.goalAmount) + (hasYt ? ' ・ 📺 YT連携済' : ' ・ YT未設定') + '</div>' +
+                '<div class="record-meta">目標 ' + formatYen(o.goalAmount) + (hasYt ? ' ・ YT連携済' : ' ・ YT未設定') + '</div>' +
               '</div>' +
-              '<button type="button" class="icon-btn-sm" data-action="edit-oshi" data-id="' + escapeHtml(o.id) + '">✏️</button>' +
-              (state.oshis.length > 1 ? '<button type="button" class="icon-btn-sm del" data-action="del-oshi" data-id="' + escapeHtml(o.id) + '">🗑️</button>' : '') +
+              '<button type="button" class="icon-btn-sm" data-action="edit-oshi" data-id="' + escapeHtml(o.id) + '" title="プロフィール・背景編集">✏️</button>' +
+              (state.oshis.length > 1 ? '<button type="button" class="icon-btn-sm del" data-action="del-oshi" data-id="' + escapeHtml(o.id) + '" title="削除">🗑️</button>' : '') +
             '</div>'
           );
         }).join('');
 
-        const roleLabels = { normal: '通常', live_solo: '🔴 ライブ(個人)', live_collab: '🤝 ライブ(コラボ)', video: '🎬 通常動画', shorts: '📱 ショート動画' };
+        const roleLabels = { normal: '通常', live_solo: 'ライブ(個人)', live_collab: 'ライブ(コラボ)', video: '通常動画', shorts: 'ショート動画' };
         const rulesListHtml = state.rules.map(function (r) {
           return (
-            '<div class="record-item" style="padding:8px 10px;">' +
-              '<span style="font-size:18px;">' + escapeHtml(r.emoji) + '</span>' +
+            '<div class="record-item" style="padding:9px 11px;">' +
+              '<span style="font-size:17px;">' + escapeHtml(r.emoji) + '</span>' +
               '<div class="record-body">' +
                 '<div class="record-title">' + escapeHtml(r.label) + '</div>' +
                 '<div class="record-meta" style="color:var(--theme);font-weight:700;">+' + formatYen(r.amount) + ' ・ ' + (roleLabels[r.ruleRole] || '通常') + '</div>' +
@@ -3068,34 +3117,32 @@
 
         return (
           '<section class="card">' +
-            '<div class="section-header">' +
-              '<h3 class="section-title">✨ 全員まとめの表示設定</h3>' +
-            '</div>' +
+            '<div class="section-header"><h3 class="section-title">全員まとめの表示設定</h3></div>' +
             '<div class="record-item">' +
-              '<div class="switcher-avatar" style="width:42px;height:42px;background:' + escapeHtml(allProf.themeColor) + ';border:2px solid ' + escapeHtml(allProf.themeColor) + ';">' + allAvHtml + '</div>' +
+              '<div class="switcher-avatar" style="width:40px;height:40px;background:' + escapeHtml(allProf.themeColor) + ';">' + allAvHtml + '</div>' +
               '<div class="record-body">' +
                 '<div class="record-title">' + escapeHtml(allProf.name || '全員まとめ') + '</div>' +
                 '<div class="record-meta">' + escapeHtml(allProf.goalTitle || 'みんなの推し活資金') + '</div>' +
               '</div>' +
-              '<button type="button" class="icon-btn-sm" data-action="open-edit-all">✏️</button>' +
+              '<button type="button" class="icon-btn-sm" data-action="open-edit-all" title="表示・背景編集">✏️</button>' +
             '</div>' +
           '</section>' +
 
           '<section class="card">' +
             '<div class="section-header">' +
-              '<h3 class="section-title">💖 推しリスト管理（' + state.oshis.length + '人）</h3>' +
-              '<button type="button" class="btn-primary-pill" data-action="open-add-oshi" style="padding:6px 11px;font-size:11px;">＋ 新しい推しを追加</button>' +
+              '<h3 class="section-title">推しリスト管理（' + state.oshis.length + '人）</h3>' +
+              '<button type="button" class="btn-primary-pill" data-action="open-add-oshi">＋ 追加</button>' +
             '</div>' +
             '<div class="record-list">' + oshisListHtml + '</div>' +
           '</section>' +
 
           '<section class="card">' +
-            '<div class="section-header"><h3 class="section-title">✨ ワンタップルールの編集</h3></div>' +
+            '<div class="section-header"><h3 class="section-title">ワンタップルールの編集</h3></div>' +
             '<div class="record-list" style="margin-bottom:12px;">' + rulesListHtml + '</div>' +
-            '<form id="form-rule" style="border-top:1px solid var(--border);padding-top:10px;">' +
-              '<div style="font-size:11px;font-weight:800;color:var(--text-sub);margin-bottom:6px;">' + (editRule ? 'ルールを編集中' : '新しいルールを追加') + '</div>' +
+            '<form id="form-rule" style="border-top:1px solid var(--border);padding-top:12px;">' +
+              '<div style="font-size:11px;font-weight:700;color:var(--text-sub);margin-bottom:6px;">' + (editRule ? 'ルールを編集中' : '新しいルールを追加') + '</div>' +
               '<div style="display:flex;gap:6px;margin-bottom:8px;">' +
-                '<input type="text" class="form-input" id="rule-emoji" value="' + escapeHtml(editRule ? editRule.emoji : '✨') + '" style="width:50px;text-align:center;" maxlength="2" />' +
+                '<input type="text" class="form-input" id="rule-emoji" value="' + escapeHtml(editRule ? editRule.emoji : '✨') + '" style="width:48px;text-align:center;" maxlength="2" />' +
                 '<input type="text" class="form-input" id="rule-label" value="' + escapeHtml(editRule ? editRule.label : '') + '" placeholder="ルール名" style="flex:1;" required />' +
                 '<input type="number" class="form-input" id="rule-amount" value="' + (editRule ? editRule.amount : 500) + '" min="1" style="width:82px;" required />' +
               '</div>' +
@@ -3114,36 +3161,41 @@
           '</section>' +
 
           '<section class="card">' +
-            '<div class="section-header"><h3 class="section-title">📺 YouTube RSS連携設定</h3><span class="badge badge-done">API不要</span></div>' +
+            '<div class="section-header"><h3 class="section-title">YouTube RSS連携</h3><span class="badge badge-done">API不要</span></div>' +
             '<div class="form-row-2" style="margin-bottom:10px;">' +
               '<div><label class="form-label">対象期間（開始）</label><input type="date" class="form-input" id="rss-start" value="' + escapeHtml(rss.startDate) + '" /></div>' +
               '<div><label class="form-label">対象期間（終了）</label><input type="date" class="form-input" id="rss-end" value="' + escapeHtml(rss.endDate) + '" /></div>' +
             '</div>' +
-            '<label class="toggle-row"><div><div class="toggle-title">自動チェックON/OFF</div><div class="toggle-sub">起動時＆30分ごとに新着を確認</div></div><input type="checkbox" id="rss-auto" ' + (rss.autoCheckOnOpen ? 'checked' : '') + ' /></label>' +
-            '<div style="margin:10px 0;padding:10px;border-radius:12px;background:var(--theme-softer);border:1px solid var(--theme-border);font-size:11px;">' +
-              '<div style="font-weight:800;margin-bottom:5px;">ワンタップルール連動中の金額（自動適用）</div>' +
+            '<label class="toggle-row"><div><div class="toggle-title">自動チェック</div><div class="toggle-sub">起動時＆30分ごとに新着を確認（最終: ' + escapeHtml(formatTime(rss.lastCheckedAt)) + '）</div></div><input type="checkbox" id="rss-auto" ' + (rss.autoCheckOnOpen ? 'checked' : '') + ' /></label>' +
+            '<div style="margin:10px 0;padding:10px;border-radius:12px;background:var(--bg-app);border:1px solid var(--border);font-size:11px;">' +
+              '<div style="font-weight:700;color:var(--text-sub);margin-bottom:6px;">ルール連動中の自動金額</div>' +
               '<div style="display:flex;flex-wrap:wrap;gap:5px;">' +
-                '<span class="badge badge-live">🔴 ライブ個人 ' + formatYen(getRoleAmount('live_solo')) + '</span>' +
-                '<span class="badge badge-collab">🤝 ライブコラボ ' + formatYen(getRoleAmount('live_collab')) + '</span>' +
+                '<span class="badge badge-live">🔴 個人 ' + formatYen(getRoleAmount('live_solo')) + '</span>' +
+                '<span class="badge badge-collab">🤝 コラボ ' + formatYen(getRoleAmount('live_collab')) + '</span>' +
                 '<span class="badge badge-video">🎬 動画 ' + formatYen(getRoleAmount('video')) + '</span>' +
                 '<span class="badge badge-shorts">📱 ショート ' + formatYen(getRoleAmount('shorts')) + '</span>' +
               '</div>' +
             '</div>' +
             '<div class="form-group"><label class="form-label">コラボ判定キーワード（カンマ区切り）</label><input type="text" class="form-input" id="rss-kws" value="' + escapeHtml(rss.collabKeywords) + '" /></div>' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-sub);margin-bottom:10px;">' +
-              '<span>除外（処理済）動画：<strong>' + (state.processedVideoIds ? state.processedVideoIds.length : 0) + '件</strong></span>' +
-              '<button type="button" class="link-btn" data-action="reset-processed">除外リストをリセット</button>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-sub);margin-bottom:12px;">' +
+              '<span>処理済み動画：<strong>' + (state.processedVideoIds ? state.processedVideoIds.length : 0) + '件</strong></span>' +
+              '<button type="button" class="link-btn accent" data-action="reset-processed">除外リストをリセット</button>' +
+            '</div>' +
+            /* テスト・動作確認エリア（ホーム画面から移動） */
+            '<div style="border-top:1px solid var(--border);padding-top:12px;">' +
+              '<div style="font-size:11px;font-weight:700;color:var(--text-sub);margin-bottom:8px;">テスト・動作確認</div>' +
+              '<button type="button" class="btn-gray" data-action="load-demo" style="width:100%;">🎬 デモ配信で動作テスト（2027年1月サンプル）</button>' +
             '</div>' +
           '</section>' +
 
           '<section class="card">' +
-            '<div class="section-header"><h3 class="section-title">💾 バックアップ・復元</h3><span style="font-size:10px;color:var(--text-muted);font-weight:700;">' + escapeHtml(storageStatus) + '</span></div>' +
+            '<div class="section-header"><h3 class="section-title">バックアップ・復元</h3><span style="font-size:10px;color:var(--text-muted);font-weight:600;">' + escapeHtml(storageStatus) + '</span></div>' +
             '<div class="form-row-2" style="margin-bottom:10px;">' +
               '<button type="button" class="btn-gray" data-action="export-json">📤 JSON書き出し</button>' +
               '<button type="button" class="btn-gray" data-action="import-json">📥 JSON読み込み</button>' +
               '<input type="file" id="inp-import-json" accept="application/json" class="hidden" />' +
             '</div>' +
-            '<button type="button" class="btn-danger-outline" data-action="reset-all">🔄 すべてのデータを初期化する</button>' +
+            '<button type="button" class="btn-danger-outline" data-action="reset-all">すべてのデータを初期化する</button>' +
           '</section>'
         );
       }
@@ -3165,7 +3217,7 @@
               '<p style="font-size:12px;color:var(--text-sub);margin:0 0 16px;line-height:1.6;">' + escapeHtml(message) + '</p>' +
               '<div class="form-row-2">' +
                 '<button type="button" class="btn-gray" data-action="close-modal">キャンセル</button>' +
-                '<button type="button" class="btn-cta-full" id="cfm-ok-btn" style="background:var(--danger);padding:10px;">実行する</button>' +
+                '<button type="button" class="btn-cta-full" id="cfm-ok-btn" style="background:var(--danger);box-shadow:none;padding:10px;">実行する</button>' +
               '</div>' +
             '</div>' +
           '</div>';
@@ -3194,11 +3246,11 @@
           '<div class="modal-backdrop" data-action="close-modal">' +
             '<div class="modal-sheet" data-stop="1">' +
               '<div class="modal-header">' +
-                '<h3 class="modal-title">📅 ' + escapeHtml(dateStr.replace(/-/g, '/')) + ' の記録</h3>' +
+                '<h3 class="modal-title">' + escapeHtml(dateStr.replace(/-/g, '/')) + ' の記録</h3>' +
                 '<button type="button" class="btn-close-circle" data-action="close-modal">✕</button>' +
               '</div>' +
               '<div style="max-height:52vh;overflow-y:auto;margin-bottom:14px;">' + listHtml + '</div>' +
-              '<button type="button" class="btn-cta-full" data-action="add-for-day" data-id="' + escapeHtml(dateStr) + '" style="' + (isSpend ? 'background:var(--danger);' : '') + '">' +
+              '<button type="button" class="btn-cta-full" data-action="add-for-day" data-id="' + escapeHtml(dateStr) + '" style="' + (isSpend ? 'background:var(--danger);box-shadow:0 6px 16px var(--danger-border);' : '') + '">' +
                 (isSpend ? '＋ この日に出費を追加' : '＋ この日に記録を追加') +
               '</button>' +
             '</div>' +
@@ -3210,10 +3262,10 @@
         const draft = {
           name: cur.name || '全員まとめ',
           goalTitle: cur.goalTitle || 'みんなの推し活資金',
-          themeColor: cur.themeColor || '#8b5cf6',
+          themeColor: cur.themeColor || '#7c3aed',
           avatarDataUrl: cur.avatarDataUrl || null,
           heroBgType: cur.heroBgType || 'theme',
-          heroBgColor: cur.heroBgColor || cur.themeColor || '#8b5cf6',
+          heroBgColor: cur.heroBgColor || cur.themeColor || '#7c3aed',
           heroBgGradient: cur.heroBgGradient !== false,
           heroBgImageDataUrl: cur.heroBgImageDataUrl || null,
           heroBgPosition: cur.heroBgPosition || 'center',
@@ -3243,8 +3295,8 @@
                 '</div>' +
                 '<form id="ae-form">' +
                   '<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">' +
-                    '<div class="hero-avatar" style="background:' + escapeHtml(draft.themeColor) + ';border-color:' + escapeHtml(draft.themeColor) + ';">' +
-                      (draft.avatarDataUrl ? '<img src="' + draft.avatarDataUrl + '" alt="" />' : HEART_SVG_LG) +
+                    '<div class="switcher-avatar" style="width:46px;height:46px;background:' + escapeHtml(draft.themeColor) + ';color:#ffffff;font-size:16px;">' +
+                      (draft.avatarDataUrl ? '<img src="' + draft.avatarDataUrl + '" alt="" />' : escapeHtml(getInitial(draft.name))) +
                     '</div>' +
                     '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
                       '<input type="file" id="ae-av-inp" accept="image/*" class="hidden" />' +
@@ -3254,8 +3306,8 @@
                   '</div>' +
                   '<div class="form-group"><label class="form-label">表示名</label><input type="text" class="form-input" id="ae-name" value="' + escapeHtml(draft.name) + '" required /></div>' +
                   '<div class="form-group"><label class="form-label">目標タイトル</label><input type="text" class="form-input" id="ae-gtitle" value="' + escapeHtml(draft.goalTitle) + '" /></div>' +
-                  '<div class="form-group"><label class="form-label">テーマカラー（ボタン・ゲージ色）</label><div class="color-swatches">' + swatches +
-                    '<label class="swatch-btn" style="border:2px dashed #94a3b8;color:#475569;position:relative;overflow:hidden;">＋<input type="color" id="ae-custom-col" value="' + escapeHtml(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
+                  '<div class="form-group"><label class="form-label">テーマカラー</label><div class="color-swatches">' + swatches +
+                    '<label class="swatch-btn" style="border:1.5px dashed #9ca3af;color:#4b5563;position:relative;overflow:hidden;">＋<input type="color" id="ae-custom-col" value="' + escapeHtml(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
                   '</div></div>' +
                   renderHeroBgEditorSection(draft, 'ae') +
                   '<button type="submit" class="btn-cta-full" style="background:' + escapeHtml(draft.themeColor) + ';">保存する</button>' +
@@ -3275,19 +3327,10 @@
           });
 
           root.querySelectorAll('[data-ac]').forEach(function (b) {
-            b.addEventListener('click', function () {
-              syncFields();
-              draft.themeColor = b.getAttribute('data-ac');
-              draw();
-            });
+            b.addEventListener('click', function () { syncFields(); draft.themeColor = b.getAttribute('data-ac'); draw(); });
           });
 
-          document.getElementById('ae-custom-col').addEventListener('change', function (e) {
-            syncFields();
-            draft.themeColor = e.target.value;
-            draw();
-          });
-
+          document.getElementById('ae-custom-col').addEventListener('change', function (e) { syncFields(); draft.themeColor = e.target.value; draw(); });
           bindHeroBgEditorEvents(root, draft, 'ae', syncFields, draw);
 
           document.getElementById('ae-form').addEventListener('submit', function (e) {
@@ -3296,10 +3339,10 @@
             state.allProfile = {
               name: draft.name.trim() || '全員まとめ',
               goalTitle: draft.goalTitle.trim() || 'みんなの推し活資金',
-              themeColor: draft.themeColor || '#8b5cf6',
+              themeColor: draft.themeColor || '#7c3aed',
               avatarDataUrl: draft.avatarDataUrl || null,
               heroBgType: draft.heroBgType || 'theme',
-              heroBgColor: draft.heroBgColor || draft.themeColor || '#8b5cf6',
+              heroBgColor: draft.heroBgColor || draft.themeColor || '#7c3aed',
               heroBgGradient: draft.heroBgGradient !== false,
               heroBgImageDataUrl: draft.heroBgImageDataUrl || null,
               heroBgPosition: draft.heroBgPosition || 'center',
@@ -3308,7 +3351,7 @@
             closeModal();
             saveState();
             render();
-            showToast('全員まとめの表示・背景設定を保存しました', '✅');
+            showToast('全員まとめの設定を保存しました', '✅');
           });
         }
         draw();
@@ -3350,8 +3393,8 @@
                 '</div>' +
                 '<form id="oe-form">' +
                   '<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">' +
-                    '<div class="hero-avatar" style="background:var(--theme-soft);border-color:' + draft.themeColor + ';color:' + draft.themeColor + ';">' +
-                      (draft.avatarDataUrl ? '<img src="' + draft.avatarDataUrl + '" alt="" />' : '💖') +
+                    '<div class="switcher-avatar" style="width:46px;height:46px;border:2px solid ' + draft.themeColor + ';font-size:16px;">' +
+                      (draft.avatarDataUrl ? '<img src="' + draft.avatarDataUrl + '" alt="" />' : escapeHtml(getInitial(draft.name))) +
                     '</div>' +
                     '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
                       '<input type="file" id="oe-av-inp" accept="image/*" class="hidden" />' +
@@ -3360,8 +3403,8 @@
                     '</div>' +
                   '</div>' +
                   '<div class="form-group"><label class="form-label">推し名</label><input type="text" class="form-input" id="oe-name" value="' + escapeHtml(draft.name) + '" required /></div>' +
-                  '<div class="form-group"><label class="form-label">推しカラー（ボタン・ゲージ色）</label><div class="color-swatches">' + swatches +
-                    '<label class="swatch-btn" style="border:2px dashed #94a3b8;color:#475569;position:relative;overflow:hidden;">＋<input type="color" id="oe-custom-col" value="' + escapeHtml(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
+                  '<div class="form-group"><label class="form-label">推しカラー</label><div class="color-swatches">' + swatches +
+                    '<label class="swatch-btn" style="border:1.5px dashed #9ca3af;color:#4b5563;position:relative;overflow:hidden;">＋<input type="color" id="oe-custom-col" value="' + escapeHtml(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
                   '</div></div>' +
                   renderHeroBgEditorSection(draft, 'oe') +
                   '<div class="form-group"><label class="form-label">目標タイトル</label><input type="text" class="form-input" id="oe-gtitle" value="' + escapeHtml(draft.goalTitle) + '" /></div>' +
@@ -3384,19 +3427,10 @@
           });
 
           root.querySelectorAll('[data-oc]').forEach(function (b) {
-            b.addEventListener('click', function () {
-              syncFields();
-              draft.themeColor = b.getAttribute('data-oc');
-              draw();
-            });
+            b.addEventListener('click', function () { syncFields(); draft.themeColor = b.getAttribute('data-oc'); draw(); });
           });
 
-          document.getElementById('oe-custom-col').addEventListener('change', function (e) {
-            syncFields();
-            draft.themeColor = e.target.value;
-            draw();
-          });
-
+          document.getElementById('oe-custom-col').addEventListener('change', function (e) { syncFields(); draft.themeColor = e.target.value; draw(); });
           bindHeroBgEditorEvents(root, draft, 'oe', syncFields, draw);
 
           document.getElementById('oe-form').addEventListener('submit', function (e) {
@@ -3413,7 +3447,7 @@
             } else {
               state.oshis.push(draft);
               state.selectedOshiId = draft.id;
-              showToast('「' + draft.name + '」を追加しました！', '🎉');
+              showToast('「' + draft.name + '」を追加しました', '🎉');
             }
             closeModal();
             saveState();
@@ -3428,16 +3462,16 @@
         root.innerHTML =
           '<div class="modal-backdrop" id="lb-bg" style="align-items:center;padding:16px;">' +
             '<div class="modal-sheet" data-stop="1" style="border-radius:22px;padding:0;overflow:hidden;">' +
-              '<div style="background:#0f172a;position:relative;display:flex;justify-content:center;max-height:60vh;">' +
+              '<div style="background:#111827;position:relative;display:flex;justify-content:center;max-height:60vh;">' +
                 '<img src="' + info.src + '" alt="" style="max-width:100%;max-height:60vh;object-fit:contain;" />' +
                 '<button type="button" class="btn-close-circle" id="lb-close" style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.65);color:#ffffff;">✕</button>' +
               '</div>' +
               '<div style="padding:14px 16px;">' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-muted);font-weight:700;">' +
                   '<div style="display:flex;align-items:center;gap:6px;">' + (info.oshiId ? oshiBadgeHtml(info.oshiId) : '') + '<span>' + escapeHtml(info.date || '') + '</span></div>' +
-                  (info.amountText ? '<span style="color:var(--theme);font-weight:900;">' + escapeHtml(info.amountText) + '</span>' : '') +
+                  (info.amountText ? '<span style="color:var(--theme);font-weight:800;">' + escapeHtml(info.amountText) + '</span>' : '') +
                 '</div>' +
-                '<div style="font-size:14px;font-weight:900;margin-top:6px;">' + escapeHtml(info.title || '') + '</div>' +
+                '<div style="font-size:14px;font-weight:800;margin-top:6px;">' + escapeHtml(info.title || '') + '</div>' +
                 (info.memo ? '<div style="font-size:12px;color:var(--text-sub);margin-top:4px;">' + escapeHtml(info.memo) + '</div>' : '') +
                 (info.backFn ? '<button type="button" class="btn-gray" id="lb-back" style="width:100%;margin-top:12px;">確認画面に戻る</button>' : '') +
               '</div>' +
@@ -3469,7 +3503,7 @@
             '<div class="modal-backdrop" data-action="close-modal">' +
               '<div class="modal-sheet" data-stop="1">' +
                 '<div class="modal-header">' +
-                  '<h3 class="modal-title">' + (rec ? '記録を編集する' : '記録・写真を追加する') + '</h3>' +
+                  '<h3 class="modal-title">' + (rec ? '記録を編集' : '記録を追加') + '</h3>' +
                   '<button type="button" class="btn-close-circle" data-action="close-modal">✕</button>' +
                 '</div>' +
                 '<div class="seg-toggle" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:12px;">' +
@@ -3480,7 +3514,7 @@
                 '<form id="rec-form">' +
                   '<div class="form-group"><label class="form-label">対象の推し</label><select class="form-input" id="rec-oshi">' + oshiOpts + '</select></div>' +
                   '<div class="form-group">' +
-                    '<label class="form-label">写真添付（推し画像・カフェ・グッズ写真など）</label>' +
+                    '<label class="form-label">写真添付</label>' +
                     '<input type="file" id="rec-photo-inp" accept="image/*" class="hidden" />' +
                     (curPhoto
                       ? '<div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);">' +
@@ -3489,17 +3523,17 @@
                             '<button type="button" class="btn-gray" id="btn-rec-photo" style="padding:5px 10px;">変更</button>' +
                             '<button type="button" class="btn-gray" id="btn-rec-photo-del" style="padding:5px 10px;background:var(--danger);color:#ffffff;">削除</button>' +
                           '</div></div>'
-                      : '<button type="button" class="btn-gray" id="btn-rec-photo" style="width:100%;padding:13px;border:1.5px dashed #cbd5e1;">📷 写真を選んで添付する（自動軽量化）</button>') +
+                      : '<button type="button" class="btn-gray" id="btn-rec-photo" style="width:100%;padding:13px;border:1px dashed #cbd5e1;">📷 写真を選んで添付（自動軽量化）</button>') +
                   '</div>' +
                   (curType !== 'memory'
-                    ? '<div class="form-group"><label class="form-label">金額（円）</label><input type="number" class="form-input" id="rec-amt" value="' + escapeHtml(curAmount) + '" min="1" required placeholder="1000" style="font-size:18px;font-weight:900;" /></div>'
+                    ? '<div class="form-group"><label class="form-label">金額（円）</label><input type="number" class="form-input" id="rec-amt" value="' + escapeHtml(curAmount) + '" min="1" required placeholder="1000" style="font-size:18px;font-weight:800;" /></div>'
                     : '') +
                   '<div class="form-group"><label class="form-label">タイトル</label><input type="text" class="form-input" id="rec-title" value="' + escapeHtml(curTitle) + '" placeholder="例：推しカフェ / アクスタ / 毎日コツコツ" /></div>' +
                   '<div class="form-row-2">' +
                     '<div class="form-group"><label class="form-label">日付</label><input type="date" class="form-input" id="rec-date" value="' + escapeHtml(curDate) + '" /></div>' +
-                    '<div class="form-group"><label class="form-label">メモ（任意）</label><input type="text" class="form-input" id="rec-memo" value="' + escapeHtml(curMemo) + '" placeholder="ひとことメモ" /></div>' +
+                    '<div class="form-group"><label class="form-label">メモ（任意）</label><input type="text" class="form-input" id="rec-memo" value="' + escapeHtml(curMemo) + '" placeholder="ひとこと" /></div>' +
                   '</div>' +
-                  '<button type="submit" class="btn-cta-full" style="background:' + (curType === 'spend' ? 'var(--danger)' : curType === 'memory' ? '#334155' : 'var(--theme)') + ';">' + (rec ? 'この内容で更新する' : '保存する') + '</button>' +
+                  '<button type="submit" class="btn-cta-full" style="background:' + (curType === 'spend' ? 'var(--danger)' : curType === 'memory' ? '#374151' : 'var(--theme)') + ';">' + (rec ? '更新する' : '保存する') + '</button>' +
                 '</form>' +
               '</div>' +
             '</div>';
@@ -3559,7 +3593,7 @@
               if (curType === 'save') {
                 const targetOshi = getOshiById(oshiIdVal);
                 triggerConfetti(targetOshi ? targetOshi.themeColor : null);
-                showToast(titleVal + ' +' + formatYen(amt) + ' 貯金しました！', '🎉');
+                showToast(titleVal + ' +' + formatYen(amt), '🎉');
               } else {
                 showToast('記録を保存しました', '✨');
               }
@@ -3598,10 +3632,10 @@
                       '<label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;">' +
                         '<input type="checkbox" data-chk="' + escapeHtml(d.videoId) + '" ' + (d.selected ? 'checked' : '') + ' style="margin-top:3px;" />' +
                         '<div style="flex:1;min-width:0;">' +
-                          '<div style="font-size:12px;font-weight:800;">' + escapeHtml(d.title) + '</div>' +
+                          '<div style="font-size:12px;font-weight:700;">' + escapeHtml(d.title) + '</div>' +
                           '<div style="font-size:10px;color:var(--text-muted);margin-top:2px;display:flex;justify-content:space-between;">' +
                             '<span>' + escapeHtml(d.date) + '</span>' +
-                            '<a href="' + escapeHtml(d.watchUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#ef4444;font-weight:800;text-decoration:none;">YouTube ↗</a>' +
+                            '<a href="' + escapeHtml(d.watchUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#dc2626;font-weight:700;text-decoration:none;">YouTube ↗</a>' +
                           '</div>' +
                         '</div>' +
                       '</label>' +
@@ -3616,9 +3650,9 @@
                             '<button type="button" class="type-pill-btn ' + (d.streamType === 'collab' ? 'active-collab' : '') + '" data-stype="collab" data-vid="' + escapeHtml(d.videoId) + '">🤝 コラボ</button>' +
                           '</div>'
                         : '') +
-                      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:11px;">' +
-                        '<span style="color:var(--text-sub);font-weight:700;">ルール連動額</span>' +
-                        '<span style="font-size:13px;font-weight:900;color:var(--theme);">+' + formatYen(amt) + '</span>' +
+                      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid var(--border);font-size:11px;">' +
+                        '<span style="color:var(--text-sub);">ルール連動額</span>' +
+                        '<span style="font-size:13px;font-weight:800;color:var(--theme);">+' + formatYen(amt) + '</span>' +
                       '</div>' +
                     '</div>' +
                   '</div>'
@@ -3629,7 +3663,7 @@
             '<div class="modal-backdrop" data-action="close-modal">' +
               '<div class="modal-sheet" data-stop="1">' +
                 '<div class="modal-header">' +
-                  '<h3 class="modal-title">📺 新着配信・動画の確認 (' + drafts.length + '件)</h3>' +
+                  '<h3 class="modal-title">新着配信・動画の確認 (' + drafts.length + '件)</h3>' +
                   '<button type="button" class="btn-close-circle" data-action="close-modal">✕</button>' +
                 '</div>' +
                 '<div style="max-height:48vh;overflow-y:auto;">' + cardsHtml + '</div>' +
@@ -3735,15 +3769,15 @@
             '<div class="modal-backdrop" data-action="close-modal">' +
               '<div class="modal-sheet" data-stop="1">' +
                 '<div class="modal-header">' +
-                  '<h3 class="modal-title">🔗 YouTube URLから追加</h3>' +
+                  '<h3 class="modal-title">YouTube URLから追加</h3>' +
                   '<button type="button" class="btn-close-circle" data-action="close-modal">✕</button>' +
                 '</div>' +
                 '<div class="form-group"><label class="form-label">対象の推し</label><select class="form-input" id="url-oshi">' + oshiOpts + '</select></div>' +
                 '<div class="form-group">' +
-                  '<label class="form-label">YouTube URL（watch / youtu.be / shorts / live 対応）</label>' +
+                  '<label class="form-label">YouTube URL</label>' +
                   '<div style="display:flex;gap:6px;">' +
                     '<input type="text" class="form-input" id="url-inp" placeholder="https://www.youtube.com/watch?v=..." style="flex:1;" />' +
-                    '<button type="button" class="btn-soft" id="url-load" style="padding:0 12px;">読込</button>' +
+                    '<button type="button" class="btn-soft" id="url-load" style="padding:0 14px;">読込</button>' +
                   '</div>' +
                 '</div>' +
                 (vid
@@ -3764,12 +3798,12 @@
                           : '') +
                         '<div class="form-row-2" style="margin-top:10px;align-items:end;">' +
                           '<div><label class="form-label">日付</label><input type="date" class="form-input" id="url-date" value="' + date + '" /></div>' +
-                          '<div style="text-align:right;padding-bottom:6px;"><div style="font-size:10px;color:var(--text-muted);">ルール連動額</div><div style="font-size:16px;font-weight:900;color:var(--theme);">+' + formatYen(amt) + '</div></div>' +
+                          '<div style="text-align:right;padding-bottom:6px;"><div style="font-size:10px;color:var(--text-muted);">ルール連動額</div><div style="font-size:16px;font-weight:800;color:var(--theme);">+' + formatYen(amt) + '</div></div>' +
                         '</div>' +
                         '<label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;font-weight:700;"><input type="checkbox" id="url-thumb" ' + (saveThumb ? 'checked' : '') + ' /> サムネを写真保存</label>' +
                       '</div>' +
                     '</div>' +
-                    '<button type="button" class="btn-cta-full" id="url-save">カウント＆貯金する（+' + formatYen(amt) + '）</button>'
+                    '<button type="button" class="btn-cta-full" id="url-save">カウント＆貯金（+' + formatYen(amt) + '）</button>'
                   : '<div class="empty-box">URLを貼って「読込」を押してください。</div>') +
               '</div>' +
             '</div>';
@@ -3848,7 +3882,7 @@
         } catch (err) {
           main.innerHTML =
             '<div class="card" style="border-color:var(--danger);">' +
-              '<h3 style="margin:0 0 6px;color:var(--danger);font-size:14px;">⚠️ 画面の描画中にエラーが発生しました</h3>' +
+              '<h3 style="margin:0 0 6px;color:var(--danger);font-size:14px;">⚠️ 描画エラー</h3>' +
               '<p style="font-size:11px;color:var(--text-sub);margin:0;">' + escapeHtml(err && err.message ? err.message : String(err)) + '</p>' +
             '</div>';
         }
@@ -3981,7 +4015,7 @@
           });
           saveState();
           triggerConfetti(targetOshi.themeColor);
-          showToast('【' + targetOshi.name + '】' + rule.emoji + ' ' + rule.label + ' +' + formatYen(amt), '🎉');
+          showToast(rule.emoji + ' ' + rule.label + ' +' + formatYen(amt), '🎉');
           render();
         } else if (action === 'check-rss') {
           checkYouTubeRss(false);
