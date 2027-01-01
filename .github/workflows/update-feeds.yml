@@ -1,1 +1,99 @@
+name: Update YouTube Feeds
 
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch YouTube RSS feeds
+        run: |
+          python3 - << 'EOF'
+          import json
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+
+          CHANNELS = [
+              "UCgmFrRcyH7d1zR9sIVQhFow",  # ローレン・イロアス
+              "UCSFCh5NL4qXrAy9u-u2lX3g",  # 葛葉
+              "UCgZ0pH7j6c9z-pkOG3PYw1Q",  # 星導ショウ
+              "UCqc7_so3xdZJnSlfDjphwpg",  # Mondo
+              "UCWueV72q02od55xENhVrI8g",  # VanilLa
+          ]
+
+          NS = {
+              "atom": "http://www.w3.org/2005/Atom",
+              "yt": "http://www.youtube.com/xml/schemas/2015",
+          }
+
+          def fetch_rss(url, kind):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as res:
+                      xml_data = res.read()
+              except Exception:
+                  return []
+              root = ET.fromstring(xml_data)
+              items = []
+              for entry in root.findall("atom:entry", NS):
+                  vid_el = entry.find("yt:videoId", NS)
+                  title_el = entry.find("atom:title", NS)
+                  pub_el = entry.find("atom:published", NS)
+                  if vid_el is None or not vid_el.text:
+                      continue
+                  vid = vid_el.text.strip()
+                  items.append({
+                      "id": vid,
+                      "videoId": vid,
+                      "title": (title_el.text or "").strip() if title_el is not None else "",
+                      "published": (pub_el.text or "").strip() if pub_el is not None else "",
+                      "url": f"https://www.youtube.com/watch?v={vid}",
+                      "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                      "type": kind,
+                  })
+              return items
+
+          channels_data = {}
+          for cid in CHANNELS:
+              suf = cid[2:]
+              live = fetch_rss(f"https://www.youtube.com/feeds/videos.xml?playlist_id=UULV{suf}", "live")
+              video = fetch_rss(f"https://www.youtube.com/feeds/videos.xml?playlist_id=UULF{suf}", "video")
+              short = fetch_rss(f"https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH{suf}", "short")
+              merged = {}
+              for item in live + short + video:
+                  if item["id"] not in merged:
+                      merged[item["id"]] = item
+              if not merged:
+                  for item in fetch_rss(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", "video"):
+                      merged[item["id"]] = item
+              channels_data[cid] = {
+                  "live": live,
+                  "video": video,
+                  "short": short,
+                  "items": sorted(merged.values(), key=lambda x: x["published"], reverse=True),
+              }
+
+          output = {
+              "updatedAt": datetime.now(timezone.utc).isoformat(),
+              "channels": channels_data,
+          }
+
+          with open("feeds.json", "w", encoding="utf-8") as f:
+              json.dump(output, f, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Commit and push feeds.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add feeds.json
+          git diff --staged --quiet || (git commit -m "Update YouTube feeds" && git push)
