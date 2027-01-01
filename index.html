@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>私の推し活貯金箱</title>
   <style>
     :root {
       /* 推しカラー（要所1割のみに使用） */
-      --theme: #ec4899;
-      --theme-dark: #be185d;
-      --theme-soft: rgba(236, 72, 153, 0.10);
-      --theme-softer: rgba(236, 72, 153, 0.05);
-      --theme-border: rgba(236, 72, 153, 0.25);
+      --theme: #d63b48;
+      --theme-dark: #a32631;
+      --theme-soft: rgba(214, 59, 72, 0.10);
+      --theme-softer: rgba(214, 59, 72, 0.05);
+      --theme-border: rgba(214, 59, 72, 0.28);
 
       /* 無彩色ベース（9割） */
       --bg-outer: #e5e7eb;
@@ -381,6 +383,14 @@
       z-index: 2;
     }
 
+    .hero-left-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
     .hero-glass-pill {
       display: inline-flex;
       align-items: center;
@@ -394,7 +404,8 @@
       font-size: 11px;
       font-weight: 700;
       color: #ffffff;
-      max-width: 65%;
+      max-width: 100%;
+      min-width: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -402,7 +413,13 @@
 
     .hero-glass-pill.streak {
       padding: 4px 10px;
-      max-width: none;
+      flex-shrink: 0;
+    }
+
+    .hero-glass-pill.bday {
+      padding: 4px 9px;
+      font-size: 10.5px;
+      opacity: 0.94;
       flex-shrink: 0;
     }
 
@@ -1045,6 +1062,28 @@
       font-weight: 700;
     }
 
+    .cal-bday-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    .cal-bday-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5px;
+    }
+
+    .cal-bday-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 0.5px solid rgba(255, 255, 255, 0.75);
+    }
+
     .cal-cell-bot {
       width: 100%;
       text-align: center;
@@ -1083,6 +1122,34 @@
       font-size: 8px;
       padding: 1px 4px;
       border-radius: 999px;
+    }
+
+    /* Day Detail Birthday Chips */
+    .bday-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .bday-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .bday-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
     /* Stats & Gallery */
@@ -1289,6 +1356,23 @@
       font-weight: 700;
       padding: 11px;
       border-radius: 14px;
+    }
+
+    /* Quick Amount Chips */
+    .quick-amt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .quick-amt-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
     }
 
     /* Forms & Modals */
@@ -1560,7 +1644,7 @@
       color: var(--text-sub);
     }
 
-    /* Toast & Confetti */
+    /* Toast */
     .toast {
       position: fixed;
       bottom: calc(92px + env(safe-area-inset-bottom, 0px));
@@ -1581,37 +1665,18 @@
       pointer-events: none;
       white-space: nowrap;
     }
-
-    .confetti-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 100;
-      overflow: hidden;
-    }
-
-    .confetti-piece {
-      position: absolute;
-      width: 7px;
-      height: 5px;
-      border-radius: 2px;
-      animation: confettiFall 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
-    }
-
-    @keyframes confettiFall {
-      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
-      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(320deg) scale(0.4); }
-    }
   </style>
 </head>
 <body>
   <div class="app-shell">
+    <!-- Top Sticky Oshi Switcher -->
     <div class="switcher-wrap" id="switcher-wrap">
       <div class="switcher-bar" id="switcher-bar"></div>
     </div>
 
     <main class="app-main" id="app-main"></main>
 
+    <!-- 5-Slot Bottom Navigation -->
     <nav class="bottom-nav" id="bottom-nav">
       <button type="button" class="nav-btn active" data-action="switch-tab" data-id="home" aria-label="ホーム">
         <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
@@ -1626,7 +1691,7 @@
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
-      <button type="button" class="nav-btn" data-action="switch-tab" data-id="stats" aria-label="グラフ">
+      <button type="button" class="nav-btn" data-action="switch-tab" data-id="stats" aria-label="グラフ・履歴">
         <svg viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1"/><rect x="11" y="7" width="3" height="13" rx="1"/><rect x="16" y="4" width="3" height="16" rx="1"/></svg>
         <span>グラフ</span>
       </button>
@@ -1639,7 +1704,6 @@
 
   <div id="modal-root"></div>
   <div id="toast-root"></div>
-  <div class="confetti-layer" id="confetti-layer"></div>
 
   <script>
     (function () {
@@ -1663,8 +1727,8 @@
       const DB_KEY = 'main';
 
       const PRESET_COLORS = [
-        '#ec4899', '#e11d48', '#2563eb', '#7c3aed',
-        '#059669', '#d97706', '#ea580c', '#0d9488', '#1f2937'
+        '#d63b48', '#7c4dff', '#6c63ff', '#e04848', '#3b82f6',
+        '#ec4899', '#059669', '#d97706', '#1f2937'
       ];
 
       function getTodayStr() {
@@ -1672,24 +1736,26 @@
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
 
-      function createDefaultOshi(idx) {
+      function createDefaultOshi(idx, overrides) {
         const n = idx || 1;
-        const c = PRESET_COLORS[(n - 1) % PRESET_COLORS.length];
-        return {
+        const c = (overrides && overrides.themeColor) || PRESET_COLORS[(n - 1) % PRESET_COLORS.length];
+        return Object.assign({
           id: 'oshi-' + Date.now() + '-' + n,
-          name: n === 1 ? '私の推し' : '推し' + n,
+          name: '推し' + n,
           themeColor: c,
           avatarDataUrl: null,
           goalTitle: '1年間の推し活資金',
           goalAmount: 365000,
           youtubeChannelId: '',
+          birthdayMonth: null,
+          birthdayDay: null,
           heroBgType: 'theme',
           heroBgColor: c,
           heroBgGradient: true,
           heroBgImageDataUrl: null,
           heroBgPosition: 'center',
           heroBgDarkness: 'medium'
-        };
+        }, overrides || {});
       }
 
       function getDefaultState() {
@@ -1697,34 +1763,24 @@
           allProfile: {
             name: '全員まとめ',
             goalTitle: 'みんなの推し活資金',
-            themeColor: '#7c3aed',
+            themeColor: '#7c4dff',
             avatarDataUrl: null,
             heroBgType: 'theme',
-            heroBgColor: '#7c3aed',
+            heroBgColor: '#7c4dff',
             heroBgGradient: true,
             heroBgImageDataUrl: null,
             heroBgPosition: 'center',
             heroBgDarkness: 'medium'
           },
           oshis: [
-            {
-              id: 'oshi-1',
-              name: '私の推し',
-              themeColor: '#ec4899',
-              avatarDataUrl: null,
-              goalTitle: '1年間の推し活資金',
-              goalAmount: 365000,
-              youtubeChannelId: '',
-              heroBgType: 'theme',
-              heroBgColor: '#ec4899',
-              heroBgGradient: true,
-              heroBgImageDataUrl: null,
-              heroBgPosition: 'center',
-              heroBgDarkness: 'medium'
-            }
+            createDefaultOshi(1, { id: 'oshi-lauren', name: 'ローレン・イロアス', themeColor: '#d63b48', youtubeChannelId: 'UCgmFrRcyH7d1zR9sIVQhFow' }),
+            createDefaultOshi(2, { id: 'oshi-kuzuha', name: '葛葉', themeColor: '#7c4dff', youtubeChannelId: 'UCSFCh5NL4qXrAy9u-u2lX3g' }),
+            createDefaultOshi(3, { id: 'oshi-sho', name: '星導ショウ', themeColor: '#6c63ff', youtubeChannelId: 'UCgZ0pH7j6c9z-pkOG3PYw1Q' }),
+            createDefaultOshi(4, { id: 'oshi-mondo', name: 'Mondo', themeColor: '#e04848', youtubeChannelId: 'UCqc7_so3xdZJnSlfDjphwpg' }),
+            createDefaultOshi(5, { id: 'oshi-vanilla', name: 'VanilLa', themeColor: '#3b82f6', youtubeChannelId: 'UCWueV72q02od55xENhVrI8g' })
           ],
-          selectedOshiId: 'oshi-1',
-          quickTargetOshiId: 'oshi-1',
+          selectedOshiId: 'all',
+          quickTargetOshiId: 'oshi-lauren',
           rules: [
             { id: 'r1', emoji: '✨', label: '毎日コツコツ', amount: 1000, ruleRole: 'normal' },
             { id: 'r2', emoji: '🔴', label: 'ライブ（個人）', amount: 300, ruleRole: 'live_solo' },
@@ -1750,6 +1806,12 @@
         };
       }
 
+      function normalizeBirthdayVal(val, min, max) {
+        const n = Number(val);
+        if (!Number.isInteger(n) || n < min || n > max) return null;
+        return n;
+      }
+
       function migrateState(raw) {
         const def = getDefaultState();
         if (!raw || typeof raw !== 'object') return def;
@@ -1773,6 +1835,8 @@
         if (Array.isArray(raw.oshis) && raw.oshis.length > 0) {
           oshis = raw.oshis.map(function (o, i) {
             const oColor = (o && o.themeColor) ? String(o.themeColor) : PRESET_COLORS[i % PRESET_COLORS.length];
+            const bMonth = normalizeBirthdayVal(o && (o.birthdayMonth != null ? o.birthdayMonth : (o.birthday && o.birthday.month)), 1, 12);
+            const bDay = normalizeBirthdayVal(o && (o.birthdayDay != null ? o.birthdayDay : (o.birthday && o.birthday.day)), 1, 31);
             return {
               id: (o && o.id) ? String(o.id) : 'oshi-' + (i + 1),
               name: (o && o.name) ? String(o.name) : '推し' + (i + 1),
@@ -1781,6 +1845,8 @@
               goalTitle: (o && o.goalTitle) ? String(o.goalTitle) : '1年間の推し活資金',
               goalAmount: Math.max(1000, Number(o && o.goalAmount) || 365000),
               youtubeChannelId: (o && (o.youtubeChannelId || o.youtubeId)) ? String(o.youtubeChannelId || o.youtubeId) : '',
+              birthdayMonth: (bMonth && bDay) ? bMonth : null,
+              birthdayDay: (bMonth && bDay) ? bDay : null,
               heroBgType: (o && (o.heroBgType === 'color' || o.heroBgType === 'image')) ? o.heroBgType : 'theme',
               heroBgColor: (o && o.heroBgColor) ? String(o.heroBgColor) : oColor,
               heroBgGradient: !(o && o.heroBgGradient === false),
@@ -1790,26 +1856,7 @@
             };
           });
         } else {
-          const oldSet = raw.settings || {};
-          const oldRss = raw.rss || {};
-          const oldColor = oldSet.themeColor || '#ec4899';
-          oshis = [
-            {
-              id: 'oshi-1',
-              name: oldSet.oshiName || '私の推し',
-              themeColor: oldColor,
-              avatarDataUrl: oldSet.avatarDataUrl || null,
-              goalTitle: oldSet.goalTitle || '1年間の推し活資金',
-              goalAmount: Math.max(1000, Number(oldSet.goalAmount) || 365000),
-              youtubeChannelId: oldRss.channelId || '',
-              heroBgType: 'theme',
-              heroBgColor: oldColor,
-              heroBgGradient: true,
-              heroBgImageDataUrl: null,
-              heroBgPosition: 'center',
-              heroBgDarkness: 'medium'
-            }
-          ];
+          oshis = def.oshis;
         }
 
         const firstId = oshis[0].id;
@@ -1865,7 +1912,7 @@
         calFilter: 'all',
         historyFilter: 'all',
         historyView: 'list',
-        chartMode: '6m',
+        chartMode: '2027',
         isFetchingRss: false,
         fetchProgressText: '',
         editingRuleId: null
@@ -1988,16 +2035,34 @@
         return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       }
 
+      function formatBirthday(oshi) {
+        if (!oshi || !oshi.birthdayMonth || !oshi.birthdayDay) return '';
+        return oshi.birthdayMonth + '/' + oshi.birthdayDay;
+      }
+
+      function getBirthdayOshisForMonthDay(month1to12, day1to31) {
+        if (state.selectedOshiId === 'all') {
+          return state.oshis.filter(function (o) {
+            return o.birthdayMonth === month1to12 && o.birthdayDay === day1to31;
+          });
+        }
+        const active = getActiveOshi();
+        if (active && active.birthdayMonth === month1to12 && active.birthdayDay === day1to31) {
+          return [active];
+        }
+        return [];
+      }
+
       function getInitial(name) {
         const s = String(name || '').trim();
         return s ? s.charAt(0) : '推';
       }
 
       function hexToRgb(hex) {
-        const clean = String(hex || '#ec4899').replace('#', '');
+        const clean = String(hex || '#d63b48').replace('#', '');
         const full = clean.length === 3 ? clean.split('').map(function (c) { return c + c; }).join('') : clean;
         const num = parseInt(full, 16);
-        if (isNaN(num)) return { r: 236, g: 72, b: 153 };
+        if (isNaN(num)) return { r: 214, g: 59, b: 72 };
         return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
       }
 
@@ -2112,23 +2177,6 @@
         toastTimer = setTimeout(function () { root.innerHTML = ''; }, 2400);
       }
 
-      function triggerConfetti(baseColor) {
-        const layer = document.getElementById('confetti-layer');
-        if (!layer) return;
-        const colors = [baseColor || state.allProfile.themeColor || '#ec4899', '#f59e0b', '#3b82f6', '#10b981', '#8b5cf6'];
-        for (let i = 0; i < 18; i++) {
-          const el = document.createElement('div');
-          el.className = 'confetti-piece';
-          el.style.left = (35 + Math.random() * 30) + 'vw';
-          el.style.top = (42 + Math.random() * 16) + 'vh';
-          el.style.background = colors[i % colors.length];
-          el.style.setProperty('--tx', ((Math.random() - 0.5) * 200) + 'px');
-          el.style.setProperty('--ty', ((Math.random() - 0.75) * 200) + 'px');
-          layer.appendChild(el);
-          setTimeout(function () { el.remove(); }, 950);
-        }
-      }
-
       // ==========================================
       // 4. 集計・テーマ適用
       // ==========================================
@@ -2193,7 +2241,7 @@
 
       function applyTheme() {
         const active = getActiveOshi();
-        const c = active ? active.themeColor : (state.allProfile.themeColor || '#7c3aed');
+        const c = active ? active.themeColor : (state.allProfile.themeColor || '#7c4dff');
         const rgb = hexToRgb(c);
         const root = document.documentElement;
         root.style.setProperty('--theme', c);
@@ -2252,7 +2300,6 @@
       }
 
       async function fetchRssItemsWithFallback(feedUrl) {
-        // 1. allorigins (8s timeout)
         try {
           const r1 = await fetchWithTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(feedUrl), {}, 8000);
           if (r1.ok) {
@@ -2261,7 +2308,6 @@
           }
         } catch (e) {}
 
-        // 2. corsproxy.io (8s timeout)
         try {
           const r2 = await fetchWithTimeout('https://corsproxy.io/?' + encodeURIComponent(feedUrl), {}, 8000);
           if (r2.ok) {
@@ -2283,6 +2329,22 @@
           }
         } catch (e) {}
         return null;
+      }
+
+      /* feeds.json のチャンネルデータ（{ items, live, video, short } または配列）を正規化 */
+      function extractChannelEntries(chData) {
+        if (!chData) return null;
+        if (Array.isArray(chData)) return chData;
+        if (Array.isArray(chData.items)) return chData.items;
+        const merged = [];
+        ['live', 'short', 'video'].forEach(function (k) {
+          if (Array.isArray(chData[k])) {
+            chData[k].forEach(function (it) {
+              merged.push(Object.assign({ type: k }, it));
+            });
+          }
+        });
+        return merged.length > 0 ? merged : [];
       }
 
       async function checkYouTubeRss(silent) {
@@ -2307,27 +2369,29 @@
         let usedDirectFallback = false;
 
         try {
-          // Step 1: まず高速な ./feeds.json を試す
           const feedsData = await fetchFeedsJson();
           const fallbackTargets = [];
 
           targets.forEach(function (oshi) {
             const cid = extractChannelId(oshi.youtubeChannelId);
-            if (feedsData && Array.isArray(feedsData.channels[cid])) {
+            const entries = feedsData && feedsData.channels ? extractChannelEntries(feedsData.channels[cid]) : null;
+            if (entries !== null) {
               usedFeedsJson = true;
-              feedsData.channels[cid].forEach(function (it) {
-                if (!it || !it.videoId) return;
-                const kindNorm = it.category === 'short' ? 'shorts' : (it.category === 'live' ? 'live' : 'video');
-                collectedMap[it.videoId] = {
-                  videoId: it.videoId,
+              entries.forEach(function (it) {
+                const vid = it && (it.videoId || it.id);
+                if (!vid) return;
+                const rawCat = it.category || it.type || 'video';
+                const kindNorm = (rawCat === 'short' || rawCat === 'shorts') ? 'shorts' : (rawCat === 'live' ? 'live' : 'video');
+                collectedMap[vid] = {
+                  videoId: vid,
                   oshiId: oshi.id,
                   title: it.title || '無題',
                   published: it.published || '',
                   date: String(it.published || '').slice(0, 10) || getTodayStr(),
                   kind: kindNorm,
                   streamType: detectCollab(it.title),
-                  watchUrl: it.link || ('https://www.youtube.com/watch?v=' + it.videoId),
-                  thumbUrl: it.thumb || ('https://i.ytimg.com/vi/' + it.videoId + '/hqdefault.jpg')
+                  watchUrl: it.link || it.url || ('https://www.youtube.com/watch?v=' + vid),
+                  thumbUrl: it.thumb || it.thumbnail || ('https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg')
                 };
               });
             } else {
@@ -2339,7 +2403,6 @@
             state.rss.feedsUpdatedAt = feedsData.updatedAt;
           }
 
-          // Step 2: feeds.json に無い推しは直接RSSフォールバック（進捗表示＆8秒タイムアウト付）
           for (let i = 0; i < fallbackTargets.length; i++) {
             usedDirectFallback = true;
             const oshi = fallbackTargets[i];
@@ -2492,7 +2555,7 @@
 
       function buildHeroBgConfig(profile) {
         const bgType = profile && profile.heroBgType ? profile.heroBgType : 'theme';
-        const baseColor = (profile && profile.themeColor) || '#ec4899';
+        const baseColor = (profile && profile.themeColor) || '#d63b48';
         const customColor = (profile && profile.heroBgColor) || baseColor;
         const useGrad = !(profile && profile.heroBgGradient === false);
         const imgUrl = profile && profile.heroBgImageDataUrl ? profile.heroBgImageDataUrl : null;
@@ -2536,11 +2599,12 @@
       function renderHeroBgEditorSection(draft, prefix) {
         const bgCfg = buildHeroBgConfig(draft);
         const bgType = draft.heroBgType || 'theme';
-        const bgColor = draft.heroBgColor || draft.themeColor || '#ec4899';
+        const bgColor = draft.heroBgColor || draft.themeColor || '#d63b48';
         const useGrad = draft.heroBgGradient !== false;
         const pos = draft.heroBgPosition || 'center';
         const darkness = draft.heroBgDarkness || 'medium';
         const avHtml = draft.avatarDataUrl ? '<img src="' + draft.avatarDataUrl + '" alt="" />' : escapeHtml(getInitial(draft.name));
+        const bdayStr = formatBirthday(draft);
 
         const bgSwatches = PRESET_COLORS.map(function (hex) {
           const act = bgColor.toLowerCase() === hex.toLowerCase();
@@ -2587,7 +2651,10 @@
             '<div class="hero-preview-card ' + (bgCfg.hasImg ? 'has-bg-img' : '') + '" style="' + bgCfg.cardStyle + '">' +
               bgCfg.layersHtml +
               '<div class="hero-top-bar">' +
-                '<div class="hero-glass-pill"><span class="hero-mini-av">' + avHtml + '</span><span>' + escapeHtml(draft.name || '推し') + '</span></div>' +
+                '<div class="hero-left-pills">' +
+                  '<div class="hero-glass-pill"><span class="hero-mini-av">' + avHtml + '</span><span>' + escapeHtml(draft.name || '推し') + '</span></div>' +
+                  (bdayStr ? '<div class="hero-glass-pill bday">🎂 ' + escapeHtml(bdayStr) + '</div>' : '') +
+                '</div>' +
                 '<div class="hero-glass-pill streak">🔥 7日連続</div>' +
               '</div>' +
               '<div class="hero-bottom-block">' +
@@ -2744,7 +2811,7 @@
 
         const isAll = state.selectedOshiId === 'all';
         const allProf = state.allProfile;
-        const allColor = allProf.themeColor || '#7c3aed';
+        const allColor = allProf.themeColor || '#7c4dff';
         const allIconHtml = allProf.avatarDataUrl
           ? '<span class="switcher-avatar"><img src="' + allProf.avatarDataUrl + '" alt="" /></span>'
           : '<span class="switcher-dot" style="background:' + (isAll ? '#ffffff' : allColor) + ';"></span>';
@@ -2800,6 +2867,7 @@
         const heroPillText = isAll ? (allProf.name || '全員まとめ') : active.name;
         const heroGoalTitle = isAll ? (allProf.goalTitle || 'みんなの推し活資金') : active.goalTitle;
         const heroBgCfg = buildHeroBgConfig(isAll ? allProf : active);
+        const activeBday = !isAll ? formatBirthday(active) : '';
 
         let miniListHtml = '';
         if (isAll) {
@@ -2856,7 +2924,10 @@
           '<section class="hero-card ' + (heroBgCfg.hasImg ? 'has-bg-img' : '') + '" style="' + heroBgCfg.cardStyle + '">' +
             heroBgCfg.layersHtml +
             '<div class="hero-top-bar">' +
-              '<div class="hero-glass-pill"><span class="hero-mini-av">' + heroAvHtml + '</span><span>' + escapeHtml(heroPillText) + '</span></div>' +
+              '<div class="hero-left-pills">' +
+                '<div class="hero-glass-pill"><span class="hero-mini-av">' + heroAvHtml + '</span><span style="overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(heroPillText) + '</span></div>' +
+                (activeBday ? '<div class="hero-glass-pill bday">🎂 ' + escapeHtml(activeBday) + '</div>' : '') +
+              '</div>' +
               '<div class="hero-glass-pill streak">🔥 ' + stats.streak + '日連続</div>' +
             '</div>' +
             '<div class="hero-spacer"></div>' +
@@ -2908,8 +2979,10 @@
       function renderCalendar() {
         const y = ui.calYear;
         const m = ui.calMonth;
-        const prefix = y + '-' + String(m + 1).padStart(2, '0');
+        const monthNum = m + 1;
+        const prefix = y + '-' + String(monthNum).padStart(2, '0');
         const scoped = getScopedRecords();
+        const isAll = state.selectedOshiId === 'all';
         const dailyMap = {};
         let monthSaveTotal = 0;
         let monthSpendTotal = 0;
@@ -2950,10 +3023,22 @@
           const isSel = ui.selectedDate === ds;
           const isToday = todayStr === ds;
           const hasPhoto = ui.calMode === 'photo' && info && info.photos.length > 0;
+          const bdayOshis = getBirthdayOshisForMonthDay(monthNum, d);
+          const hasBday = bdayOshis.length > 0;
 
           const bgHtml = hasPhoto ? '<img class="cal-cell-bg" src="' + info.photos[0] + '" alt="" /><div class="cal-cell-shade"></div>' : '';
+
           let topRight = '';
-          if (hasPhoto && info.photos.length > 1) {
+          if (hasBday) {
+            if (isAll) {
+              const dots = bdayOshis.slice(0, 3).map(function (bo) {
+                return '<span class="cal-bday-dot" style="background:' + escapeHtml(bo.themeColor) + ';"></span>';
+              }).join('');
+              topRight = '<span class="cal-bday-mark"><span class="cal-bday-dots">' + dots + '</span>🎂</span>';
+            } else {
+              topRight = '<span class="cal-bday-mark">🎂</span>';
+            }
+          } else if (hasPhoto && info.photos.length > 1) {
             topRight = '<span class="cal-photo-count">+' + info.photos.length + '</span>';
           } else if (ui.calFilter === 'all' && info && info.spend > 0) {
             topRight = '<span style="width:6px;height:6px;border-radius:50%;background:var(--danger);display:inline-block;"></span>';
@@ -2982,8 +3067,13 @@
             }
           }
 
+          /* 個別推し表示時の誕生日マスには推しカラーの控えめな枠線を付与 */
+          const bdayBorderStyle = (!isAll && hasBday && !isSel)
+            ? 'border-color:var(--theme-border);'
+            : '';
+
           cellsHtml +=
-            '<button type="button" class="cal-cell' + (isSel ? ' selected' : '') + (isToday ? ' today' : '') + (hasPhoto ? ' has-photo' : '') + '" data-action="cal-day" data-id="' + ds + '">' +
+            '<button type="button" class="cal-cell' + (isSel ? ' selected' : '') + (isToday ? ' today' : '') + (hasPhoto ? ' has-photo' : '') + '" style="' + bdayBorderStyle + '" data-action="cal-day" data-id="' + ds + '">' +
               bgHtml +
               '<div class="cal-cell-top" style="color:' + (hasPhoto ? '#ffffff' : 'var(--text-main)') + ';"><span>' + d + '</span>' + topRight + '</div>' +
               '<div class="cal-cell-bot">' + botHtml + '</div>' +
@@ -2995,7 +3085,7 @@
             '<div class="cal-row-1">' +
               '<div class="cal-nav">' +
                 '<button type="button" class="cal-nav-btn" data-action="cal-prev" aria-label="前の月">◀</button>' +
-                '<div class="cal-month-title">' + y + '年' + (m + 1) + '月</div>' +
+                '<div class="cal-month-title">' + y + '年' + monthNum + '月</div>' +
                 '<button type="button" class="cal-nav-btn" data-action="cal-next" aria-label="次の月">▶</button>' +
               '</div>' +
               '<div class="cal-mode-toggle">' +
@@ -3052,39 +3142,40 @@
         const months = [];
         if (ui.chartMode === '2027') {
           for (let m = 1; m <= 12; m++) {
-            months.push({ key: '2027-' + String(m).padStart(2, '0'), label: m + '月', saved: 0 });
+            months.push({ key: '2027-' + String(m).padStart(2, '0'), label: m + '月', saved: 0, spent: 0 });
           }
         } else {
           const base = new Date();
           for (let i = 5; i >= 0; i--) {
             const d = new Date(base.getFullYear(), base.getMonth() - i, 1);
-            months.push({ key: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), label: (d.getMonth() + 1) + '月', saved: 0 });
+            months.push({ key: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), label: (d.getMonth() + 1) + '月', saved: 0, spent: 0 });
           }
         }
 
         scoped.forEach(function (r) {
-          if (r.type !== 'save') return;
           const item = months.find(function (x) { return x.key === r.date.slice(0, 7); });
-          if (item) item.saved += Number(r.amount) || 0;
+          if (!item) return;
+          if (r.type === 'save') item.saved += Number(r.amount) || 0;
+          else if (r.type === 'spend') item.spent += Number(r.amount) || 0;
         });
 
         const targetPace = Math.round(stats.goal / 12);
-        const maxVal = Math.max(targetPace * 1.2, 10000, Math.max.apply(null, months.map(function (m) { return m.saved; })));
+        const maxBar = Math.max.apply(null, months.map(function (m) { return Math.max(m.saved, m.spent); }));
+        const maxVal = Math.max(targetPace * 1.1, 10000, maxBar);
         const targetY = 120 - (targetPace / maxVal) * 100;
         const is12 = months.length === 12;
-        const barW = is12 ? 14 : 26;
+        const barW = is12 ? 9 : 18;
         const step = is12 ? 25 : 50;
-        const startX = is12 ? 12 : 20;
+        const startX = is12 ? 10 : 18;
 
         const barsSvg = months.map(function (m, idx) {
-          const h = Math.max(3, (m.saved / maxVal) * 100);
+          const hSave = Math.max(2, (m.saved / maxVal) * 100);
+          const hSpend = Math.max(2, (m.spent / maxVal) * 100);
           const x = startX + idx * step;
-          const y = 120 - h;
-          const valLabel = m.saved > 0 ? (m.saved >= 10000 ? (m.saved / 10000).toFixed(1) + '万' : Math.round(m.saved / 1000) + 'k') : '';
           return (
-            '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="4" fill="' + (m.saved > 0 ? 'var(--theme)' : '#e5e7eb') + '" />' +
-            (valLabel && !is12 ? '<text x="' + (x + barW / 2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#6b7280">' + valLabel + '</text>' : '') +
-            '<text x="' + (x + barW / 2) + '" y="138" text-anchor="middle" font-size="' + (is12 ? '8' : '10') + '" font-weight="700" fill="#9ca3af">' + m.label + '</text>'
+            '<rect x="' + x + '" y="' + (120 - hSave) + '" width="' + barW + '" height="' + hSave + '" rx="3" fill="' + (m.saved > 0 ? 'var(--theme)' : '#e5e7eb') + '" />' +
+            '<rect x="' + (x + barW + 2) + '" y="' + (120 - hSpend) + '" width="' + barW + '" height="' + hSpend + '" rx="3" fill="' + (m.spent > 0 ? 'var(--danger)' : '#f1f3f6') + '" />' +
+            '<text x="' + (x + barW + 1) + '" y="138" text-anchor="middle" font-size="' + (is12 ? '8' : '10') + '" font-weight="700" fill="#9ca3af">' + m.label + '</text>'
           );
         }).join('');
 
@@ -3117,15 +3208,18 @@
 
           '<section class="card">' +
             '<div class="section-header">' +
-              '<h3 class="section-title">貯金推移</h3>' +
+              '<h3 class="section-title">月別 貯金・出費グラフ</h3>' +
               '<div class="seg-toggle">' +
-                '<button type="button" class="seg-btn ' + (ui.chartMode === '6m' ? 'active' : '') + '" data-action="chart-mode" data-id="6m">直近6ヶ月</button>' +
                 '<button type="button" class="seg-btn ' + (ui.chartMode === '2027' ? 'active' : '') + '" data-action="chart-mode" data-id="2027">2027年間</button>' +
+                '<button type="button" class="seg-btn ' + (ui.chartMode === '6m' ? 'active' : '') + '" data-action="chart-mode" data-id="6m">直近6ヶ月</button>' +
               '</div>' +
             '</div>' +
-            '<div style="font-size:10px;color:var(--text-muted);margin-bottom:4px;">点線：月間目標ペース（約 ' + formatYen(targetPace) + '）</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--text-muted);margin-bottom:4px;">' +
+              '<span>点線：月間目標ペース（約 ' + formatYen(targetPace) + '）</span>' +
+              '<span><span style="color:var(--theme);">■</span> 貯金　<span style="color:var(--danger);">■</span> 出費</span>' +
+            '</div>' +
             '<svg viewBox="0 0 320 148" style="width:100%;height:148px;display:block;">' +
-              '<line x1="10" y1="' + targetY + '" x2="310" y2="' + targetY + '" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="4 3" />' +
+              '<line x1="8" y1="' + targetY + '" x2="312" y2="' + targetY + '" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="4 3" />' +
               barsSvg +
             '</svg>' +
           '</section>' +
@@ -3163,14 +3257,17 @@
         const oshisListHtml = state.oshis.map(function (o) {
           const av = o.avatarDataUrl ? '<img src="' + o.avatarDataUrl + '" alt="" />' : escapeHtml(getInitial(o.name));
           const hasYt = Boolean(extractChannelId(o.youtubeChannelId));
+          const bdayStr = formatBirthday(o);
+          const subParts = ['目標 ' + formatYen(o.goalAmount), hasYt ? 'YT連携済' : 'YT未設定'];
+          if (bdayStr) subParts.push('🎂 ' + bdayStr);
           return (
             '<div class="record-item">' +
               '<div class="switcher-avatar" style="width:40px;height:40px;border:1.5px solid ' + o.themeColor + ';font-size:14px;">' + av + '</div>' +
               '<div class="record-body">' +
                 '<div class="record-title">' + escapeHtml(o.name) + '</div>' +
-                '<div class="record-meta">目標 ' + formatYen(o.goalAmount) + (hasYt ? ' ・ YT連携済' : ' ・ YT未設定') + '</div>' +
+                '<div class="record-meta">' + escapeHtml(subParts.join(' ・ ')) + '</div>' +
               '</div>' +
-              '<button type="button" class="icon-btn-sm" data-action="edit-oshi" data-id="' + escapeHtml(o.id) + '" title="プロフィール・背景編集">✏️</button>' +
+              '<button type="button" class="icon-btn-sm" data-action="edit-oshi" data-id="' + escapeHtml(o.id) + '" title="プロフィール・誕生日・背景編集">✏️</button>' +
               (state.oshis.length > 1 ? '<button type="button" class="icon-btn-sm del" data-action="del-oshi" data-id="' + escapeHtml(o.id) + '" title="削除">🗑️</button>' : '') +
             '</div>'
           );
@@ -3231,12 +3328,9 @@
               '</div>' +
             '</div>' +
             '<div class="form-group"><label class="form-label">コラボ判定キーワード（カンマ区切り）</label><input type="text" class="form-input" id="rss-kws" value="' + escapeHtml(rss.collabKeywords) + '" /></div>' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-sub);margin-bottom:12px;">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-sub);">' +
               '<span>処理済み動画：<strong>' + (state.processedVideoIds ? state.processedVideoIds.length : 0) + '件</strong></span>' +
               '<button type="button" class="link-btn accent" data-action="reset-processed">除外リストをリセット</button>' +
-            '</div>' +
-            '<div style="border-top:1px solid var(--border);padding-top:12px;">' +
-              '<button type="button" class="btn-gray" data-action="load-demo" style="width:100%;">🎬 デモ配信で動作確認</button>' +
             '</div>' +
           '</section>' +
 
@@ -3265,7 +3359,10 @@
           '</section>' +
 
           '<section class="card">' +
-            '<div class="section-header"><h3 class="section-title">データ管理</h3><span style="font-size:10px;color:var(--text-muted);font-weight:600;">' + escapeHtml(storageStatus) + '</span></div>' +
+            '<div class="section-header"><h3 class="section-title">その他・データ管理</h3><span style="font-size:10px;color:var(--text-muted);font-weight:600;">' + escapeHtml(storageStatus) + '</span></div>' +
+            '<div style="margin-bottom:10px;">' +
+              '<button type="button" class="btn-gray" data-action="load-demo" style="width:100%;">🎬 デモ配信テスト（動作確認用）</button>' +
+            '</div>' +
             '<div class="form-row-2" style="margin-bottom:10px;">' +
               '<button type="button" class="btn-gray" data-action="export-json">📤 JSON書き出し</button>' +
               '<button type="button" class="btn-gray" data-action="import-json">📥 JSON読み込み</button>' +
@@ -3305,6 +3402,19 @@
 
       function openDayDetailModal(dateStr) {
         ui.selectedDate = dateStr;
+        const parts = dateStr.split('-');
+        const mNum = Number(parts[1]);
+        const dNum = Number(parts[2]);
+        const bdayOshis = getBirthdayOshisForMonthDay(mNum, dNum);
+
+        const bdayChipsHtml = bdayOshis.length > 0
+          ? '<div class="bday-chip-row">' +
+              bdayOshis.map(function (bo) {
+                return '<span class="bday-chip"><span class="bday-chip-dot" style="background:' + escapeHtml(bo.themeColor) + ';"></span>🎂 ' + escapeHtml(bo.name) + 'の誕生日</span>';
+              }).join('') +
+            '</div>'
+          : '';
+
         const scoped = getScopedRecords().filter(function (r) { return r.date === dateStr; });
         const list = scoped.filter(function (r) {
           if (ui.calFilter === 'save') return r.type === 'save';
@@ -3325,7 +3435,8 @@
                 '<h3 class="modal-title">' + escapeHtml(dateStr.replace(/-/g, '/')) + ' の記録</h3>' +
                 '<button type="button" class="btn-close-circle" data-action="close-modal">✕</button>' +
               '</div>' +
-              '<div style="max-height:52vh;overflow-y:auto;margin-bottom:14px;">' + listHtml + '</div>' +
+              bdayChipsHtml +
+              '<div style="max-height:50vh;overflow-y:auto;margin-bottom:14px;">' + listHtml + '</div>' +
               '<button type="button" class="btn-cta-full" data-action="add-for-day" data-id="' + escapeHtml(dateStr) + '" style="' + (isSpend ? 'background:var(--danger);box-shadow:0 6px 16px var(--danger-border);' : '') + '">' +
                 (isSpend ? '＋ この日に出費を追加' : '＋ この日に記録') +
               '</button>' +
@@ -3338,10 +3449,10 @@
         const draft = {
           name: cur.name || '全員まとめ',
           goalTitle: cur.goalTitle || 'みんなの推し活資金',
-          themeColor: cur.themeColor || '#7c3aed',
+          themeColor: cur.themeColor || '#7c4dff',
           avatarDataUrl: cur.avatarDataUrl || null,
           heroBgType: cur.heroBgType || 'theme',
-          heroBgColor: cur.heroBgColor || cur.themeColor || '#7c3aed',
+          heroBgColor: cur.heroBgColor || cur.themeColor || '#7c4dff',
           heroBgGradient: cur.heroBgGradient !== false,
           heroBgImageDataUrl: cur.heroBgImageDataUrl || null,
           heroBgPosition: cur.heroBgPosition || 'center',
@@ -3415,10 +3526,10 @@
             state.allProfile = {
               name: draft.name.trim() || '全員まとめ',
               goalTitle: draft.goalTitle.trim() || 'みんなの推し活資金',
-              themeColor: draft.themeColor || '#7c3aed',
+              themeColor: draft.themeColor || '#7c4dff',
               avatarDataUrl: draft.avatarDataUrl || null,
               heroBgType: draft.heroBgType || 'theme',
-              heroBgColor: draft.heroBgColor || draft.themeColor || '#7c3aed',
+              heroBgColor: draft.heroBgColor || draft.themeColor || '#7c4dff',
               heroBgGradient: draft.heroBgGradient !== false,
               heroBgImageDataUrl: draft.heroBgImageDataUrl || null,
               heroBgPosition: draft.heroBgPosition || 'center',
@@ -3437,7 +3548,7 @@
         const isEdit = Boolean(oshiOrNull);
         const draft = isEdit ? Object.assign({}, oshiOrNull) : createDefaultOshi(state.oshis.length + 1);
         if (!draft.heroBgType) draft.heroBgType = 'theme';
-        if (!draft.heroBgColor) draft.heroBgColor = draft.themeColor || '#ec4899';
+        if (!draft.heroBgColor) draft.heroBgColor = draft.themeColor || '#d63b48';
         if (typeof draft.heroBgGradient !== 'boolean') draft.heroBgGradient = true;
         if (!draft.heroBgPosition) draft.heroBgPosition = 'center';
         if (!draft.heroBgDarkness) draft.heroBgDarkness = 'medium';
@@ -3447,10 +3558,14 @@
           const gtEl = document.getElementById('oe-gtitle');
           const gaEl = document.getElementById('oe-gamt');
           const ytEl = document.getElementById('oe-yt');
+          const bmEl = document.getElementById('oe-bmonth');
+          const bdEl = document.getElementById('oe-bday');
           if (nEl) draft.name = nEl.value;
           if (gtEl) draft.goalTitle = gtEl.value;
           if (gaEl) draft.goalAmount = Number(gaEl.value) || 365000;
           if (ytEl) draft.youtubeChannelId = ytEl.value;
+          if (bmEl) draft.birthdayMonth = normalizeBirthdayVal(bmEl.value, 1, 12);
+          if (bdEl) draft.birthdayDay = normalizeBirthdayVal(bdEl.value, 1, 31);
         }
 
         function draw() {
@@ -3459,6 +3574,15 @@
             const active = (draft.themeColor || '').toLowerCase() === hex.toLowerCase();
             return '<button type="button" class="swatch-btn ' + (active ? 'active' : '') + '" style="background:' + hex + ';" data-oc="' + hex + '">' + (active ? '✓' : '') + '</button>';
           }).join('');
+
+          let monthOpts = '<option value="">未設定</option>';
+          for (let m = 1; m <= 12; m++) {
+            monthOpts += '<option value="' + m + '" ' + (draft.birthdayMonth === m ? 'selected' : '') + '>' + m + '月</option>';
+          }
+          let dayOpts = '<option value="">未設定</option>';
+          for (let d = 1; d <= 31; d++) {
+            dayOpts += '<option value="' + d + '" ' + (draft.birthdayDay === d ? 'selected' : '') + '>' + d + '日</option>';
+          }
 
           root.innerHTML =
             '<div class="modal-backdrop" data-action="close-modal">' +
@@ -3479,6 +3603,16 @@
                     '</div>' +
                   '</div>' +
                   '<div class="form-group"><label class="form-label">推し名</label><input type="text" class="form-input" id="oe-name" value="' + escapeHtml(draft.name) + '" required /></div>' +
+                  '<div class="form-group">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">' +
+                      '<label class="form-label" style="margin-bottom:0;">🎂 誕生日（任意）</label>' +
+                      ((draft.birthdayMonth || draft.birthdayDay) ? '<button type="button" class="link-btn" id="oe-bday-clear" style="padding:0 4px;">クリア</button>' : '') +
+                    '</div>' +
+                    '<div class="form-row-2">' +
+                      '<select class="form-input" id="oe-bmonth">' + monthOpts + '</select>' +
+                      '<select class="form-input" id="oe-bday">' + dayOpts + '</select>' +
+                    '</div>' +
+                  '</div>' +
                   '<div class="form-group"><label class="form-label">推しカラー</label><div class="color-swatches">' + swatches +
                     '<label class="swatch-btn" style="border:1.5px dashed #9ca3af;color:#4b5563;position:relative;overflow:hidden;">＋<input type="color" id="oe-custom-col" value="' + escapeHtml(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
                   '</div></div>' +
@@ -3502,6 +3636,19 @@
             try { draft.avatarDataUrl = await compressImageFile(f, 256, 0.82); draw(); } catch (err) {}
           });
 
+          const bClear = document.getElementById('oe-bday-clear');
+          if (bClear) {
+            bClear.addEventListener('click', function () {
+              syncFields();
+              draft.birthdayMonth = null;
+              draft.birthdayDay = null;
+              draw();
+            });
+          }
+
+          document.getElementById('oe-bmonth').addEventListener('change', function () { syncFields(); draw(); });
+          document.getElementById('oe-bday').addEventListener('change', function () { syncFields(); draw(); });
+
           root.querySelectorAll('[data-oc]').forEach(function (b) {
             b.addEventListener('click', function () { syncFields(); draft.themeColor = b.getAttribute('data-oc'); draw(); });
           });
@@ -3516,6 +3663,10 @@
             draft.goalTitle = draft.goalTitle.trim() || '1年間の推し活資金';
             draft.goalAmount = Math.max(1000, Number(draft.goalAmount) || 365000);
             draft.youtubeChannelId = extractChannelId(draft.youtubeChannelId);
+            if (!draft.birthdayMonth || !draft.birthdayDay) {
+              draft.birthdayMonth = null;
+              draft.birthdayDay = null;
+            }
 
             if (isEdit) {
               state.oshis = state.oshis.map(function (o) { return o.id === draft.id ? draft : o; });
@@ -3523,7 +3674,7 @@
             } else {
               state.oshis.push(draft);
               state.selectedOshiId = draft.id;
-              showToast('「' + draft.name + '」を追加しました', '🎉');
+              showToast('「' + draft.name + '」を追加しました', '✨');
             }
             closeModal();
             saveState();
@@ -3568,11 +3719,16 @@
         let curAmount = rec ? rec.amount : (curType === 'save' ? 1000 : '');
         let curTitle = rec ? rec.title : '';
         let curMemo = rec ? rec.memo : '';
+        let curRole = rec ? (rec.streamRole || '') : '';
 
         function draw() {
           const root = document.getElementById('modal-root');
           const oshiOpts = state.oshis.map(function (o) {
             return '<option value="' + escapeHtml(o.id) + '" ' + (curOshiId === o.id ? 'selected' : '') + '>' + escapeHtml(o.name) + '</option>';
+          }).join('');
+
+          const quickAmts = [300, 500, 1000, 3000, 5000].map(function (v) {
+            return '<button type="button" class="quick-amt-chip" data-qamt="' + v + '">¥' + v.toLocaleString() + '</button>';
           }).join('');
 
           root.innerHTML =
@@ -3602,9 +3758,20 @@
                       : '<button type="button" class="btn-gray" id="btn-rec-photo" style="width:100%;padding:13px;border:1px dashed #cbd5e1;">📷 写真を選んで添付（自動軽量化）</button>') +
                   '</div>' +
                   (curType !== 'memory'
-                    ? '<div class="form-group"><label class="form-label">金額（円）</label><input type="number" class="form-input" id="rec-amt" value="' + escapeHtml(curAmount) + '" min="1" required placeholder="1000" style="font-size:18px;font-weight:800;" /></div>'
+                    ? '<div class="form-group"><label class="form-label">金額（円）</label><input type="number" class="form-input" id="rec-amt" value="' + escapeHtml(curAmount) + '" min="1" required placeholder="1000" style="font-size:18px;font-weight:800;" /><div class="quick-amt-row">' + quickAmts + '</div></div>'
                     : '') +
                   '<div class="form-group"><label class="form-label">タイトル</label><input type="text" class="form-input" id="rec-title" value="' + escapeHtml(curTitle) + '" placeholder="例：推しカフェ / アクスタ / 毎日コツコツ" /></div>' +
+                  (curType === 'save'
+                    ? '<div class="form-group"><label class="form-label">配信・動画カテゴリ（任意）</label>' +
+                        '<select class="form-input" id="rec-role">' +
+                          '<option value="" ' + (!curRole ? 'selected' : '') + '>指定なし（通常貯金）</option>' +
+                          '<option value="live_solo" ' + (curRole === 'live_solo' ? 'selected' : '') + '>🔴 ライブ（個人）</option>' +
+                          '<option value="live_collab" ' + (curRole === 'live_collab' ? 'selected' : '') + '>🤝 ライブ（コラボ）</option>' +
+                          '<option value="video" ' + (curRole === 'video' ? 'selected' : '') + '>🎬 通常動画</option>' +
+                          '<option value="shorts" ' + (curRole === 'shorts' ? 'selected' : '') + '>📱 ショート動画</option>' +
+                        '</select>' +
+                      '</div>'
+                    : '') +
                   '<div class="form-row-2">' +
                     '<div class="form-group"><label class="form-label">日付</label><input type="date" class="form-input" id="rec-date" value="' + escapeHtml(curDate) + '" /></div>' +
                     '<div class="form-group"><label class="form-label">メモ（任意）</label><input type="text" class="form-input" id="rec-memo" value="' + escapeHtml(curMemo) + '" placeholder="ひとこと" /></div>' +
@@ -3618,12 +3785,21 @@
             b.addEventListener('click', function () {
               const amtEl = document.getElementById('rec-amt');
               if (amtEl) curAmount = amtEl.value;
+              const roleEl = document.getElementById('rec-role');
+              if (roleEl) curRole = roleEl.value;
               curOshiId = document.getElementById('rec-oshi').value;
               curTitle = document.getElementById('rec-title').value;
               curDate = document.getElementById('rec-date').value;
               curMemo = document.getElementById('rec-memo').value;
               curType = b.getAttribute('data-rtype');
               draw();
+            });
+          });
+
+          root.querySelectorAll('[data-qamt]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              const amtEl = document.getElementById('rec-amt');
+              if (amtEl) { amtEl.value = b.getAttribute('data-qamt'); curAmount = amtEl.value; }
             });
           });
 
@@ -3641,15 +3817,17 @@
             e.preventDefault();
             const oshiIdVal = document.getElementById('rec-oshi').value || state.oshis[0].id;
             const amtEl = document.getElementById('rec-amt');
+            const roleEl = document.getElementById('rec-role');
             const amt = curType === 'memory' ? 0 : Math.max(1, Math.round(Number(amtEl ? amtEl.value : 0) || 0));
             const titleVal = document.getElementById('rec-title').value.trim() || (curType === 'save' ? '推し活貯金' : curType === 'spend' ? '推し活出費' : 'メモ');
             const dateVal = document.getElementById('rec-date').value || getTodayStr();
             const memoVal = document.getElementById('rec-memo').value.trim();
+            const roleVal = (curType === 'save' && roleEl && roleEl.value) ? roleEl.value : null;
 
             if (rec) {
               state.records = state.records.map(function (item) {
                 return item.id === rec.id
-                  ? Object.assign({}, item, { oshiId: oshiIdVal, type: curType, amount: amt, title: titleVal, date: dateVal, memo: memoVal, photoDataUrl: curPhoto })
+                  ? Object.assign({}, item, { oshiId: oshiIdVal, type: curType, amount: amt, title: titleVal, date: dateVal, memo: memoVal, streamRole: roleVal, photoDataUrl: curPhoto })
                   : item;
               });
               showToast('記録を更新しました', '✅');
@@ -3662,17 +3840,11 @@
                 title: titleVal,
                 memo: memoVal,
                 date: dateVal,
-                streamRole: null,
+                streamRole: roleVal,
                 photoDataUrl: curPhoto,
                 timestamp: Date.now()
               });
-              if (curType === 'save') {
-                const targetOshi = getOshiById(oshiIdVal);
-                triggerConfetti(targetOshi ? targetOshi.themeColor : null);
-                showToast(titleVal + ' +' + formatYen(amt), '🎉');
-              } else {
-                showToast('記録を保存しました', '✨');
-              }
+              showToast(curType === 'save' ? (titleVal + ' +' + formatYen(amt)) : '記録を保存しました', '✨');
             }
             closeModal();
             saveState();
@@ -3832,8 +4004,7 @@
             closeModal();
             saveState();
             render();
-            triggerConfetti();
-            showToast(toReg.length + '件を登録しました（+' + formatYen(total) + '）', '🎉');
+            showToast(toReg.length + '件を登録しました（+' + formatYen(total) + '）', '✨');
           });
         }
         draw();
@@ -3939,9 +4110,7 @@
               closeModal();
               saveState();
               render();
-              const targetOshi = getOshiById(oshiId);
-              triggerConfetti(targetOshi ? targetOshi.themeColor : null);
-              showToast('登録しました（+' + formatYen(finalAmt) + '）', '🎉');
+              showToast('登録しました（+' + formatYen(finalAmt) + '）', '✨');
             });
           }
         }
@@ -4024,7 +4193,7 @@
                 state = migrateState(JSON.parse(ev.target.result));
                 saveState();
                 render();
-                showToast('データを復元しました', '🎉');
+                showToast('データを復元しました', '✅');
               } catch (err) {
                 showToast('JSONの形式が正しくありません', '⚠️');
               }
@@ -4105,8 +4274,7 @@
             timestamp: Date.now()
           });
           saveState();
-          triggerConfetti(targetOshi.themeColor);
-          showToast(rule.emoji + ' ' + rule.label + ' +' + formatYen(amt), '🎉');
+          showToast(rule.emoji + ' ' + rule.label + ' +' + formatYen(amt), '✨');
           render();
         } else if (action === 'check-rss') {
           checkYouTubeRss(false);
