@@ -23,7 +23,7 @@
       --text-muted: #9ca3af;
       --border: #e8ebf0;
 
-      /* セマンティックカラー（控えめ・洗練） */
+      /* セマンティックカラー */
       --danger: #e11d48;
       --danger-soft: #fff1f2;
       --danger-border: rgba(225, 29, 72, 0.24);
@@ -43,7 +43,6 @@
       --radius-xl: 24px;
       --radius-lg: 18px;
       --radius-md: 14px;
-      --radius-sm: 10px;
     }
 
     * {
@@ -97,7 +96,7 @@
       padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* Top Sticky Switcher Bar (No redundant app header) */
+    /* Top Sticky Switcher Bar */
     .switcher-wrap {
       position: sticky;
       top: 0;
@@ -194,7 +193,7 @@
       gap: 16px;
     }
 
-    /* 5-Slot Bottom Navigation with Floating Center "+" */
+    /* 5-Slot Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -313,7 +312,7 @@
       color: var(--theme);
     }
 
-    /* Hero Card: Magazine / Lock-screen 2-Layer Layout */
+    /* Hero Card: 2-Layer Face-Friendly Layout */
     .hero-card {
       border-radius: var(--radius-xl);
       min-height: 224px;
@@ -428,7 +427,6 @@
       display: block;
     }
 
-    /* Clear middle space so the oshi's face is never blocked */
     .hero-spacer {
       flex: 1;
       min-height: 44px;
@@ -512,7 +510,7 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
     }
 
-    /* Notification Banner (Only shown when uncounted > 0) */
+    /* Notification Banner */
     .pending-banner {
       width: 100%;
       background: var(--bg-card);
@@ -525,12 +523,6 @@
       gap: 10px;
       text-align: left;
       box-shadow: var(--shadow-sm);
-      animation: fadeSlideIn 0.3s ease;
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .pending-dot {
@@ -539,6 +531,44 @@
       border-radius: 50%;
       background: var(--theme);
       flex-shrink: 0;
+    }
+
+    /* Feed Status Badge */
+    .feed-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .feed-pill-fast {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10px;
+    }
+
+    .feed-pill-direct {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10px;
     }
 
     /* Mini Oshi Cards (All View) */
@@ -611,7 +641,7 @@
 
     .subtle-icon-btn {
       height: 28px;
-      padding: 0 9px;
+      padding: 0 10px;
       border-radius: 999px;
       background: var(--bg-subtle);
       color: var(--text-sub);
@@ -648,7 +678,7 @@
       flex-shrink: 0;
     }
 
-    /* Quick Rules Grid (Clean White Cards) */
+    /* Quick Rules Grid */
     .rules-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -887,7 +917,6 @@
       box-shadow: 0 1px 4px rgba(17, 24, 39, 0.08);
     }
 
-    /* Row 2: Merged Filter + Monthly Summary Segment Tabs */
     .cal-merged-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1577,14 +1606,12 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Sticky Switcher Bar (App Header Removed for Clean First View) -->
     <div class="switcher-wrap" id="switcher-wrap">
       <div class="switcher-bar" id="switcher-bar"></div>
     </div>
 
     <main class="app-main" id="app-main"></main>
 
-    <!-- 5-Slot Bottom Navigation with Floating Center "+" Button -->
     <nav class="bottom-nav" id="bottom-nav">
       <button type="button" class="nav-btn active" data-action="switch-tab" data-id="home" aria-label="ホーム">
         <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
@@ -1603,9 +1630,9 @@
         <svg viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1"/><rect x="11" y="7" width="3" height="13" rx="1"/><rect x="16" y="4" width="3" height="16" rx="1"/></svg>
         <span>グラフ</span>
       </button>
-      <button type="button" class="nav-btn" data-action="switch-tab" data-id="settings" aria-label="設定">
+      <button type="button" class="nav-btn" data-action="switch-tab" data-id="settings" aria-label="推し設定">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>設定</span>
+        <span>推し設定</span>
       </button>
     </nav>
   </div>
@@ -1619,7 +1646,7 @@
       'use strict';
 
       // ==========================================
-      // 1. 定数・デフォルト状態（既存データ互換）
+      // 1. 定数・デフォルト状態（既存データ完全互換）
       // ==========================================
       const STORAGE_KEYS = [
         'watashi_no_oshikatsu_chokinbako_v3',
@@ -1627,6 +1654,7 @@
         'oshi_savings_v3',
         'oshi_savings_v2',
         'watashi_no_oshikatsu_chokinbako_v2',
+        'oshi_savings_data',
         'oshi_savings_state'
       ];
       const PRIMARY_STORAGE_KEY = 'watashi_no_oshikatsu_chokinbako_v3';
@@ -1711,8 +1739,10 @@
             endDate: '2027-12-31',
             autoCheckOnOpen: true,
             saveThumbToCal: true,
-            collabKeywords: 'コラボ,with,×,feat,合同,みんなで,凸待ち',
-            lastCheckedAt: null
+            collabKeywords: 'コラボ,w/,with,×,VS,vs,feat,凸,カスタム,CRカップ,VCR,大会,/w,合同,みんなで',
+            lastCheckedAt: null,
+            feedSource: 'none',
+            feedsUpdatedAt: null
           },
           processedVideoIds: [],
           fetchedVideos: [],
@@ -1750,7 +1780,7 @@
               avatarDataUrl: (o && o.avatarDataUrl) ? o.avatarDataUrl : null,
               goalTitle: (o && o.goalTitle) ? String(o.goalTitle) : '1年間の推し活資金',
               goalAmount: Math.max(1000, Number(o && o.goalAmount) || 365000),
-              youtubeChannelId: (o && o.youtubeChannelId) ? String(o.youtubeChannelId) : '',
+              youtubeChannelId: (o && (o.youtubeChannelId || o.youtubeId)) ? String(o.youtubeChannelId || o.youtubeId) : '',
               heroBgType: (o && (o.heroBgType === 'color' || o.heroBgType === 'image')) ? o.heroBgType : 'theme',
               heroBgColor: (o && o.heroBgColor) ? String(o.heroBgColor) : oColor,
               heroBgGradient: !(o && o.heroBgGradient === false),
@@ -1837,6 +1867,7 @@
         historyView: 'list',
         chartMode: '6m',
         isFetchingRss: false,
+        fetchProgressText: '',
         editingRuleId: null
       };
 
@@ -2054,7 +2085,7 @@
             img.onload = function () {
               let w = img.width;
               let h = img.height;
-              const limit = maxDim || 800;
+              const limit = maxDim || 720;
               if (w > limit || h > limit) {
                 if (w >= h) { h = Math.round(h * (limit / w)); w = limit; }
                 else { w = Math.round(w * (limit / h)); h = limit; }
@@ -2173,7 +2204,7 @@
       }
 
       // ==========================================
-      // 5. YouTube RSS 3枠取得（3段CORSプロキシフォールバック）
+      // 5. 高速 feeds.json 連携 + タイムアウト付フォールバック
       // ==========================================
       function getUncountedVideos() {
         const done = new Set(state.processedVideoIds || []);
@@ -2185,6 +2216,17 @@
           if (state.selectedOshiId !== 'all' && v.oshiId !== state.selectedOshiId) return false;
           return true;
         });
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 8000);
+        try {
+          const opts = Object.assign({}, options || {}, { signal: ctrl.signal });
+          return await fetch(url, opts);
+        } finally {
+          clearTimeout(timer);
+        }
       }
 
       function parseAtomXml(xmlText) {
@@ -2209,47 +2251,38 @@
         }).filter(function (x) { return Boolean(x.videoId); });
       }
 
-      async function fetchRssItems(feedUrl) {
-        // 1. rss2json
+      async function fetchRssItemsWithFallback(feedUrl) {
+        // 1. allorigins (8s timeout)
         try {
-          const r1 = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl));
+          const r1 = await fetchWithTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(feedUrl), {}, 8000);
           if (r1.ok) {
-            const j = await r1.json();
-            if (j && j.status === 'ok' && Array.isArray(j.items)) {
-              return j.items.map(function (it) {
-                const vid = extractVideoId(it.link || it.guid || '');
-                return {
-                  videoId: vid,
-                  title: it.title || '無題',
-                  published: it.pubDate || '',
-                  date: (it.pubDate || '').slice(0, 10) || getTodayStr(),
-                  watchUrl: it.link || ('https://www.youtube.com/watch?v=' + vid),
-                  thumbUrl: vid ? ('https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg') : (it.thumbnail || '')
-                };
-              }).filter(function (x) { return Boolean(x.videoId); });
-            }
+            const items1 = parseAtomXml(await r1.text());
+            if (items1.length > 0) return items1;
           }
         } catch (e) {}
 
-        // 2. allorigins
+        // 2. corsproxy.io (8s timeout)
         try {
-          const r2 = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(feedUrl));
+          const r2 = await fetchWithTimeout('https://corsproxy.io/?' + encodeURIComponent(feedUrl), {}, 8000);
           if (r2.ok) {
             const items2 = parseAtomXml(await r2.text());
             if (items2.length > 0) return items2;
           }
         } catch (e) {}
 
-        // 3. codetabs
+        return [];
+      }
+
+      async function fetchFeedsJson() {
         try {
-          const r3 = await fetch('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(feedUrl));
-          if (r3.ok) {
-            const items3 = parseAtomXml(await r3.text());
-            if (items3.length > 0) return items3;
+          const res = await fetchWithTimeout('./feeds.json?t=' + Date.now(), { cache: 'no-store' }, 8000);
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (data && data.channels && typeof data.channels === 'object') {
+            return data;
           }
         } catch (e) {}
-
-        return [];
+        return null;
       }
 
       async function checkYouTubeRss(silent) {
@@ -2259,19 +2292,60 @@
           : [getActiveOshi()].filter(function (o) { return o && Boolean(extractChannelId(o.youtubeChannelId)); });
 
         if (targets.length === 0) {
-          if (!silent) showToast('設定タブからYouTubeチャンネルIDを登録してください', '📺');
+          if (!silent) showToast('推し設定からYouTubeチャンネルIDを登録してください', '📺');
           return;
         }
 
         ui.isFetchingRss = true;
+        ui.fetchProgressText = '更新中...';
         render();
 
         const collectedMap = {};
         (state.fetchedVideos || []).forEach(function (v) { collectedMap[v.videoId] = v; });
 
+        let usedFeedsJson = false;
+        let usedDirectFallback = false;
+
         try {
-          for (let t = 0; t < targets.length; t++) {
-            const oshi = targets[t];
+          // Step 1: まず高速な ./feeds.json を試す
+          const feedsData = await fetchFeedsJson();
+          const fallbackTargets = [];
+
+          targets.forEach(function (oshi) {
+            const cid = extractChannelId(oshi.youtubeChannelId);
+            if (feedsData && Array.isArray(feedsData.channels[cid])) {
+              usedFeedsJson = true;
+              feedsData.channels[cid].forEach(function (it) {
+                if (!it || !it.videoId) return;
+                const kindNorm = it.category === 'short' ? 'shorts' : (it.category === 'live' ? 'live' : 'video');
+                collectedMap[it.videoId] = {
+                  videoId: it.videoId,
+                  oshiId: oshi.id,
+                  title: it.title || '無題',
+                  published: it.published || '',
+                  date: String(it.published || '').slice(0, 10) || getTodayStr(),
+                  kind: kindNorm,
+                  streamType: detectCollab(it.title),
+                  watchUrl: it.link || ('https://www.youtube.com/watch?v=' + it.videoId),
+                  thumbUrl: it.thumb || ('https://i.ytimg.com/vi/' + it.videoId + '/hqdefault.jpg')
+                };
+              });
+            } else {
+              fallbackTargets.push(oshi);
+            }
+          });
+
+          if (usedFeedsJson && feedsData.updatedAt) {
+            state.rss.feedsUpdatedAt = feedsData.updatedAt;
+          }
+
+          // Step 2: feeds.json に無い推しは直接RSSフォールバック（進捗表示＆8秒タイムアウト付）
+          for (let i = 0; i < fallbackTargets.length; i++) {
+            usedDirectFallback = true;
+            const oshi = fallbackTargets[i];
+            ui.fetchProgressText = '取得中 (' + (i + 1) + '/' + fallbackTargets.length + ')';
+            render();
+
             const cid = extractChannelId(oshi.youtubeChannelId);
             const suffix = cid.slice(2);
             const feeds = [
@@ -2280,7 +2354,7 @@
               { kind: 'shorts', url: 'https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH' + suffix }
             ];
 
-            const results = await Promise.all(feeds.map(function (f) { return fetchRssItems(f.url); }));
+            const results = await Promise.all(feeds.map(function (f) { return fetchRssItemsWithFallback(f.url); }));
             let foundAny = false;
             results.forEach(function (items, idx) {
               if (items.length > 0) foundAny = true;
@@ -2300,8 +2374,8 @@
             });
 
             if (!foundAny) {
-              const fallbackItems = await fetchRssItems('https://www.youtube.com/feeds/videos.xml?channel_id=' + cid);
-              fallbackItems.forEach(function (it) {
+              const fbItems = await fetchRssItemsWithFallback('https://www.youtube.com/feeds/videos.xml?channel_id=' + cid);
+              fbItems.forEach(function (it) {
                 collectedMap[it.videoId] = {
                   videoId: it.videoId,
                   oshiId: oshi.id,
@@ -2321,16 +2395,18 @@
             return String(b.date).localeCompare(String(a.date));
           });
           state.rss.lastCheckedAt = Date.now();
+          state.rss.feedSource = usedFeedsJson ? 'actions' : (usedDirectFallback ? 'direct' : state.rss.feedSource);
           await saveState();
         } catch (err) {
-          if (!silent) showToast('RSS取得中にエラーが発生しました', '⚠️');
+          if (!silent) showToast('取得中にエラーが発生しました', '⚠️');
         } finally {
           ui.isFetchingRss = false;
+          ui.fetchProgressText = '';
           render();
           const uncounted = getUncountedVideos();
           if (!silent) {
             if (uncounted.length > 0) openReviewModal();
-            else showToast('対象期間内の新着はありませんでした', '📺');
+            else showToast('対象期間内の新着はありませんでした', usedFeedsJson ? '⚡' : '📺');
           }
         }
       }
@@ -2424,7 +2500,6 @@
         const darkness = (profile && profile.heroBgDarkness) || 'medium';
 
         if (bgType === 'image' && imgUrl) {
-          /* 上半分クリア、下半分に自然なダークグラデーション */
           const overlayMap = {
             light: 'linear-gradient(to bottom, rgba(17,24,39,0.06) 0%, rgba(17,24,39,0.08) 45%, rgba(17,24,39,0.58) 100%)',
             medium: 'linear-gradient(to bottom, rgba(17,24,39,0.10) 0%, rgba(17,24,39,0.18) 42%, rgba(17,24,39,0.78) 100%)',
@@ -2574,7 +2649,7 @@
             if (!f) return;
             syncFields();
             try {
-              draft.heroBgImageDataUrl = await compressImageFile(f, 960, 0.82);
+              draft.heroBgImageDataUrl = await compressImageFile(f, 720, 0.80);
               draft.heroBgType = 'image';
               draw();
             } catch (err) {
@@ -2705,7 +2780,6 @@
         const allProf = state.allProfile;
         const uncounted = getUncountedVideos();
 
-        /* 新着があるときだけ静かに通知カードを表示 */
         const bannerHtml = uncounted.length > 0
           ? '<button type="button" class="pending-banner" data-action="open-review">' +
               '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
@@ -2768,14 +2842,17 @@
           );
         }).join('');
 
-        const recent = getScopedRecords().slice(0, 4);
+        const recent = getScopedRecords().slice(0, 3);
         const recentHtml = recent.length
           ? '<div class="record-list">' + recent.map(function (r) { return recordItemHtml(r, true); }).join('') + '</div>'
-          : '<div class="empty-box">まだ記録がありません。<br>下のワンタップ貯金か中央の「＋」から始めましょう。</div>';
+          : '<div class="empty-box">まだ記録がありません。<br>ワンタップ貯金か中央の「＋」から始めましょう。</div>';
+
+        const feedBadgeHtml = state.rss.feedSource === 'actions'
+          ? '<span class="feed-pill-fast">⚡ 自動更新: ' + escapeHtml(formatTime(state.rss.feedsUpdatedAt || state.rss.lastCheckedAt)) + '</span>'
+          : '<span class="feed-pill-direct">📡 直接取得モード</span>';
 
         return (
           bannerHtml +
-          /* Magazine / Lock-screen 2-Layer Hero Card (No Edit Buttons) */
           '<section class="hero-card ' + (heroBgCfg.hasImg ? 'has-bg-img' : '') + '" style="' + heroBgCfg.cardStyle + '">' +
             heroBgCfg.layersHtml +
             '<div class="hero-top-bar">' +
@@ -2796,17 +2873,11 @@
 
           miniListHtml +
 
-          '<section>' +
-            '<div class="section-header"><h3 class="section-title">ワンタップ貯金</h3><button type="button" class="link-btn" data-action="switch-tab" data-id="settings">編集</button></div>' +
-            targetRowHtml +
-            '<div class="rules-grid">' + rulesHtml + '</div>' +
-          '</section>' +
-
           '<section class="card">' +
             '<div class="section-header">' +
               '<h3 class="section-title">配信・動画カウント</h3>' +
               '<div class="subtle-icon-actions">' +
-                '<button type="button" class="subtle-icon-btn" data-action="check-rss" title="YouTube新着を更新">' + (ui.isFetchingRss ? '取得中...' : '↻ 更新') + '</button>' +
+                '<button type="button" class="subtle-icon-btn" data-action="check-rss" title="YouTube新着を更新">' + (ui.isFetchingRss ? escapeHtml(ui.fetchProgressText || '更新中...') : '🔄 更新') + '</button>' +
                 '<button type="button" class="subtle-icon-btn" data-action="open-url-add" title="URLから追加">🔗 URL</button>' +
               '</div>' +
             '</div>' +
@@ -2815,6 +2886,16 @@
               '<div class="counter-box"><span class="counter-label">🎬 動画</span><span class="counter-val">' + stats.videoCount + '</span></div>' +
               '<div class="counter-box"><span class="counter-label">📱 ショート</span><span class="counter-val">' + stats.shortsCount + '</span></div>' +
             '</div>' +
+            '<div class="feed-status-row">' +
+              feedBadgeHtml +
+              '<span>確認: ' + escapeHtml(formatTime(state.rss.lastCheckedAt)) + '</span>' +
+            '</div>' +
+          '</section>' +
+
+          '<section>' +
+            '<div class="section-header"><h3 class="section-title">ワンタップ貯金</h3><button type="button" class="link-btn" data-action="switch-tab" data-id="settings">編集</button></div>' +
+            targetRowHtml +
+            '<div class="rules-grid">' + rulesHtml + '</div>' +
           '</section>' +
 
           '<section>' +
@@ -2911,7 +2992,6 @@
 
         return (
           '<section class="card">' +
-            /* Row 1: Month Nav + Minimal Icon Toggle */
             '<div class="cal-row-1">' +
               '<div class="cal-nav">' +
                 '<button type="button" class="cal-nav-btn" data-action="cal-prev" aria-label="前の月">◀</button>' +
@@ -2923,7 +3003,6 @@
                 '<button type="button" class="cal-mode-btn ' + (ui.calMode === 'stamp' ? 'active' : '') + '" data-action="cal-mode" data-id="stamp" title="スタンプ表示">♥</button>' +
               '</div>' +
             '</div>' +
-            /* Row 2: Merged Filter + Monthly Summary Tabs */
             '<div class="cal-merged-tabs">' +
               '<button type="button" class="cal-tab-btn ' + (ui.calFilter === 'all' ? 'active-all' : '') + '" data-action="cal-filter" data-id="all">' +
                 '<span class="cal-tab-label">すべて</span>' +
@@ -3130,9 +3209,35 @@
           '<section class="card">' +
             '<div class="section-header">' +
               '<h3 class="section-title">推しリスト管理（' + state.oshis.length + '人）</h3>' +
-              '<button type="button" class="btn-primary-pill" data-action="open-add-oshi">＋ 追加</button>' +
+              '<button type="button" class="btn-primary-pill" data-action="open-add-oshi">＋ 新しい推しを追加</button>' +
             '</div>' +
             '<div class="record-list">' + oshisListHtml + '</div>' +
+          '</section>' +
+
+          '<section class="card">' +
+            '<div class="section-header"><h3 class="section-title">YouTube自動取得設定</h3><span class="badge badge-done">feeds.json対応</span></div>' +
+            '<div class="form-row-2" style="margin-bottom:10px;">' +
+              '<div><label class="form-label">対象期間（開始）</label><input type="date" class="form-input" id="rss-start" value="' + escapeHtml(rss.startDate) + '" /></div>' +
+              '<div><label class="form-label">対象期間（終了）</label><input type="date" class="form-input" id="rss-end" value="' + escapeHtml(rss.endDate) + '" /></div>' +
+            '</div>' +
+            '<label class="toggle-row"><div><div class="toggle-title">自動チェック</div><div class="toggle-sub">起動時＆30分ごとに新着を確認（最終: ' + escapeHtml(formatTime(rss.lastCheckedAt)) + '）</div></div><input type="checkbox" id="rss-auto" ' + (rss.autoCheckOnOpen ? 'checked' : '') + ' /></label>' +
+            '<div style="margin:10px 0;padding:10px;border-radius:12px;background:var(--bg-app);border:1px solid var(--border);font-size:11px;">' +
+              '<div style="font-weight:700;color:var(--text-sub);margin-bottom:6px;">ルール連動中の自動金額</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:5px;">' +
+                '<span class="badge badge-live">🔴 個人 ' + formatYen(getRoleAmount('live_solo')) + '</span>' +
+                '<span class="badge badge-collab">🤝 コラボ ' + formatYen(getRoleAmount('live_collab')) + '</span>' +
+                '<span class="badge badge-video">🎬 動画 ' + formatYen(getRoleAmount('video')) + '</span>' +
+                '<span class="badge badge-shorts">📱 ショート ' + formatYen(getRoleAmount('shorts')) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-group"><label class="form-label">コラボ判定キーワード（カンマ区切り）</label><input type="text" class="form-input" id="rss-kws" value="' + escapeHtml(rss.collabKeywords) + '" /></div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-sub);margin-bottom:12px;">' +
+              '<span>処理済み動画：<strong>' + (state.processedVideoIds ? state.processedVideoIds.length : 0) + '件</strong></span>' +
+              '<button type="button" class="link-btn accent" data-action="reset-processed">除外リストをリセット</button>' +
+            '</div>' +
+            '<div style="border-top:1px solid var(--border);padding-top:12px;">' +
+              '<button type="button" class="btn-gray" data-action="load-demo" style="width:100%;">🎬 デモ配信で動作確認</button>' +
+            '</div>' +
           '</section>' +
 
           '<section class="card">' +
@@ -3160,35 +3265,7 @@
           '</section>' +
 
           '<section class="card">' +
-            '<div class="section-header"><h3 class="section-title">YouTube RSS連携</h3><span class="badge badge-done">API不要</span></div>' +
-            '<div class="form-row-2" style="margin-bottom:10px;">' +
-              '<div><label class="form-label">対象期間（開始）</label><input type="date" class="form-input" id="rss-start" value="' + escapeHtml(rss.startDate) + '" /></div>' +
-              '<div><label class="form-label">対象期間（終了）</label><input type="date" class="form-input" id="rss-end" value="' + escapeHtml(rss.endDate) + '" /></div>' +
-            '</div>' +
-            '<label class="toggle-row"><div><div class="toggle-title">自動チェック</div><div class="toggle-sub">起動時＆30分ごとに新着を確認（最終: ' + escapeHtml(formatTime(rss.lastCheckedAt)) + '）</div></div><input type="checkbox" id="rss-auto" ' + (rss.autoCheckOnOpen ? 'checked' : '') + ' /></label>' +
-            '<div style="margin:10px 0;padding:10px;border-radius:12px;background:var(--bg-app);border:1px solid var(--border);font-size:11px;">' +
-              '<div style="font-weight:700;color:var(--text-sub);margin-bottom:6px;">ルール連動中の自動金額</div>' +
-              '<div style="display:flex;flex-wrap:wrap;gap:5px;">' +
-                '<span class="badge badge-live">🔴 個人 ' + formatYen(getRoleAmount('live_solo')) + '</span>' +
-                '<span class="badge badge-collab">🤝 コラボ ' + formatYen(getRoleAmount('live_collab')) + '</span>' +
-                '<span class="badge badge-video">🎬 動画 ' + formatYen(getRoleAmount('video')) + '</span>' +
-                '<span class="badge badge-shorts">📱 ショート ' + formatYen(getRoleAmount('shorts')) + '</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="form-group"><label class="form-label">コラボ判定キーワード（カンマ区切り）</label><input type="text" class="form-input" id="rss-kws" value="' + escapeHtml(rss.collabKeywords) + '" /></div>' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-sub);margin-bottom:12px;">' +
-              '<span>処理済み動画：<strong>' + (state.processedVideoIds ? state.processedVideoIds.length : 0) + '件</strong></span>' +
-              '<button type="button" class="link-btn accent" data-action="reset-processed">除外リストをリセット</button>' +
-            '</div>' +
-            /* テスト・動作確認エリア（ホーム画面から移動） */
-            '<div style="border-top:1px solid var(--border);padding-top:12px;">' +
-              '<div style="font-size:11px;font-weight:700;color:var(--text-sub);margin-bottom:8px;">テスト・動作確認</div>' +
-              '<button type="button" class="btn-gray" data-action="load-demo" style="width:100%;">🎬 デモ配信で動作テスト（2027年1月サンプル）</button>' +
-            '</div>' +
-          '</section>' +
-
-          '<section class="card">' +
-            '<div class="section-header"><h3 class="section-title">バックアップ・復元</h3><span style="font-size:10px;color:var(--text-muted);font-weight:600;">' + escapeHtml(storageStatus) + '</span></div>' +
+            '<div class="section-header"><h3 class="section-title">データ管理</h3><span style="font-size:10px;color:var(--text-muted);font-weight:600;">' + escapeHtml(storageStatus) + '</span></div>' +
             '<div class="form-row-2" style="margin-bottom:10px;">' +
               '<button type="button" class="btn-gray" data-action="export-json">📤 JSON書き出し</button>' +
               '<button type="button" class="btn-gray" data-action="import-json">📥 JSON読み込み</button>' +
@@ -3250,7 +3327,7 @@
               '</div>' +
               '<div style="max-height:52vh;overflow-y:auto;margin-bottom:14px;">' + listHtml + '</div>' +
               '<button type="button" class="btn-cta-full" data-action="add-for-day" data-id="' + escapeHtml(dateStr) + '" style="' + (isSpend ? 'background:var(--danger);box-shadow:0 6px 16px var(--danger-border);' : '') + '">' +
-                (isSpend ? '＋ この日に出費を追加' : '＋ この日に記録を追加') +
+                (isSpend ? '＋ この日に出費を追加' : '＋ この日に記録') +
               '</button>' +
             '</div>' +
           '</div>';
@@ -3557,7 +3634,7 @@
           document.getElementById('rec-photo-inp').addEventListener('change', async function (e) {
             const f = e.target.files && e.target.files[0];
             if (!f) return;
-            try { curPhoto = await compressImageFile(f, 800, 0.78); draw(); } catch (err) { showToast('写真の読み込みに失敗しました', '⚠️'); }
+            try { curPhoto = await compressImageFile(f, 720, 0.78); draw(); } catch (err) { showToast('写真の読み込みに失敗しました', '⚠️'); }
           });
 
           document.getElementById('rec-form').addEventListener('submit', function (e) {
@@ -3607,19 +3684,21 @@
 
       function openReviewModal() {
         const drafts = getUncountedVideos().map(function (v) {
-          return Object.assign({}, v, { selected: true });
+          return Object.assign({}, v, {
+            selected: true,
+            customAmount: getMediaAmount(v.kind, v.streamType)
+          });
         });
         let saveThumb = state.rss.saveThumbToCal !== false;
 
         function draw() {
           const root = document.getElementById('modal-root');
           const sel = drafts.filter(function (d) { return d.selected; });
-          const sumAmt = sel.reduce(function (acc, d) { return acc + getMediaAmount(d.kind, d.streamType); }, 0);
+          const sumAmt = sel.reduce(function (acc, d) { return acc + (Number(d.customAmount) || 0); }, 0);
 
           const cardsHtml = drafts.length === 0
             ? '<div class="empty-box">対象期間内の未カウント新着はありません。</div>'
             : drafts.map(function (d) {
-                const amt = getMediaAmount(d.kind, d.streamType);
                 return (
                   '<div class="stream-card ' + (d.selected ? '' : 'unchecked') + '">' +
                     '<button type="button" class="stream-thumb-wrap" data-zoom="' + escapeHtml(d.videoId) + '">' +
@@ -3649,9 +3728,9 @@
                             '<button type="button" class="type-pill-btn ' + (d.streamType === 'collab' ? 'active-collab' : '') + '" data-stype="collab" data-vid="' + escapeHtml(d.videoId) + '">🤝 コラボ</button>' +
                           '</div>'
                         : '') +
-                      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid var(--border);font-size:11px;">' +
-                        '<span style="color:var(--text-sub);">ルール連動額</span>' +
-                        '<span style="font-size:13px;font-weight:800;color:var(--theme);">+' + formatYen(amt) + '</span>' +
+                      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid var(--border);font-size:11px;gap:8px;">' +
+                        '<span style="color:var(--text-sub);font-weight:700;">貯金額（円）</span>' +
+                        '<input type="number" class="form-input" data-amt="' + escapeHtml(d.videoId) + '" value="' + Number(d.customAmount) + '" min="1" style="width:96px;padding:5px 8px;text-align:right;font-weight:800;color:var(--theme);" />' +
                       '</div>' +
                     '</div>' +
                   '</div>'
@@ -3692,14 +3771,27 @@
           root.querySelectorAll('[data-kind]').forEach(function (b) {
             b.addEventListener('click', function () {
               const item = drafts.find(function (x) { return x.videoId === b.getAttribute('data-vid'); });
-              if (item) item.kind = b.getAttribute('data-kind');
+              if (item) {
+                item.kind = b.getAttribute('data-kind');
+                item.customAmount = getMediaAmount(item.kind, item.streamType);
+              }
               draw();
             });
           });
           root.querySelectorAll('[data-stype]').forEach(function (b) {
             b.addEventListener('click', function () {
               const item = drafts.find(function (x) { return x.videoId === b.getAttribute('data-vid'); });
-              if (item) item.streamType = b.getAttribute('data-stype');
+              if (item) {
+                item.streamType = b.getAttribute('data-stype');
+                item.customAmount = getMediaAmount(item.kind, item.streamType);
+              }
+              draw();
+            });
+          });
+          root.querySelectorAll('[data-amt]').forEach(function (inp) {
+            inp.addEventListener('change', function () {
+              const item = drafts.find(function (x) { return x.videoId === inp.getAttribute('data-amt'); });
+              if (item) item.customAmount = Math.max(1, Number(inp.value) || 0);
               draw();
             });
           });
@@ -3721,7 +3813,7 @@
             let total = 0;
             toReg.forEach(function (d) {
               const role = d.kind === 'live' ? (d.streamType === 'collab' ? 'live_collab' : 'live_solo') : d.kind;
-              const amt = getRoleAmount(role);
+              const amt = Math.max(1, Number(d.customAmount) || getRoleAmount(role));
               total += amt;
               state.records.unshift({
                 id: 'rec-yt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -3814,7 +3906,7 @@
             if (!id) { showToast('有効なYouTube URLを入力してください', '⚠️'); return; }
             vid = id;
             try {
-              const r = await fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id));
+              const r = await fetchWithTimeout('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), {}, 6000);
               if (r.ok) { const j = await r.json(); if (j && j.title) title = j.title; }
             } catch (e) {}
             kind = guessKind(raw, title);
