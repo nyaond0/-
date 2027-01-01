@@ -90,12 +90,170 @@
       max-width: 480px;
       min-height: 100vh;
       margin: 0 auto;
-      background-color: var(--bg-app);
+      background-color: transparent;
       position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       box-shadow: 0 0 48px rgba(17, 24, 39, 0.08);
       padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Fixed App Background Layer (Scroll-safe on iOS/Android) */
+    .app-bg-layer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #f6f7fb;
+      transition: background 0.35s ease, background-color 0.35s ease;
+    }
+
+    .app-bg-img {
+      position: absolute;
+      inset: -12px;
+      width: calc(100% + 24px);
+      height: calc(100% + 24px);
+      object-fit: cover;
+      transition: opacity 0.3s ease, filter 0.3s ease, object-position 0.3s ease;
+    }
+
+    .app-bg-veil {
+      position: absolute;
+      inset: 0;
+      transition: background 0.3s ease;
+    }
+
+    /* Card Glassmorphism Modes */
+    body.card-glass-soft .card,
+    body.card-glass-soft .rule-btn,
+    body.card-glass-soft .record-item,
+    body.card-glass-soft .summary-box,
+    body.card-glass-soft .pending-banner,
+    body.card-glass-soft .empty-box {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    body.card-glass-frosted .card,
+    body.card-glass-frosted .rule-btn,
+    body.card-glass-frosted .record-item,
+    body.card-glass-frosted .summary-box,
+    body.card-glass-frosted .pending-banner,
+    body.card-glass-frosted .empty-box {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: rgba(255, 255, 255, 0.52);
+    }
+
+    body.card-glass-soft .switcher-wrap,
+    body.card-glass-frosted .switcher-wrap {
+      background: rgba(255, 255, 255, 0.62);
+      border-bottom-color: rgba(255, 255, 255, 0.35);
+    }
+
+    body.card-glass-soft .bottom-nav,
+    body.card-glass-frosted .bottom-nav {
+      background: rgba(255, 255, 255, 0.80);
+      border-top-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Dark Background Heading Contrast Auto-Correction */
+    body.bg-is-dark .app-main > section:not(.card) .section-title,
+    body.bg-is-dark .app-main > section:not(.card) .link-btn,
+    body.bg-is-dark .target-row > span {
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(17, 24, 39, 0.45);
+    }
+
+    body.bg-is-dark .switcher-wrap {
+      background: rgba(17, 24, 39, 0.32);
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+
+    body.bg-is-dark .switcher-add {
+      color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* App Background Preview in Edit Modal */
+    .app-bg-preview {
+      border-radius: 16px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .app-bg-preview-img {
+      position: absolute;
+      inset: -8px;
+      width: calc(100% + 16px);
+      height: calc(100% + 16px);
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .app-bg-preview-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .app-bg-preview-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-bg-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .app-bg-preview-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .app-bg-preview-card {
+      border-radius: 10px;
+      padding: 8px 9px;
+      border: 1px solid rgba(232, 235, 240, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .bg-opt-pills-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
     }
 
     /* Top Sticky Switcher Bar */
@@ -1668,6 +1826,12 @@
   </style>
 </head>
 <body>
+  <!-- Fixed App Background Layer -->
+  <div class="app-bg-layer" id="app-bg-layer">
+    <img class="app-bg-img hidden" id="app-bg-img" alt="" />
+    <div class="app-bg-veil" id="app-bg-veil"></div>
+  </div>
+
   <div class="app-shell">
     <!-- Top Sticky Oshi Switcher -->
     <div class="switcher-wrap" id="switcher-wrap">
@@ -1731,6 +1895,11 @@
         '#ec4899', '#059669', '#d97706', '#1f2937'
       ];
 
+      const APP_BG_PRESET_COLORS = [
+        '#f6f7fb', '#fdf2f8', '#eff6ff', '#f5f3ff', '#ecfdf5',
+        '#fef3c7', '#e5e7eb', '#d8b4fe', '#fda4af', '#1e293b', '#111827'
+      ];
+
       function getTodayStr() {
         const d = new Date();
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1754,7 +1923,16 @@
           heroBgGradient: true,
           heroBgImageDataUrl: null,
           heroBgPosition: 'center',
-          heroBgDarkness: 'medium'
+          heroBgDarkness: 'medium',
+          appBgType: 'default',
+          appBgColor: '#f5f3ff',
+          appBgGradient: true,
+          appBgImageDataUrl: null,
+          appBgPosition: 'center',
+          appBgBlur: 'none',
+          appBgVeil: 'white_light',
+          appCardGlass: 'solid',
+          appTextTone: 'auto'
         }, overrides || {});
       }
 
@@ -1770,25 +1948,32 @@
             heroBgGradient: true,
             heroBgImageDataUrl: null,
             heroBgPosition: 'center',
-            heroBgDarkness: 'medium'
+            heroBgDarkness: 'medium',
+            appBgType: 'default',
+            appBgColor: '#f5f3ff',
+            appBgGradient: true,
+            appBgImageDataUrl: null,
+            appBgPosition: 'center',
+            appBgBlur: 'none',
+            appBgVeil: 'white_light',
+            appCardGlass: 'solid',
+            appTextTone: 'auto'
           },
           oshis: [
-            createDefaultOshi(1, { id: 'oshi-lauren', name: 'ローレン・イロアス', themeColor: '#d63b48', youtubeChannelId: 'UCgmFrRcyH7d1zR9sIVQhFow' }),
-            createDefaultOshi(2, { id: 'oshi-kuzuha', name: '葛葉', themeColor: '#7c4dff', youtubeChannelId: 'UCSFCh5NL4qXrAy9u-u2lX3g' }),
-            createDefaultOshi(3, { id: 'oshi-sho', name: '星導ショウ', themeColor: '#6c63ff', youtubeChannelId: 'UCgZ0pH7j6c9z-pkOG3PYw1Q' }),
-            createDefaultOshi(4, { id: 'oshi-mondo', name: 'Mondo', themeColor: '#e04848', youtubeChannelId: 'UCqc7_so3xdZJnSlfDjphwpg' }),
-            createDefaultOshi(5, { id: 'oshi-vanilla', name: 'VanilLa', themeColor: '#3b82f6', youtubeChannelId: 'UCWueV72q02od55xENhVrI8g' })
+            createDefaultOshi(1, { id: 'oshi-sho', name: '星導ショウ', themeColor: '#8b5cf6', youtubeChannelId: 'UCgZ0pH7j6c9z-pkOG3PYw1Q' }),
+            createDefaultOshi(2, { id: 'oshi-lauren', name: 'ローレン・イロアス', themeColor: '#dc2626', youtubeChannelId: 'UCgmFrRcyH7d1zR9sIVQhFow' }),
+            createDefaultOshi(3, { id: 'oshi-kuzuha', name: '葛葉', themeColor: '#991b1b', youtubeChannelId: 'UCSFCh5NL4qXrAy9u-u2lX3g' }),
+            createDefaultOshi(4, { id: 'oshi-mondo', name: 'Mondo', themeColor: '#2563eb', youtubeChannelId: 'UCqc7_so3xdZJnSlfDjphwpg' }),
+            createDefaultOshi(5, { id: 'oshi-vanilla', name: 'VanilLa', themeColor: '#ec4899', youtubeChannelId: 'UCWueV72q02od55xENhVrI8g' })
           ],
           selectedOshiId: 'all',
-          quickTargetOshiId: 'oshi-lauren',
+          quickTargetOshiId: 'oshi-sho',
           rules: [
-            { id: 'r1', emoji: '✨', label: '毎日コツコツ', amount: 1000, ruleRole: 'normal' },
-            { id: 'r2', emoji: '🔴', label: 'ライブ（個人）', amount: 300, ruleRole: 'live_solo' },
-            { id: 'r3', emoji: '🤝', label: 'ライブ（コラボ）', amount: 500, ruleRole: 'live_collab' },
-            { id: 'r4', emoji: '🎬', label: '通常動画', amount: 300, ruleRole: 'video' },
-            { id: 'r5', emoji: '📱', label: 'ショート動画', amount: 100, ruleRole: 'shorts' },
-            { id: 'r6', emoji: '💖', label: 'ビジュ最高！', amount: 500, ruleRole: 'normal' },
-            { id: 'r7', emoji: '☕', label: 'カフェ我慢', amount: 500, ruleRole: 'normal' }
+            { id: 'r1', emoji: '✨', label: '毎日コツコツ', amount: 300, ruleRole: 'normal' },
+            { id: 'r2', emoji: '🔴', label: 'ライブ（個人）', amount: 100, ruleRole: 'live_solo' },
+            { id: 'r3', emoji: '🤝', label: 'ライブ（コラボ）', amount: 100, ruleRole: 'live_collab' },
+            { id: 'r4', emoji: '🎬', label: '通常動画', amount: 100, ruleRole: 'video' },
+            { id: 'r5', emoji: '📱', label: 'ショート動画', amount: 100, ruleRole: 'shorts' }
           ],
           rss: {
             startDate: '2027-01-01',
@@ -1828,7 +2013,16 @@
           heroBgGradient: rawAll.heroBgGradient !== false,
           heroBgImageDataUrl: rawAll.heroBgImageDataUrl || null,
           heroBgPosition: (rawAll.heroBgPosition === 'top' || rawAll.heroBgPosition === 'bottom') ? rawAll.heroBgPosition : 'center',
-          heroBgDarkness: (rawAll.heroBgDarkness === 'light' || rawAll.heroBgDarkness === 'dark') ? rawAll.heroBgDarkness : 'medium'
+          heroBgDarkness: (rawAll.heroBgDarkness === 'light' || rawAll.heroBgDarkness === 'dark') ? rawAll.heroBgDarkness : 'medium',
+          appBgType: (rawAll.appBgType === 'theme' || rawAll.appBgType === 'color' || rawAll.appBgType === 'image') ? rawAll.appBgType : 'default',
+          appBgColor: rawAll.appBgColor ? String(rawAll.appBgColor) : '#f5f3ff',
+          appBgGradient: rawAll.appBgGradient !== false,
+          appBgImageDataUrl: rawAll.appBgImageDataUrl || null,
+          appBgPosition: (rawAll.appBgPosition === 'top' || rawAll.appBgPosition === 'bottom') ? rawAll.appBgPosition : 'center',
+          appBgBlur: (rawAll.appBgBlur === 'soft' || rawAll.appBgBlur === 'medium') ? rawAll.appBgBlur : 'none',
+          appBgVeil: (rawAll.appBgVeil === 'clear' || rawAll.appBgVeil === 'white_medium' || rawAll.appBgVeil === 'dark') ? rawAll.appBgVeil : 'white_light',
+          appCardGlass: (rawAll.appCardGlass === 'soft' || rawAll.appCardGlass === 'frosted') ? rawAll.appCardGlass : 'solid',
+          appTextTone: (rawAll.appTextTone === 'dark' || rawAll.appTextTone === 'light') ? rawAll.appTextTone : 'auto'
         };
 
         let oshis = null;
@@ -1852,7 +2046,16 @@
               heroBgGradient: !(o && o.heroBgGradient === false),
               heroBgImageDataUrl: (o && o.heroBgImageDataUrl) ? o.heroBgImageDataUrl : null,
               heroBgPosition: (o && (o.heroBgPosition === 'top' || o.heroBgPosition === 'bottom')) ? o.heroBgPosition : 'center',
-              heroBgDarkness: (o && (o.heroBgDarkness === 'light' || o.heroBgDarkness === 'dark')) ? o.heroBgDarkness : 'medium'
+              heroBgDarkness: (o && (o.heroBgDarkness === 'light' || o.heroBgDarkness === 'dark')) ? o.heroBgDarkness : 'medium',
+              appBgType: (o && (o.appBgType === 'theme' || o.appBgType === 'color' || o.appBgType === 'image')) ? o.appBgType : 'default',
+              appBgColor: (o && o.appBgColor) ? String(o.appBgColor) : '#f5f3ff',
+              appBgGradient: !(o && o.appBgGradient === false),
+              appBgImageDataUrl: (o && o.appBgImageDataUrl) ? o.appBgImageDataUrl : null,
+              appBgPosition: (o && (o.appBgPosition === 'top' || o.appBgPosition === 'bottom')) ? o.appBgPosition : 'center',
+              appBgBlur: (o && (o.appBgBlur === 'soft' || o.appBgBlur === 'medium')) ? o.appBgBlur : 'none',
+              appBgVeil: (o && (o.appBgVeil === 'clear' || o.appBgVeil === 'white_medium' || o.appBgVeil === 'dark')) ? o.appBgVeil : 'white_light',
+              appCardGlass: (o && (o.appCardGlass === 'soft' || o.appCardGlass === 'frosted')) ? o.appCardGlass : 'solid',
+              appTextTone: (o && (o.appTextTone === 'dark' || o.appTextTone === 'light')) ? o.appTextTone : 'auto'
             };
           });
         } else {
@@ -2071,6 +2274,110 @@
         return 'rgb(' + Math.max(0, Math.round(rgb.r * factor)) + ',' + Math.max(0, Math.round(rgb.g * factor)) + ',' + Math.max(0, Math.round(rgb.b * factor)) + ')';
       }
 
+      function mixWithWhite(hex, ratio) {
+        const rgb = hexToRgb(hex);
+        const r = Math.round(rgb.r * (1 - ratio) + 255 * ratio);
+        const g = Math.round(rgb.g * (1 - ratio) + 255 * ratio);
+        const b = Math.round(rgb.b * (1 - ratio) + 255 * ratio);
+        return 'rgb(' + r + ',' + g + ',' + b + ')';
+      }
+
+      function isDarkColor(hex) {
+        const rgb = hexToRgb(hex);
+        const lum = 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b;
+        return lum < 145;
+      }
+
+      function resolveAppBgConfig(profile) {
+        const bgType = (profile && profile.appBgType) || 'default';
+        const themeCol = (profile && profile.themeColor) || '#8b5cf6';
+        const customCol = (profile && profile.appBgColor) || '#f5f3ff';
+        const useGrad = !(profile && profile.appBgGradient === false);
+        const imgUrl = (profile && profile.appBgImageDataUrl) || null;
+        const pos = (profile && profile.appBgPosition) || 'center';
+        const blur = (profile && profile.appBgBlur) || 'none';
+        const veil = (profile && profile.appBgVeil) || 'white_light';
+        const cardGlass = (profile && profile.appCardGlass) || 'solid';
+        const textTone = (profile && profile.appTextTone) || 'auto';
+
+        let layerBg = '#f6f7fb';
+        let showImg = false;
+        let imgObjPos = pos === 'top' ? 'center top' : pos === 'bottom' ? 'center bottom' : 'center center';
+        let imgFilter = blur === 'medium' ? 'blur(8px)' : blur === 'soft' ? 'blur(3px)' : 'none';
+        let veilBg = 'transparent';
+        let autoDark = false;
+
+        if (bgType === 'theme') {
+          layerBg = 'linear-gradient(160deg, ' + mixWithWhite(themeCol, 0.84) + ' 0%, ' + mixWithWhite(themeCol, 0.94) + ' 55%, #ffffff 100%)';
+          autoDark = false;
+        } else if (bgType === 'color') {
+          layerBg = useGrad
+            ? 'linear-gradient(160deg, ' + customCol + ' 0%, ' + (isDarkColor(customCol) ? darkenHex(customCol, 0.72) : mixWithWhite(customCol, 0.55)) + ' 100%)'
+            : customCol;
+          autoDark = isDarkColor(customCol);
+        } else if (bgType === 'image' && imgUrl) {
+          showImg = true;
+          layerBg = '#111827';
+          if (veil === 'white_light') {
+            veilBg = 'rgba(255, 255, 255, 0.38)';
+            autoDark = false;
+          } else if (veil === 'white_medium') {
+            veilBg = 'rgba(255, 255, 255, 0.68)';
+            autoDark = false;
+          } else if (veil === 'dark') {
+            veilBg = 'rgba(17, 24, 39, 0.48)';
+            autoDark = true;
+          } else {
+            veilBg = 'rgba(17, 24, 39, 0.12)';
+            autoDark = true;
+          }
+        }
+
+        const isDarkTextBg = bgType === 'default'
+          ? false
+          : (textTone === 'light' ? true : textTone === 'dark' ? false : autoDark);
+
+        const effectiveGlass = bgType === 'default' ? 'solid' : cardGlass;
+
+        return {
+          bgType: bgType,
+          layerBg: layerBg,
+          showImg: showImg,
+          imgUrl: imgUrl,
+          imgObjPos: imgObjPos,
+          imgFilter: imgFilter,
+          veilBg: veilBg,
+          isDarkTextBg: isDarkTextBg,
+          cardGlass: effectiveGlass
+        };
+      }
+
+      function applyAppBackground() {
+        const active = getActiveOshi();
+        const profile = active || state.allProfile;
+        const cfg = resolveAppBgConfig(profile);
+
+        const layer = document.getElementById('app-bg-layer');
+        const imgEl = document.getElementById('app-bg-img');
+        const veilEl = document.getElementById('app-bg-veil');
+        if (!layer || !imgEl || !veilEl) return;
+
+        layer.style.background = cfg.layerBg;
+        if (cfg.showImg && cfg.imgUrl) {
+          if (imgEl.getAttribute('src') !== cfg.imgUrl) imgEl.src = cfg.imgUrl;
+          imgEl.classList.remove('hidden');
+          imgEl.style.objectPosition = cfg.imgObjPos;
+          imgEl.style.filter = cfg.imgFilter;
+        } else {
+          imgEl.classList.add('hidden');
+        }
+        veilEl.style.background = cfg.veilBg;
+
+        document.body.classList.toggle('bg-is-dark', cfg.isDarkTextBg);
+        document.body.classList.toggle('card-glass-soft', cfg.cardGlass === 'soft');
+        document.body.classList.toggle('card-glass-frosted', cfg.cardGlass === 'frosted');
+      }
+
       function getOshiById(id) {
         return state.oshis.find(function (o) { return o.id === id; }) || state.oshis[0];
       }
@@ -2249,6 +2556,7 @@
         root.style.setProperty('--theme-soft', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.10)');
         root.style.setProperty('--theme-softer', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.05)');
         root.style.setProperty('--theme-border', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.26)');
+        applyAppBackground();
       }
 
       // ==========================================
@@ -2746,6 +3054,217 @@
           b.addEventListener('click', function () {
             syncFields();
             draft.heroBgDarkness = b.getAttribute('data-' + prefix + '-bgdark');
+            draw();
+          });
+        });
+      }
+
+      function renderAppBgEditorSection(draft, prefix) {
+        const cfg = resolveAppBgConfig(draft);
+        const bgType = draft.appBgType || 'default';
+        const bgColor = draft.appBgColor || '#f5f3ff';
+        const useGrad = draft.appBgGradient !== false;
+        const pos = draft.appBgPosition || 'center';
+        const blur = draft.appBgBlur || 'none';
+        const veil = draft.appBgVeil || 'white_light';
+        const glass = draft.appCardGlass || 'solid';
+        const tone = draft.appTextTone || 'auto';
+
+        const cardStyle = cfg.cardGlass === 'frosted'
+          ? 'background:rgba(255,255,255,0.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);'
+          : cfg.cardGlass === 'soft'
+          ? 'background:rgba(255,255,255,0.84);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);'
+          : 'background:#ffffff;';
+
+        const headStyle = cfg.isDarkTextBg
+          ? 'color:#ffffff;text-shadow:0 1px 4px rgba(17,24,39,0.5);'
+          : 'color:#111827;';
+
+        const colorSwatches = APP_BG_PRESET_COLORS.map(function (hex) {
+          const act = bgColor.toLowerCase() === hex.toLowerCase();
+          const checkCol = isDarkColor(hex) ? '#ffffff' : '#111827';
+          return '<button type="button" class="swatch-btn ' + (act ? 'active' : '') + '" style="background:' + hex + ';color:' + checkCol + ';border-color:' + (act ? '#111827' : '#e5e7eb') + ';" data-' + prefix + '-appcol="' + hex + '">' + (act ? '✓' : '') + '</button>';
+        }).join('');
+
+        let detailHtml = '';
+        if (bgType === 'color') {
+          detailHtml =
+            '<div class="form-group" style="margin-bottom:8px;">' +
+              '<label class="form-label">背面カラーを選ぶ</label>' +
+              '<div class="color-swatches">' + colorSwatches +
+                '<label class="swatch-btn" style="border:1.5px dashed #9ca3af;color:#4b5563;position:relative;overflow:hidden;">＋<input type="color" id="' + prefix + '-app-custom-col" value="' + escapeHtml(bgColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bg-opt-pills-2">' +
+              '<button type="button" class="bg-opt-btn ' + (useGrad ? 'active' : '') + '" data-' + prefix + '-appgrad="1">グラデーション</button>' +
+              '<button type="button" class="bg-opt-btn ' + (!useGrad ? 'active' : '') + '" data-' + prefix + '-appgrad="0">単色フラット</button>' +
+            '</div>';
+        } else if (bgType === 'image') {
+          detailHtml =
+            '<div style="display:flex;gap:6px;margin-bottom:10px;">' +
+              '<input type="file" id="' + prefix + '-appimg-inp" accept="image/*" class="hidden" />' +
+              '<button type="button" class="btn-soft" id="' + prefix + '-appimg-pick" style="flex:1;">🖼️ 背面画像を選ぶ</button>' +
+              (draft.appBgImageDataUrl ? '<button type="button" class="btn-gray" id="' + prefix + '-appimg-del" style="padding:0 12px;color:var(--danger);">削除</button>' : '') +
+            '</div>' +
+            '<div class="form-label">画像の位置</div>' +
+            '<div class="bg-opt-pills">' +
+              '<button type="button" class="bg-opt-btn ' + (pos === 'top' ? 'active' : '') + '" data-' + prefix + '-apppos="top">上寄せ</button>' +
+              '<button type="button" class="bg-opt-btn ' + (pos === 'center' ? 'active' : '') + '" data-' + prefix + '-apppos="center">中央</button>' +
+              '<button type="button" class="bg-opt-btn ' + (pos === 'bottom' ? 'active' : '') + '" data-' + prefix + '-apppos="bottom">下寄せ</button>' +
+            '</div>' +
+            '<div class="form-label">ぼかし</div>' +
+            '<div class="bg-opt-pills">' +
+              '<button type="button" class="bg-opt-btn ' + (blur === 'none' ? 'active' : '') + '" data-' + prefix + '-appblur="none">なし</button>' +
+              '<button type="button" class="bg-opt-btn ' + (blur === 'soft' ? 'active' : '') + '" data-' + prefix + '-appblur="soft">弱</button>' +
+              '<button type="button" class="bg-opt-btn ' + (blur === 'medium' ? 'active' : '') + '" data-' + prefix + '-appblur="medium">中</button>' +
+            '</div>' +
+            '<div class="form-label">明るさベール（文字の見やすさ）</div>' +
+            '<div class="bg-opt-pills-4">' +
+              '<button type="button" class="bg-opt-btn ' + (veil === 'clear' ? 'active' : '') + '" data-' + prefix + '-appveil="clear">クリア</button>' +
+              '<button type="button" class="bg-opt-btn ' + (veil === 'white_light' ? 'active' : '') + '" data-' + prefix + '-appveil="white_light">白(薄)</button>' +
+              '<button type="button" class="bg-opt-btn ' + (veil === 'white_medium' ? 'active' : '') + '" data-' + prefix + '-appveil="white_medium">白(標準)</button>' +
+              '<button type="button" class="bg-opt-btn ' + (veil === 'dark' ? 'active' : '') + '" data-' + prefix + '-appveil="dark">暗め</button>' +
+            '</div>';
+        }
+
+        const extraOptsHtml = bgType !== 'default'
+          ? '<div class="form-label">カードの透け感</div>' +
+            '<div class="bg-opt-pills">' +
+              '<button type="button" class="bg-opt-btn ' + (glass === 'solid' ? 'active' : '') + '" data-' + prefix + '-appglass="solid">白(くっきり)</button>' +
+              '<button type="button" class="bg-opt-btn ' + (glass === 'soft' ? 'active' : '') + '" data-' + prefix + '-appglass="soft">ほんのり透かす</button>' +
+              '<button type="button" class="bg-opt-btn ' + (glass === 'frosted' ? 'active' : '') + '" data-' + prefix + '-appglass="frosted">すりガラス風</button>' +
+            '</div>' +
+            '<div class="form-label">見出しの文字色</div>' +
+            '<div class="bg-opt-pills">' +
+              '<button type="button" class="bg-opt-btn ' + (tone === 'auto' ? 'active' : '') + '" data-' + prefix + '-apptone="auto">自動</button>' +
+              '<button type="button" class="bg-opt-btn ' + (tone === 'dark' ? 'active' : '') + '" data-' + prefix + '-apptone="dark">黒</button>' +
+              '<button type="button" class="bg-opt-btn ' + (tone === 'light' ? 'active' : '') + '" data-' + prefix + '-apptone="light">白</button>' +
+            '</div>'
+          : '';
+
+        return (
+          '<div class="form-group" style="padding-top:12px;border-top:1px solid var(--border);">' +
+            '<label class="form-label">アプリ全体の背面（ページ背景）</label>' +
+            '<div class="app-bg-preview" style="background:' + cfg.layerBg + ';">' +
+              (cfg.showImg && cfg.imgUrl ? '<img class="app-bg-preview-img" src="' + cfg.imgUrl + '" alt="" style="object-position:' + cfg.imgObjPos + ';filter:' + cfg.imgFilter + ';" />' : '') +
+              '<div class="app-bg-preview-veil" style="background:' + cfg.veilBg + ';"></div>' +
+              '<div class="app-bg-preview-content">' +
+                '<div class="app-bg-preview-head" style="' + headStyle + '"><span>ワンタップ貯金</span><span style="opacity:0.85;">編集</span></div>' +
+                '<div class="app-bg-preview-cards">' +
+                  '<div class="app-bg-preview-card" style="' + cardStyle + '"><span>✨ 毎日コツコツ</span><span style="color:' + escapeHtml(draft.themeColor || '#8b5cf6') + ';">+¥300</span></div>' +
+                  '<div class="app-bg-preview-card" style="' + cardStyle + '"><span>🔴 ライブ</span><span style="color:' + escapeHtml(draft.themeColor || '#8b5cf6') + ';">+¥100</span></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bg-opt-pills-4">' +
+              '<button type="button" class="bg-opt-btn ' + (bgType === 'default' ? 'active' : '') + '" data-' + prefix + '-apptype="default">⬜ 白</button>' +
+              '<button type="button" class="bg-opt-btn ' + (bgType === 'theme' ? 'active' : '') + '" data-' + prefix + '-apptype="theme">🎨 推し色</button>' +
+              '<button type="button" class="bg-opt-btn ' + (bgType === 'color' ? 'active' : '') + '" data-' + prefix + '-apptype="color">🖍️ カラー</button>' +
+              '<button type="button" class="bg-opt-btn ' + (bgType === 'image' ? 'active' : '') + '" data-' + prefix + '-apptype="image">🖼️ 画像</button>' +
+            '</div>' +
+            detailHtml +
+            extraOptsHtml +
+          '</div>'
+        );
+      }
+
+      function bindAppBgEditorEvents(root, draft, prefix, syncFields, draw) {
+        root.querySelectorAll('[data-' + prefix + '-apptype]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            syncFields();
+            draft.appBgType = b.getAttribute('data-' + prefix + '-apptype');
+            draw();
+          });
+        });
+
+        root.querySelectorAll('[data-' + prefix + '-appcol]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            syncFields();
+            draft.appBgColor = b.getAttribute('data-' + prefix + '-appcol');
+            draw();
+          });
+        });
+
+        const customCol = document.getElementById(prefix + '-app-custom-col');
+        if (customCol) {
+          customCol.addEventListener('change', function (e) {
+            syncFields();
+            draft.appBgColor = e.target.value;
+            draw();
+          });
+        }
+
+        root.querySelectorAll('[data-' + prefix + '-appgrad]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            syncFields();
+            draft.appBgGradient = b.getAttribute('data-' + prefix + '-appgrad') === '1';
+            draw();
+          });
+        });
+
+        const pickBtn = document.getElementById(prefix + '-appimg-pick');
+        const imgInp = document.getElementById(prefix + '-appimg-inp');
+        if (pickBtn && imgInp) {
+          pickBtn.addEventListener('click', function () { imgInp.click(); });
+          imgInp.addEventListener('change', async function (e) {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            syncFields();
+            try {
+              draft.appBgImageDataUrl = await compressImageFile(f, 1200, 0.80);
+              draft.appBgType = 'image';
+              draw();
+            } catch (err) {
+              showToast('背面画像の読み込みに失敗しました', '⚠️');
+            }
+          });
+        }
+
+        const delBtn = document.getElementById(prefix + '-appimg-del');
+        if (delBtn) {
+          delBtn.addEventListener('click', function () {
+            syncFields();
+            draft.appBgImageDataUrl = null;
+            draw();
+          });
+        }
+
+        root.querySelectorAll('[data-' + prefix + '-apppos]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            syncFields();
+            draft.appBgPosition = b.getAttribute('data-' + prefix + '-apppos');
+            draw();
+          });
+        });
+
+        root.querySelectorAll('[data-' + prefix + '-appblur]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            syncFields();
+            draft.appBgBlur = b.getAttribute('data-' + prefix + '-appblur');
+            draw();
+          });
+        });
+
+        root.querySelectorAll('[data-' + prefix + '-appveil]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            syncFields();
+            draft.appBgVeil = b.getAttribute('data-' + prefix + '-appveil');
+            draw();
+          });
+        });
+
+        root.querySelectorAll('[data-' + prefix + '-appglass]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            syncFields();
+            draft.appCardGlass = b.getAttribute('data-' + prefix + '-appglass');
+            draw();
+          });
+        });
+
+        root.querySelectorAll('[data-' + prefix + '-apptone]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            syncFields();
+            draft.appTextTone = b.getAttribute('data-' + prefix + '-apptone');
             draw();
           });
         });
@@ -3456,7 +3975,16 @@
           heroBgGradient: cur.heroBgGradient !== false,
           heroBgImageDataUrl: cur.heroBgImageDataUrl || null,
           heroBgPosition: cur.heroBgPosition || 'center',
-          heroBgDarkness: cur.heroBgDarkness || 'medium'
+          heroBgDarkness: cur.heroBgDarkness || 'medium',
+          appBgType: cur.appBgType || 'default',
+          appBgColor: cur.appBgColor || '#f5f3ff',
+          appBgGradient: cur.appBgGradient !== false,
+          appBgImageDataUrl: cur.appBgImageDataUrl || null,
+          appBgPosition: cur.appBgPosition || 'center',
+          appBgBlur: cur.appBgBlur || 'none',
+          appBgVeil: cur.appBgVeil || 'white_light',
+          appCardGlass: cur.appCardGlass || 'solid',
+          appTextTone: cur.appTextTone || 'auto'
         };
 
         function syncFields() {
@@ -3497,6 +4025,7 @@
                     '<label class="swatch-btn" style="border:1.5px dashed #9ca3af;color:#4b5563;position:relative;overflow:hidden;">＋<input type="color" id="ae-custom-col" value="' + escapeHtml(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
                   '</div></div>' +
                   renderHeroBgEditorSection(draft, 'ae') +
+                  renderAppBgEditorSection(draft, 'ae') +
                   '<button type="submit" class="btn-cta-full" style="background:' + escapeHtml(draft.themeColor) + ';">保存する</button>' +
                 '</form>' +
               '</div>' +
@@ -3519,6 +4048,7 @@
 
           document.getElementById('ae-custom-col').addEventListener('change', function (e) { syncFields(); draft.themeColor = e.target.value; draw(); });
           bindHeroBgEditorEvents(root, draft, 'ae', syncFields, draw);
+          bindAppBgEditorEvents(root, draft, 'ae', syncFields, draw);
 
           document.getElementById('ae-form').addEventListener('submit', function (e) {
             e.preventDefault();
@@ -3533,7 +4063,16 @@
               heroBgGradient: draft.heroBgGradient !== false,
               heroBgImageDataUrl: draft.heroBgImageDataUrl || null,
               heroBgPosition: draft.heroBgPosition || 'center',
-              heroBgDarkness: draft.heroBgDarkness || 'medium'
+              heroBgDarkness: draft.heroBgDarkness || 'medium',
+              appBgType: draft.appBgType || 'default',
+              appBgColor: draft.appBgColor || '#f5f3ff',
+              appBgGradient: draft.appBgGradient !== false,
+              appBgImageDataUrl: draft.appBgImageDataUrl || null,
+              appBgPosition: draft.appBgPosition || 'center',
+              appBgBlur: draft.appBgBlur || 'none',
+              appBgVeil: draft.appBgVeil || 'white_light',
+              appCardGlass: draft.appCardGlass || 'solid',
+              appTextTone: draft.appTextTone || 'auto'
             };
             closeModal();
             saveState();
@@ -3552,6 +4091,14 @@
         if (typeof draft.heroBgGradient !== 'boolean') draft.heroBgGradient = true;
         if (!draft.heroBgPosition) draft.heroBgPosition = 'center';
         if (!draft.heroBgDarkness) draft.heroBgDarkness = 'medium';
+        if (!draft.appBgType) draft.appBgType = 'default';
+        if (!draft.appBgColor) draft.appBgColor = '#f5f3ff';
+        if (typeof draft.appBgGradient !== 'boolean') draft.appBgGradient = true;
+        if (!draft.appBgPosition) draft.appBgPosition = 'center';
+        if (!draft.appBgBlur) draft.appBgBlur = 'none';
+        if (!draft.appBgVeil) draft.appBgVeil = 'white_light';
+        if (!draft.appCardGlass) draft.appCardGlass = 'solid';
+        if (!draft.appTextTone) draft.appTextTone = 'auto';
 
         function syncFields() {
           const nEl = document.getElementById('oe-name');
@@ -3617,6 +4164,7 @@
                     '<label class="swatch-btn" style="border:1.5px dashed #9ca3af;color:#4b5563;position:relative;overflow:hidden;">＋<input type="color" id="oe-custom-col" value="' + escapeHtml(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
                   '</div></div>' +
                   renderHeroBgEditorSection(draft, 'oe') +
+                  renderAppBgEditorSection(draft, 'oe') +
                   '<div class="form-group"><label class="form-label">目標タイトル</label><input type="text" class="form-input" id="oe-gtitle" value="' + escapeHtml(draft.goalTitle) + '" /></div>' +
                   '<div class="form-group"><label class="form-label">目標金額（円）</label><input type="number" class="form-input" id="oe-gamt" value="' + Number(draft.goalAmount) + '" min="1000" step="1000" required /></div>' +
                   '<div class="form-group"><label class="form-label">YouTubeチャンネルID（UC... またはURL）</label><input type="text" class="form-input" id="oe-yt" value="' + escapeHtml(draft.youtubeChannelId || '') + '" placeholder="UCxxxxxxxxxxxxxxxxxxxxxx" /></div>' +
@@ -3655,6 +4203,7 @@
 
           document.getElementById('oe-custom-col').addEventListener('change', function (e) { syncFields(); draft.themeColor = e.target.value; draw(); });
           bindHeroBgEditorEvents(root, draft, 'oe', syncFields, draw);
+          bindAppBgEditorEvents(root, draft, 'oe', syncFields, draw);
 
           document.getElementById('oe-form').addEventListener('submit', function (e) {
             e.preventDefault();
