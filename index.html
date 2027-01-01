@@ -2676,10 +2676,6 @@
 
         const heroPillText = isAll ? (allProf.name || '全員まとめ') + '（' + state.oshis.length + '人）' : active.name;
         const heroGoalTitle = isAll ? (allProf.goalTitle || 'みんなの推し活資金') : active.goalTitle;
-        const heroProfileAction = isAll ? 'data-action="open-edit-all"' : 'data-action="edit-oshi" data-id="' + escapeHtml(active.id) + '"';
-        const heroEditBtn = isAll
-          ? '<button type="button" class="hero-edit-btn" data-action="open-edit-all">🎨 背景・編集</button>'
-          : '<button type="button" class="hero-edit-btn" data-action="edit-oshi" data-id="' + escapeHtml(active.id) + '">🎨 背景・編集</button>';
         const heroBgCfg = buildHeroBgConfig(isAll ? allProf : active);
 
         let miniListHtml = '';
@@ -2735,13 +2731,12 @@
           '<section class="hero-card ' + (heroBgCfg.hasImg ? 'has-bg-img' : '') + '" style="' + heroBgCfg.cardStyle + '">' +
             heroBgCfg.layersHtml +
             '<div class="hero-top">' +
-              '<button type="button" class="hero-profile" ' + heroProfileAction + '>' +
+              '<div class="hero-profile">' +
                 '<div class="hero-avatar">' + heroAvatarHtml + '</div>' +
                 '<div style="min-width:0;"><span class="hero-oshi-pill">' + escapeHtml(heroPillText) + '</span><h2 class="hero-goal-title">' + escapeHtml(heroGoalTitle) + '</h2></div>' +
-              '</button>' +
+              '</div>' +
               '<div class="hero-right-col">' +
                 '<div class="streak-pill">🔥 ' + stats.streak + '日連続</div>' +
-                heroEditBtn +
               '</div>' +
             '</div>' +
             '<div class="hero-amount-row">' +
@@ -3075,7 +3070,6 @@
           '<section class="card">' +
             '<div class="section-header">' +
               '<h3 class="section-title">✨ 全員まとめの表示設定</h3>' +
-              '<button type="button" class="btn-soft" data-action="open-edit-all" style="padding:6px 12px;">✏️ 編集</button>' +
             '</div>' +
             '<div class="record-item">' +
               '<div class="switcher-avatar" style="width:42px;height:42px;background:' + escapeHtml(allProf.themeColor) + ';border:2px solid ' + escapeHtml(allProf.themeColor) + ';">' + allAvHtml + '</div>' +
@@ -3083,6 +3077,7 @@
                 '<div class="record-title">' + escapeHtml(allProf.name || '全員まとめ') + '</div>' +
                 '<div class="record-meta">' + escapeHtml(allProf.goalTitle || 'みんなの推し活資金') + '</div>' +
               '</div>' +
+              '<button type="button" class="icon-btn-sm" data-action="open-edit-all">✏️</button>' +
             '</div>' +
           '</section>' +
 
