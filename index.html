@@ -9,11 +9,13 @@
   <style>
     :root {
       /* 推しカラー（要所1割のみに使用） */
-      --theme: #d63b48;
-      --theme-dark: #a32631;
-      --theme-soft: rgba(214, 59, 72, 0.10);
-      --theme-softer: rgba(214, 59, 72, 0.05);
-      --theme-border: rgba(214, 59, 72, 0.28);
+      --theme: #1e293b;
+      --theme-dark: #0f172a;
+      --theme-soft: rgba(30, 41, 59, 0.10);
+      --theme-softer: rgba(30, 41, 59, 0.05);
+      --theme-border: rgba(30, 41, 59, 0.28);
+      --on-theme: #ffffff;
+      --theme-pill-border: transparent;
 
       /* 無彩色ベース（9割） */
       --bg-outer: #e5e7eb;
@@ -296,8 +298,9 @@
     }
 
     .switcher-pill.active {
-      color: #ffffff;
-      border-color: transparent;
+      background: var(--theme);
+      color: var(--on-theme);
+      border-color: var(--theme-pill-border);
       box-shadow: 0 4px 12px var(--theme-border);
     }
 
@@ -416,7 +419,8 @@
       height: 50px;
       border-radius: 50%;
       background: var(--theme);
-      color: #ffffff;
+      color: var(--on-theme);
+      border: 1px solid var(--theme-pill-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -427,9 +431,35 @@
     .nav-fab svg {
       width: 24px;
       height: 24px;
-      stroke: #ffffff;
+      stroke: var(--on-theme);
       stroke-width: 2.5;
       stroke-linecap: round;
+    }
+
+    /* All-Summary Theme Live Preview in Edit Modal */
+    .all-theme-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .all-theme-preview-fab {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
     /* Cards & Section Headers */
@@ -1895,6 +1925,18 @@
         '#ec4899', '#059669', '#d97706', '#1f2937'
       ];
 
+      const ALL_THEME_PRESETS = [
+        { hex: '#1e293b', label: 'チャコールブラック' },
+        { hex: '#475569', label: 'スレートグレー' },
+        { hex: '#111827', label: 'ピュアブラック' },
+        { hex: '#a8a29e', label: 'ウォームベージュ' },
+        { hex: '#d97706', label: 'ゴールド' },
+        { hex: '#e11d48', label: 'ローズ' },
+        { hex: '#8b5cf6', label: 'ラベンダー' },
+        { hex: '#0284c7', label: 'スカイ' },
+        { hex: '#059669', label: 'エメラルド' }
+      ];
+
       const APP_BG_PRESET_COLORS = [
         '#f6f7fb', '#fdf2f8', '#eff6ff', '#f5f3ff', '#ecfdf5',
         '#fef3c7', '#e5e7eb', '#d8b4fe', '#fda4af', '#1e293b', '#111827'
@@ -1941,10 +1983,10 @@
           allProfile: {
             name: '全員まとめ',
             goalTitle: 'みんなの推し活資金',
-            themeColor: '#7c4dff',
+            themeColor: '#1e293b',
             avatarDataUrl: null,
             heroBgType: 'theme',
-            heroBgColor: '#7c4dff',
+            heroBgColor: '#1e293b',
             heroBgGradient: true,
             heroBgImageDataUrl: null,
             heroBgPosition: 'center',
@@ -2288,6 +2330,16 @@
         return lum < 145;
       }
 
+      function isVeryLightColor(hex) {
+        const rgb = hexToRgb(hex);
+        const lum = 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b;
+        return lum > 220;
+      }
+
+      function getContrastTextColor(hex) {
+        return isDarkColor(hex) ? '#ffffff' : '#0f172a';
+      }
+
       function resolveAppBgConfig(profile) {
         const bgType = (profile && profile.appBgType) || 'default';
         const themeCol = (profile && profile.themeColor) || '#8b5cf6';
@@ -2547,15 +2599,22 @@
       }
 
       function applyTheme() {
-        const active = getActiveOshi();
-        const c = active ? active.themeColor : (state.allProfile.themeColor || '#7c4dff');
+        const isAll = state.selectedOshiId === 'all';
+        const active = isAll ? null : getActiveOshi();
+        const c = isAll
+          ? (state.allProfile && state.allProfile.themeColor ? state.allProfile.themeColor : '#1e293b')
+          : (active && active.themeColor ? active.themeColor : '#1e293b');
         const rgb = hexToRgb(c);
+        const onTheme = getContrastTextColor(c);
+        const pillBorder = isVeryLightColor(c) ? 'rgba(15, 23, 42, 0.20)' : 'transparent';
         const root = document.documentElement;
         root.style.setProperty('--theme', c);
         root.style.setProperty('--theme-dark', darkenHex(c, 0.76));
         root.style.setProperty('--theme-soft', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.10)');
         root.style.setProperty('--theme-softer', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.05)');
         root.style.setProperty('--theme-border', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.26)');
+        root.style.setProperty('--on-theme', onTheme);
+        root.style.setProperty('--theme-pill-border', pillBorder);
         applyAppBackground();
       }
 
@@ -3330,13 +3389,14 @@
 
         const isAll = state.selectedOshiId === 'all';
         const allProf = state.allProfile;
-        const allColor = allProf.themeColor || '#7c4dff';
+        const allColor = allProf.themeColor || '#1e293b';
+        const allOnColor = getContrastTextColor(allColor);
         const allIconHtml = allProf.avatarDataUrl
           ? '<span class="switcher-avatar"><img src="' + allProf.avatarDataUrl + '" alt="" /></span>'
-          : '<span class="switcher-dot" style="background:' + (isAll ? '#ffffff' : allColor) + ';"></span>';
+          : '<span class="switcher-dot" style="background:' + (isAll ? allOnColor : allColor) + ';"></span>';
 
         let html =
-          '<button type="button" class="switcher-pill ' + (isAll ? 'active' : '') + '" data-action="select-oshi" data-id="all" style="' + (isAll ? 'background:' + allColor + ';' : '') + '">' +
+          '<button type="button" class="switcher-pill ' + (isAll ? 'active' : '') + '" data-action="select-oshi" data-id="all">' +
             allIconHtml +
             '<span>' + escapeHtml(allProf.name || '全員まとめ') + '</span>' +
           '</button>';
@@ -3346,9 +3406,10 @@
           const av = o.avatarDataUrl
             ? '<img src="' + o.avatarDataUrl + '" alt="" />'
             : escapeHtml(getInitial(o.name));
+          const activeOn = getContrastTextColor(o.themeColor);
           html +=
-            '<button type="button" class="switcher-pill ' + (active ? 'active' : '') + '" data-action="select-oshi" data-id="' + escapeHtml(o.id) + '" style="' + (active ? 'background:' + o.themeColor + ';' : '') + '">' +
-              '<span class="switcher-avatar" style="' + (active && !o.avatarDataUrl ? 'background:rgba(255,255,255,0.22);color:#ffffff;' : '') + '">' + av + '</span>' +
+            '<button type="button" class="switcher-pill ' + (active ? 'active' : '') + '" data-action="select-oshi" data-id="' + escapeHtml(o.id) + '">' +
+              '<span class="switcher-avatar" style="' + (active && !o.avatarDataUrl ? 'background:rgba(255,255,255,0.22);color:' + activeOn + ';' : '') + '">' + av + '</span>' +
               '<span>' + escapeHtml(o.name) + '</span>' +
             '</button>';
         });
@@ -3813,10 +3874,10 @@
           '<section class="card">' +
             '<div class="section-header"><h3 class="section-title">全員まとめの表示設定</h3></div>' +
             '<div class="record-item">' +
-              '<div class="switcher-avatar" style="width:40px;height:40px;background:' + escapeHtml(allProf.themeColor) + ';">' + allAvHtml + '</div>' +
+              '<div class="switcher-avatar" style="width:40px;height:40px;background:' + escapeHtml(allProf.themeColor) + ';color:' + getContrastTextColor(allProf.themeColor) + ';">' + allAvHtml + '</div>' +
               '<div class="record-body">' +
                 '<div class="record-title">' + escapeHtml(allProf.name || '全員まとめ') + '</div>' +
-                '<div class="record-meta">' + escapeHtml(allProf.goalTitle || 'みんなの推し活資金') + '</div>' +
+                '<div class="record-meta" style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:' + escapeHtml(allProf.themeColor) + ';border:1px solid rgba(15,23,42,0.15);display:inline-block;flex-shrink:0;"></span><span>' + escapeHtml(allProf.goalTitle || 'みんなの推し活資金') + '</span></div>' +
               '</div>' +
               '<button type="button" class="icon-btn-sm" data-action="open-edit-all" title="表示・背景編集">✏️</button>' +
             '</div>' +
@@ -3968,23 +4029,23 @@
         const draft = {
           name: cur.name || '全員まとめ',
           goalTitle: cur.goalTitle || 'みんなの推し活資金',
-          themeColor: cur.themeColor || '#7c4dff',
+          themeColor: cur.themeColor || '#1e293b',
           avatarDataUrl: cur.avatarDataUrl || null,
           heroBgType: cur.heroBgType || 'theme',
-          heroBgColor: cur.heroBgColor || cur.themeColor || '#7c4dff',
+          heroBgColor: cur.heroBgColor || cur.themeColor || '#1e293b',
           heroBgGradient: cur.heroBgGradient !== false,
           heroBgImageDataUrl: cur.heroBgImageDataUrl || null,
           heroBgPosition: cur.heroBgPosition || 'center',
           heroBgDarkness: cur.heroBgDarkness || 'medium',
-          appBgType: cur.appBgType || 'default',
-          appBgColor: cur.appBgColor || '#f5f3ff',
-          appBgGradient: cur.appBgGradient !== false,
-          appBgImageDataUrl: cur.appBgImageDataUrl || null,
-          appBgPosition: cur.appBgPosition || 'center',
-          appBgBlur: cur.appBgBlur || 'none',
-          appBgVeil: cur.appBgVeil || 'white_light',
-          appCardGlass: cur.appCardGlass || 'solid',
-          appTextTone: cur.appTextTone || 'auto'
+          appBgType: 'default',
+          appBgColor: '#f5f3ff',
+          appBgGradient: true,
+          appBgImageDataUrl: null,
+          appBgPosition: 'center',
+          appBgBlur: 'none',
+          appBgVeil: 'white_light',
+          appCardGlass: 'solid',
+          appTextTone: 'auto'
         };
 
         function syncFields() {
@@ -3996,10 +4057,17 @@
 
         function draw() {
           const root = document.getElementById('modal-root');
-          const swatches = PRESET_COLORS.map(function (hex) {
-            const active = (draft.themeColor || '').toLowerCase() === hex.toLowerCase();
-            return '<button type="button" class="swatch-btn ' + (active ? 'active' : '') + '" style="background:' + hex + ';" data-ac="' + hex + '">' + (active ? '✓' : '') + '</button>';
+          const swatches = ALL_THEME_PRESETS.map(function (p) {
+            const active = (draft.themeColor || '').toLowerCase() === p.hex.toLowerCase();
+            const chkCol = getContrastTextColor(p.hex);
+            return '<button type="button" class="swatch-btn ' + (active ? 'active' : '') + '" style="background:' + p.hex + ';color:' + chkCol + ';" data-ac="' + p.hex + '" title="' + escapeHtml(p.label) + '">' + (active ? '✓' : '') + '</button>';
           }).join('');
+
+          const prevOn = getContrastTextColor(draft.themeColor);
+          const prevBorder = isVeryLightColor(draft.themeColor) ? '1px solid rgba(15,23,42,0.20)' : '1px solid transparent';
+          const prevAvHtml = draft.avatarDataUrl
+            ? '<span class="switcher-avatar"><img src="' + draft.avatarDataUrl + '" alt="" /></span>'
+            : '<span class="switcher-dot" style="background:' + prevOn + ';"></span>';
 
           root.innerHTML =
             '<div class="modal-backdrop" data-action="close-modal">' +
@@ -4010,7 +4078,7 @@
                 '</div>' +
                 '<form id="ae-form">' +
                   '<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">' +
-                    '<div class="switcher-avatar" style="width:46px;height:46px;background:' + escapeHtml(draft.themeColor) + ';color:#ffffff;font-size:16px;">' +
+                    '<div class="switcher-avatar" style="width:46px;height:46px;background:' + escapeHtml(draft.themeColor) + ';color:' + prevOn + ';font-size:16px;">' +
                       (draft.avatarDataUrl ? '<img src="' + draft.avatarDataUrl + '" alt="" />' : escapeHtml(getInitial(draft.name))) +
                     '</div>' +
                     '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
@@ -4021,11 +4089,23 @@
                   '</div>' +
                   '<div class="form-group"><label class="form-label">表示名</label><input type="text" class="form-input" id="ae-name" value="' + escapeHtml(draft.name) + '" required /></div>' +
                   '<div class="form-group"><label class="form-label">目標タイトル</label><input type="text" class="form-input" id="ae-gtitle" value="' + escapeHtml(draft.goalTitle) + '" /></div>' +
-                  '<div class="form-group"><label class="form-label">テーマカラー</label><div class="color-swatches">' + swatches +
-                    '<label class="swatch-btn" style="border:1.5px dashed #9ca3af;color:#4b5563;position:relative;overflow:hidden;">＋<input type="color" id="ae-custom-col" value="' + escapeHtml(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
-                  '</div></div>' +
+                  '<div class="form-group">' +
+                    '<label class="form-label">テーマカラー（まとめタブ・中央＋ボタン等の色）</label>' +
+                    '<div class="all-theme-preview">' +
+                      '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
+                        '<span class="switcher-pill" style="background:' + escapeHtml(draft.themeColor) + ';color:' + prevOn + ';border:' + prevBorder + ';pointer-events:none;">' +
+                          prevAvHtml +
+                          '<span>' + escapeHtml(draft.name || '全員まとめ') + '</span>' +
+                        '</span>' +
+                      '</div>' +
+                      '<span class="all-theme-preview-fab" style="background:' + escapeHtml(draft.themeColor) + ';color:' + prevOn + ';border:' + prevBorder + ';">＋</span>' +
+                    '</div>' +
+                    '<div class="color-swatches">' + swatches +
+                      '<label class="swatch-btn" style="border:1.5px dashed #9ca3af;color:#4b5563;position:relative;overflow:hidden;">＋<input type="color" id="ae-custom-col" value="' + escapeHtml(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
+                    '</div>' +
+                  '</div>' +
                   renderHeroBgEditorSection(draft, 'ae') +
-                  '<button type="submit" class="btn-cta-full" style="background:' + escapeHtml(draft.themeColor) + ';">保存する</button>' +
+                  '<button type="submit" class="btn-cta-full" style="background:' + escapeHtml(draft.themeColor) + ';color:' + prevOn + ';border:' + prevBorder + ';">保存する</button>' +
                 '</form>' +
               '</div>' +
             '</div>';
@@ -4054,23 +4134,23 @@
             state.allProfile = {
               name: draft.name.trim() || '全員まとめ',
               goalTitle: draft.goalTitle.trim() || 'みんなの推し活資金',
-              themeColor: draft.themeColor || '#7c4dff',
+              themeColor: draft.themeColor || '#1e293b',
               avatarDataUrl: draft.avatarDataUrl || null,
               heroBgType: draft.heroBgType || 'theme',
-              heroBgColor: draft.heroBgColor || draft.themeColor || '#7c4dff',
+              heroBgColor: draft.heroBgColor || draft.themeColor || '#1e293b',
               heroBgGradient: draft.heroBgGradient !== false,
               heroBgImageDataUrl: draft.heroBgImageDataUrl || null,
               heroBgPosition: draft.heroBgPosition || 'center',
               heroBgDarkness: draft.heroBgDarkness || 'medium',
-              appBgType: draft.appBgType || 'default',
-              appBgColor: draft.appBgColor || '#f5f3ff',
-              appBgGradient: draft.appBgGradient !== false,
-              appBgImageDataUrl: draft.appBgImageDataUrl || null,
-              appBgPosition: draft.appBgPosition || 'center',
-              appBgBlur: draft.appBgBlur || 'none',
-              appBgVeil: draft.appBgVeil || 'white_light',
-              appCardGlass: draft.appCardGlass || 'solid',
-              appTextTone: draft.appTextTone || 'auto'
+              appBgType: 'default',
+              appBgColor: '#f5f3ff',
+              appBgGradient: true,
+              appBgImageDataUrl: null,
+              appBgPosition: 'center',
+              appBgBlur: 'none',
+              appBgVeil: 'white_light',
+              appCardGlass: 'solid',
+              appTextTone: 'auto'
             };
             closeModal();
             saveState();
