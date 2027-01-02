@@ -1420,7 +1420,7 @@
     }
 
     .cal-day-panel {
-      display: none;
+      display: block;
     }
 
     @media (min-width: 768px) {
@@ -1458,18 +1458,16 @@
       }
 
       .cal-split {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 22px;
-        align-items: start;
+        grid-template-columns: 1fr;
+        max-width: 900px;
+        width: 100%;
+        margin: 0 auto;
+        gap: 20px;
       }
 
       .cal-cell {
-        height: 76px;
-        padding: 6px 5px;
-      }
-
-      .cal-day-panel {
-        display: block;
+        height: 84px;
+        padding: 6px 6px;
       }
 
       .stats-charts-grid {
@@ -3021,7 +3019,7 @@
                 '</div>' +
               '</section>' +
 
-              '<div class="version-footer">Version 3.1（表示安定化・iPad最適化・全機能統合版）</div>' +
+              '<div class="version-footer">Version 3.2（カレンダー上下レイアウト・iPad最適化・全機能統合版）</div>' +
             '</div>' +
           '</div>'
         );
@@ -3802,11 +3800,7 @@
           render();
         } else if (action === 'cal-day') {
           ui.selectedCalDate = id;
-          if (window.innerWidth >= 768) {
-            render();
-          } else {
-            openDayDetailModal(id);
-          }
+          render();
         } else if (action === 'stats-filter') {
           ui.statsFilter = id;
           render();
