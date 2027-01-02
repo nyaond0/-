@@ -1520,10 +1520,11 @@
       ];
 
       var DEFAULT_OSHI_RULES = [
-        { id: 'qr1', emoji: '✨', label: '毎日コツコツ', amount: 100 },
-        { id: 'qr2', emoji: '🔴', label: '配信視聴', amount: 300 },
-        { id: 'qr3', emoji: '🎬', label: '動画・Shorts', amount: 500 },
-        { id: 'qr4', emoji: '💖', label: '推し尊い', amount: 1000 }
+        { id: 'daily', emoji: '✨', label: '毎日コツコツ', amount: 300 },
+        { id: 'live_solo', emoji: '🔴', label: 'ライブ(個人)', amount: 100 },
+        { id: 'live_collab', emoji: '🤝', label: 'ライブ(コラボ)', amount: 100 },
+        { id: 'video', emoji: '🎬', label: '通常動画', amount: 100 },
+        { id: 'shorts', emoji: '📱', label: 'ショート動画', amount: 100 }
       ];
 
       var memKV = {};
@@ -2118,6 +2119,48 @@
         return results.filter(function (it) { return it.kind === tab; });
       }
 
+      // 推しのワンタップ貯金ルール配列からYouTube種別ごとのルールを動的に解決（金額ハードコード禁止）
+      function resolveYoutubeRules(oshi) {
+        var rules = (oshi && Array.isArray(oshi.rules) && oshi.rules.length > 0)
+          ? oshi.rules
+          : DEFAULT_OSHI_RULES;
+
+        function findById(id) {
+          return rules.find(function (r) { return r && r.id === id; }) || null;
+        }
+
+        function findByPred(pred) {
+          return rules.find(function (r) { return r && pred(String(r.label || '').toLowerCase()); }) || null;
+        }
+
+        var liveSolo = findById('live_solo') || findByPred(function (lbl) {
+          return (lbl.indexOf('個人') !== -1 || lbl.indexOf('ライブ') !== -1 || lbl.indexOf('配信') !== -1) &&
+                 lbl.indexOf('コラボ') === -1;
+        });
+
+        var liveCollab = findById('live_collab') || findByPred(function (lbl) {
+          return lbl.indexOf('コラボ') !== -1;
+        });
+
+        var video = findById('video') || findByPred(function (lbl) {
+          return (lbl.indexOf('通常') !== -1 || lbl.indexOf('動画') !== -1) &&
+                 lbl.indexOf('ショート') === -1 && lbl.indexOf('short') === -1;
+        });
+
+        var shorts = findById('shorts') || findByPred(function (lbl) {
+          return lbl.indexOf('ショート') !== -1 || lbl.indexOf('short') !== -1;
+        });
+
+        var fallback = rules[0];
+        return {
+          liveSolo: liveSolo,
+          liveCollab: liveCollab,
+          video: video || fallback,
+          shorts: shorts || fallback,
+          fallback: fallback
+        };
+      }
+
       // ==========================================
       // 6. GitHub Privateリポジトリ クラウド同期
       // ==========================================
@@ -2541,26 +2584,52 @@
 
         var videoCardsHtml = '';
         if (feedItems.length > 0) {
+          var ytRules = resolveYoutubeRules(active);
           videoCardsHtml = '<div class="video-list">' + feedItems.map(function (v) {
             var isDone = recSet.has(v.videoId);
             var pub = String(v.published || '').slice(0, 10);
             var kindLabel = v.kind === 'live' ? '配信' : v.kind === 'short' ? 'Shorts' : '動画';
-            var defAmt = v.kind === 'live' ? 300 : v.kind === 'short' ? 100 : 500;
+
+            var actionButtonsHtml = '';
+            if (v.kind === 'live') {
+              if (ytRules.liveSolo && ytRules.liveCollab) {
+                var soloAmt = Number(ytRules.liveSolo.amount) || 0;
+                var collabAmt = Number(ytRules.liveCollab.amount) || 0;
+                actionButtonsHtml =
+                  '<button type="button" class="video-act-btn ' + (isDone ? 'done' : '') + '" data-action="save-video" data-vid="' + esc(v.videoId) + '" data-rule-id="' + esc(ytRules.liveSolo.id) + '" data-title="' + esc(v.title) + '" data-date="' + esc(pub) + '">' +
+                    (isDone ? '✓ ' : '') + esc(ytRules.liveSolo.emoji || '🔴') + ' 個人 (+' + fmtYen(soloAmt) + ')' +
+                  '</button>' +
+                  '<button type="button" class="video-act-btn ' + (isDone ? 'done' : '') + '" data-action="save-video" data-vid="' + esc(v.videoId) + '" data-rule-id="' + esc(ytRules.liveCollab.id) + '" data-title="' + esc(v.title) + '" data-date="' + esc(pub) + '">' +
+                    (isDone ? '✓ ' : '') + esc(ytRules.liveCollab.emoji || '🤝') + ' コラボ (+' + fmtYen(collabAmt) + ')' +
+                  '</button>';
+              } else {
+                var liveSingle = ytRules.liveSolo || ytRules.liveCollab || ytRules.fallback;
+                var liveAmt = Number(liveSingle.amount) || 0;
+                actionButtonsHtml =
+                  '<button type="button" class="video-act-btn ' + (isDone ? 'done' : '') + '" data-action="save-video" data-vid="' + esc(v.videoId) + '" data-rule-id="' + esc(liveSingle.id) + '" data-title="' + esc(v.title) + '" data-date="' + esc(pub) + '">' +
+                    (isDone ? '✓ 貯金済み（+' + fmtYen(liveAmt) + '）' : '+貯金 (' + fmtYen(liveAmt) + ')') +
+                  '</button>';
+              }
+            } else {
+              var targetRule = v.kind === 'short' ? ytRules.shorts : ytRules.video;
+              var tAmt = Number(targetRule.amount) || 0;
+              actionButtonsHtml =
+                '<button type="button" class="video-act-btn ' + (isDone ? 'done' : '') + '" data-action="save-video" data-vid="' + esc(v.videoId) + '" data-rule-id="' + esc(targetRule.id) + '" data-title="' + esc(v.title) + '" data-date="' + esc(pub) + '">' +
+                  (isDone ? '✓ 貯金済み（+' + fmtYen(tAmt) + '）' : '+貯金 (' + fmtYen(tAmt) + ')') +
+                '</button>';
+            }
+
             return (
               '<div class="video-card">' +
                 '<a class="video-thumb-wrap" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' +
                   (v.thumbnail ? '<img src="' + esc(v.thumbnail) + '" alt="" loading="lazy" />' : '') +
-                  (isDone ? '<span class="video-done-badge">貯金済✓</span>' : '') +
+                  (isDone ? '<span class="video-done-badge">✓ 貯金済み</span>' : '') +
                   '<span class="video-type-badge">' + kindLabel + '</span>' +
                 '</a>' +
                 '<div class="video-body">' +
                   '<div class="video-title">' + esc(v.title) + '</div>' +
                   '<div class="video-date"><span>' + esc(pub) + '</span><a href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a></div>' +
-                  '<div class="video-save-row">' +
-                    '<button type="button" class="video-act-btn ' + (isDone ? 'done' : '') + '" data-action="save-video" data-vid="' + esc(v.videoId) + '" data-kind="' + kindLabel + '" data-amt="' + defAmt + '" data-title="' + esc(v.title) + '" data-date="' + esc(pub) + '">' +
-                      (isDone ? '貯金済✓（もう一度＋' + fmtYen(defAmt) + '）' : '＋貯金（' + fmtYen(defAmt) + '）') +
-                    '</button>' +
-                  '</div>' +
+                  '<div class="video-save-row">' + actionButtonsHtml + '</div>' +
                 '</div>' +
               '</div>'
             );
@@ -2832,7 +2901,7 @@
             '</div>' +
           '</section>' +
 
-          '<div class="version-footer">Version 2.8（表示安定化・記録編集・全機能統合版）</div>'
+          '<div class="version-footer">Version 2.9（YouTube貯金ボタン・ルール金額完全連動版）</div>'
         );
       }
 
@@ -3550,20 +3619,24 @@
           var actOshi = getActiveOshi();
           if (!actOshi) return;
           var vid = actEl.getAttribute('data-vid');
-          var kind = actEl.getAttribute('data-kind') || '動画';
-          var amt = Number(actEl.getAttribute('data-amt')) || 300;
-          var title = actEl.getAttribute('data-title') || kind;
+          var ruleId = actEl.getAttribute('data-rule-id');
+          var vTitle = actEl.getAttribute('data-title') || '';
           var vDate = actEl.getAttribute('data-date');
-          var date = (vDate && vDate.indexOf('2027-') === 0) ? vDate : getToday2027Str();
+          var date = (vDate && /^2027-\d{2}-\d{2}$/.test(vDate)) ? vDate : getToday2027Str();
+
+          var oshiRules = (actOshi.rules && actOshi.rules.length > 0) ? actOshi.rules : DEFAULT_OSHI_RULES;
+          var matchedRule = oshiRules.find(function (r) { return r.id === ruleId; }) || oshiRules[0];
+          var amt = Math.max(1, Number(matchedRule.amount) || 100);
+          var ruleTitle = (matchedRule.emoji ? (matchedRule.emoji + ' ') : '') + matchedRule.label;
 
           state.records.unshift({
-            id: 'rec-yt-' + Date.now(),
+            id: 'rec-yt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             oshiId: actOshi.id,
             type: 'save',
             amount: amt,
             date: date,
-            title: kind + '：' + title,
-            memo: 'YouTube連携',
+            title: ruleTitle,
+            memo: vTitle,
             photoImgId: null,
             timestamp: Date.now()
           });
@@ -3572,7 +3645,7 @@
           }
           saveState();
           render();
-          showToast(kind + ' +' + fmtYen(amt) + ' を記録しました', '✨');
+          showToast(ruleTitle + ' +' + fmtYen(amt) + ' を記録しました', '✨');
         } else if (action === 'view-record') {
           openRecordDetailModal(id);
         } else if (action === 'edit-rec') {
