@@ -2943,471 +2943,150 @@
       }
 
       function openAddRecordModal(presetDate) {
-        let type = 'save';
-        let oshiId = state.selectedOshiId === 'all' ? state.oshis[0].id : state.selectedOshiId;
-        let photoData = null;
-
-        function draw() {
-          const root = document.getElementById('modal-root');
-          const opts = state.oshis.map(function (o) {
-            return '<option value="' + esc(o.id) + '" ' + (o.id === oshiId ? 'selected' : '') + '>' + esc(o.name) + '</option>';
-          }).join('');
-
-          root.innerHTML =
-            '<div class="modal-backdrop" data-action="close-modal">' +
-              '<div class="modal-sheet" data-stop="1">' +
-                '<div class="modal-header"><h3 class="modal-title">記録を追加</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
-                '<div class="seg-toggle">' +
-                  '<button type="button" class="seg-btn ' + (type === 'save' ? 'active' : '') + '" data-rt="save">💰 貯金（＋）</button>' +
-                  '<button type="button" class="seg-btn ' + (type === 'spend' ? 'active' : '') + '" data-rt="spend">💸 出費（−）</button>' +
-                '</div>' +
-                '<form id="add-rec-form">' +
-                  '<div class="form-group"><label class="form-label">推し</label><select class="form-input" id="ar-oshi">' + opts + '</select></div>' +
-                  '<div class="form-row-2">' +
-                    '<div class="form-group"><label class="form-label">金額（円）</label><input type="number" class="form-input" id="ar-amt" min="1" value="500" required /></div>' +
-                    '<div class="form-group"><label class="form-label">日付（2027年）</label><input type="date" class="form-input" id="ar-date" min="2027-01-01" max="2027-12-31" value="' + esc(presetDate || getToday2027Str()) + '" required /></div>' +
-                  '</div>' +
-                  '<div class="form-group"><label class="form-label">項目名</label><input type="text" class="form-input" id="ar-title" placeholder="例：毎日コツコツ / グッズ代" required /></div>' +
-                  '<div class="form-group"><label class="form-label">メモ（任意）</label><input type="text" class="form-input" id="ar-memo" placeholder="ひとこと" /></div>' +
-                  '<div class="form-group">' +
-                    '<input type="file" id="ar-photo-inp" accept="image/*" class="hidden" />' +
-                    (photoData
-                      ? '<div style="display:flex;align-items:center;gap:8px;"><img src="' + photoData + '" style="width:52px;height:52px;border-radius:10px;object-fit:cover;" /><button type="button" class="btn-gray" id="ar-photo-del">写真を外す</button></div>'
-                      : '<button type="button" class="btn-gray" id="ar-photo-btn" style="width:100%;">📷 写真を添付（自動圧縮）</button>') +
-                  '</div>' +
-                  '<button type="submit" class="btn-cta-full" style="background:' + (type === 'spend' ? 'var(--danger)' : 'var(--theme)') + ';color:' + (type === 'spend' ? '#fff' : 'var(--on-theme)') + ';">保存する</button>' +
-                '</form>' +
-              '</div>' +
-            '</div>';
-
-          root.querySelectorAll('[data-rt]').forEach(function (b) {
-            b.addEventListener('click', function () { type = b.getAttribute('data-rt'); draw(); });
-          });
-
-          const pBtn = document.getElementById('ar-photo-btn');
-          const pInp = document.getElementById('ar-photo-inp');
-          const pDel = document.getElementById('ar-photo-del');
-          if (pBtn && pInp) pBtn.addEventListener('click', function () { pInp.click(); });
-          if (pDel) pDel.addEventListener('click', function () { photoData = null; draw(); });
-          if (pInp) {
-            pInp.addEventListener('change', async function (e) {
-              const f = e.target.files && e.target.files[0];
-              if (!f) return;
-              try { photoData = await compressImage(f, 720, 0.78); draw(); } catch (err) {}
-            });
-          }
-
-          document.getElementById('add-rec-form').addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const id = 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-            let photoImgId = null;
-            if (photoData) {
-              photoImgId = 'img_' + id;
-              await saveImageToDB(photoImgId, photoData);
-            }
-            state.records.unshift({
-              id: id,
-              oshiId: document.getElementById('ar-oshi').value,
-              type: type,
-              amount: Math.max(1, Number(document.getElementById('ar-amt').value) || 0),
-              date: document.getElementById('ar-date').value || getToday2027Str(),
-              title: document.getElementById('ar-title').value.trim() || (type === 'save' ? '貯金' : '出費'),
-              memo: document.getElementById('ar-memo').value.trim(),
-              photoImgId: photoImgId,
-              timestamp: Date.now()
-            });
-            closeModal();
-            saveState();
-            render();
-            showToast('記録を保存しました', '✨');
-          });
-        }
-        draw();
-      }
-
-      function openDayDetailModal(dateStr) {
-        const parts = dateStr.split('-');
-        const mNum = Number(parts[1]);
-        const dNum = Number(parts[2]);
-        const isAll = state.selectedOshiId === 'all';
-        const bdays = isAll
-          ? state.oshis.filter(function (o) { return o.birthdayMonth === mNum && o.birthdayDay === dNum; })
-          : (getActiveOshi().birthdayMonth === mNum && getActiveOshi().birthdayDay === dNum ? [getActiveOshi()] : []);
-
-        const recs = getScopedRecords().filter(function (r) {
-          if (r.date !== dateStr) return false;
-          if (ui.calFilter === 'save') return r.type === 'save';
-          if (ui.calFilter === 'spend') return r.type === 'spend';
-          return true;
-        });
+        // 入力中の値をリアルタイムで保持する一時状態（再描画やタブ切替で消えないように保護）
+        const draft = {
+          type: 'save',
+          oshiId: state.selectedOshiId === 'all' ? state.oshis[0].id : state.selectedOshiId,
+          amount: '500',
+          date: presetDate || getToday2027Str(),
+          title: '',
+          memo: '',
+          photoData: null
+        };
 
         const root = document.getElementById('modal-root');
+        if (!root) return;
+
+        const opts = state.oshis.map(function (o) {
+          return '<option value="' + esc(o.id) + '" ' + (o.id === draft.oshiId ? 'selected' : '') + '>' + esc(o.name) + '</option>';
+        }).join('');
+
+        // モーダルDOMは初回のみ構築し、以降の操作では該当パーツだけをピンポイント更新する
         root.innerHTML =
           '<div class="modal-backdrop" data-action="close-modal">' +
             '<div class="modal-sheet" data-stop="1">' +
-              '<div class="modal-header"><h3 class="modal-title">' + esc(dateStr.replace(/-/g, '/')) + ' の記録</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
-              (bdays.length ? '<div class="bday-chip-row">' + bdays.map(function (bo) { return '<span class="bday-chip"><span class="share-dot" style="background:' + esc(bo.themeColor) + ';margin:0;"></span>🎂 ' + esc(bo.name) + 'の誕生日</span>'; }).join('') + '</div>' : '') +
-              '<div style="max-height:48vh;overflow-y:auto;margin-bottom:12px;">' + (recs.length ? '<div class="record-list">' + recs.map(renderRecordItem).join('') + '</div>' : '<div class="empty-box">この日の記録はありません。</div>') + '</div>' +
-              '<button type="button" class="btn-cta-full" data-action="add-for-day" data-id="' + esc(dateStr) + '">＋ この日に記録を追加</button>' +
+              '<div class="modal-header"><h3 class="modal-title">記録を追加</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
+              '<div class="seg-toggle">' +
+                '<button type="button" class="seg-btn active" data-rt="save">💰 貯金（＋）</button>' +
+                '<button type="button" class="seg-btn" data-rt="spend">💸 出費（−）</button>' +
+              '</div>' +
+              '<form id="add-rec-form">' +
+                '<div class="form-group"><label class="form-label">推し</label><select class="form-input" id="ar-oshi">' + opts + '</select></div>' +
+                '<div class="form-group">' +
+                  '<label class="form-label">📷 写真を添付（任意・自動圧縮）</label>' +
+                  '<input type="file" id="ar-photo-inp" accept="image/*" class="hidden" />' +
+                  '<div id="ar-photo-area"></div>' +
+                '</div>' +
+                '<div class="form-row-2">' +
+                  '<div class="form-group"><label class="form-label">金額（円）</label><input type="number" class="form-input" id="ar-amt" min="1" value="' + esc(draft.amount) + '" required /></div>' +
+                  '<div class="form-group"><label class="form-label">日付（2027年）</label><input type="date" class="form-input" id="ar-date" min="2027-01-01" max="2027-12-31" value="' + esc(draft.date) + '" required /></div>' +
+                '</div>' +
+                '<div class="form-group"><label class="form-label">項目名</label><input type="text" class="form-input" id="ar-title" value="' + esc(draft.title) + '" placeholder="例：毎日コツコツ / グッズ代" required /></div>' +
+                '<div class="form-group"><label class="form-label">メモ（任意）</label><input type="text" class="form-input" id="ar-memo" value="' + esc(draft.memo) + '" placeholder="ひとこと" /></div>' +
+                '<button type="submit" class="btn-cta-full" id="ar-submit-btn" style="background:var(--theme);color:var(--on-theme);">保存する</button>' +
+              '</form>' +
             '</div>' +
           '</div>';
-      }
 
-      function openRulesEditModal() {
-        const draft = state.rules.map(function (r) { return Object.assign({}, r); });
-        function draw() {
-          const root = document.getElementById('modal-root');
-          root.innerHTML =
-            '<div class="modal-backdrop" data-action="close-modal">' +
-              '<div class="modal-sheet" data-stop="1">' +
-                '<div class="modal-header"><h3 class="modal-title">ワンタップ貯金の編集</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
-                '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">' +
-                  draft.map(function (r, idx) {
-                    return '<div style="display:flex;gap:6px;">' +
-                      '<input type="text" class="form-input" data-ri="' + idx + '" data-rk="emoji" value="' + esc(r.emoji) + '" style="width:46px;text-align:center;" />' +
-                      '<input type="text" class="form-input" data-ri="' + idx + '" data-rk="label" value="' + esc(r.label) + '" style="flex:1;" />' +
-                      '<input type="number" class="form-input" data-ri="' + idx + '" data-rk="amount" value="' + Number(r.amount) + '" min="1" style="width:82px;" />' +
-                    '</div>';
-                  }).join('') +
+        const pInp = document.getElementById('ar-photo-inp');
+        const pArea = document.getElementById('ar-photo-area');
+        const submitBtn = document.getElementById('ar-submit-btn');
+
+        // 写真エリアのみをピンポイントで更新（他の入力欄には一切触れない）
+        function renderPhotoArea() {
+          if (!pArea) return;
+          if (draft.photoData) {
+            pArea.innerHTML =
+              '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg-default);border:1px solid var(--border);">' +
+                '<img src="' + draft.photoData + '" alt="添付写真プレビュー" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;" />' +
+                '<div style="flex:1;min-width:0;display:flex;gap:6px;">' +
+                  '<button type="button" class="btn-soft" id="ar-photo-change" style="flex:1;">📷 写真を変更</button>' +
+                  '<button type="button" class="btn-gray" id="ar-photo-del">削除</button>' +
                 '</div>' +
-                '<button type="button" class="btn-cta-full" id="save-rules-btn">保存する</button>' +
-              '</div>' +
-            '</div>';
-
-          root.querySelectorAll('[data-ri]').forEach(function (inp) {
-            inp.addEventListener('input', function () {
-              const idx = Number(inp.getAttribute('data-ri'));
-              const k = inp.getAttribute('data-rk');
-              draft[idx][k] = k === 'amount' ? Math.max(1, Number(inp.value) || 100) : inp.value;
-            });
-          });
-          document.getElementById('save-rules-btn').addEventListener('click', function () {
-            state.rules = draft;
-            closeModal();
-            saveState();
-            render();
-            showToast('ワンタップ貯金を更新しました', '✅');
-          });
-        }
-        draw();
-      }
-
-      function openEditAllModal() {
-        const draft = Object.assign({}, state.allProfile);
-        let newAvData = getImg(draft.avatarImgId);
-        let newHeroData = getImg(draft.heroBgImgId);
-
-        function draw() {
-          const root = document.getElementById('modal-root');
-          const onCol = getOnThemeColor(draft.themeColor);
-          const pBorder = isVeryLightColor(draft.themeColor) ? '1px solid rgba(15,23,42,0.22)' : '1px solid transparent';
-
-          root.innerHTML =
-            '<div class="modal-backdrop" data-action="close-modal">' +
-              '<div class="modal-sheet" data-stop="1">' +
-                '<div class="modal-header"><h3 class="modal-title">全員まとめの表示設定</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
-                '<form id="edit-all-form">' +
-                  '<div class="form-group"><label class="form-label">表示名</label><input type="text" class="form-input" id="ea-name" value="' + esc(draft.name) + '" required /></div>' +
-                  '<div class="form-group">' +
-                    '<label class="form-label">テーマカラー（まとめタブ・中央＋ボタンに反映）</label>' +
-                    '<div class="all-theme-preview">' +
-                      '<span class="switcher-pill" style="background:' + esc(draft.themeColor) + ';color:' + onCol + ';border:' + pBorder + ';pointer-events:none;">' +
-                        (newAvData ? '<span class="switcher-avatar"><img src="' + newAvData + '" alt="" /></span>' : '<span class="switcher-dot" style="background:' + onCol + ';"></span>') +
-                        '<span>' + esc(draft.name || 'まとめ') + '</span>' +
-                      '</span>' +
-                      '<span class="all-theme-preview-fab" style="background:' + esc(draft.themeColor) + ';color:' + onCol + ';border:' + pBorder + ';">＋</span>' +
-                    '</div>' +
-                    '<div class="color-swatches">' +
-                      ALL_THEME_PRESETS.map(function (p) {
-                        const act = draft.themeColor.toLowerCase() === p.hex.toLowerCase();
-                        return '<button type="button" class="swatch-btn ' + (act ? 'active' : '') + '" style="background:' + p.hex + ';color:' + getOnThemeColor(p.hex) + ';" data-ac="' + p.hex + '">' + (act ? '✓' : '') + '</button>';
-                      }).join('') +
-                      '<label class="swatch-btn" style="border:1.5px dashed #94a3b8;color:#475569;position:relative;overflow:hidden;">＋<input type="color" id="ea-col-custom" value="' + esc(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
-                    '</div>' +
-                  '</div>' +
-                  '<div class="form-row-2" style="margin-bottom:12px;">' +
-                    '<div><input type="file" id="ea-av-inp" accept="image/*" class="hidden" /><button type="button" class="btn-soft" id="ea-av-btn" style="width:100%;">📷 アイコン画像</button>' + (newAvData ? '<button type="button" class="link-btn" id="ea-av-del">削除</button>' : '') + '</div>' +
-                    '<div><input type="file" id="ea-bg-inp" accept="image/*" class="hidden" /><button type="button" class="btn-soft" id="ea-bg-btn" style="width:100%;">🖼️ ヒーロー背景</button>' + (newHeroData ? '<button type="button" class="link-btn" id="ea-bg-del">削除</button>' : '') + '</div>' +
-                  '</div>' +
-                  '<button type="submit" class="btn-cta-full" style="background:' + esc(draft.themeColor) + ';color:' + onCol + ';border:' + pBorder + ';">保存する</button>' +
-                '</form>' +
-              '</div>' +
-            '</div>';
-
-          document.getElementById('ea-name').addEventListener('input', function (e) { draft.name = e.target.value; });
-          root.querySelectorAll('[data-ac]').forEach(function (b) {
-            b.addEventListener('click', function () { draft.themeColor = b.getAttribute('data-ac'); draw(); });
-          });
-          document.getElementById('ea-col-custom').addEventListener('change', function (e) { draft.themeColor = e.target.value; draw(); });
-
-          document.getElementById('ea-av-btn').addEventListener('click', function () { document.getElementById('ea-av-inp').click(); });
-          document.getElementById('ea-av-inp').addEventListener('change', async function (e) {
-            const f = e.target.files && e.target.files[0];
-            if (!f) return;
-            newAvData = await compressImage(f, 256, 0.82);
-            draw();
-          });
-          const avDel = document.getElementById('ea-av-del');
-          if (avDel) avDel.addEventListener('click', function () { newAvData = null; draw(); });
-
-          document.getElementById('ea-bg-btn').addEventListener('click', function () { document.getElementById('ea-bg-inp').click(); });
-          document.getElementById('ea-bg-inp').addEventListener('change', async function (e) {
-            const f = e.target.files && e.target.files[0];
-            if (!f) return;
-            newHeroData = await compressImage(f, 720, 0.80);
-            draw();
-          });
-          const bgDel = document.getElementById('ea-bg-del');
-          if (bgDel) bgDel.addEventListener('click', function () { newHeroData = null; draw(); });
-
-          document.getElementById('edit-all-form').addEventListener('submit', async function (e) {
-            e.preventDefault();
-            draft.avatarImgId = newAvData ? 'img_all_avatar' : null;
-            draft.heroBgImgId = newHeroData ? 'img_all_hero' : null;
-            await saveImageToDB('img_all_avatar', newAvData);
-            await saveImageToDB('img_all_hero', newHeroData);
-            state.allProfile = draft;
-            closeModal();
-            saveState();
-            render();
-            showToast('全員まとめ設定を保存しました', '✅');
-          });
-        }
-        draw();
-      }
-
-      function openEditOshiModal(oshiOrNull) {
-        const isEdit = Boolean(oshiOrNull);
-        const draft = isEdit ? Object.assign({}, oshiOrNull) : createOshi(state.oshis.length + 1);
-        let avData = getImg(draft.avatarImgId);
-        let heroData = getImg(draft.heroBgImgId);
-        let appBgData = getImg(draft.appBgImgId);
-
-        function sync() {
-          const n = document.getElementById('eo-name');
-          const yt = document.getElementById('eo-yt');
-          const g = document.getElementById('eo-goal');
-          const bm = document.getElementById('eo-bm');
-          const bd = document.getElementById('eo-bd');
-          if (n) draft.name = n.value;
-          if (yt) draft.youtubeChannelId = yt.value.trim();
-          if (g) draft.goalAmount = Math.max(1000, Number(g.value) || 365000);
-          if (bm) draft.birthdayMonth = bm.value ? Number(bm.value) : null;
-          if (bd) draft.birthdayDay = bd.value ? Number(bd.value) : null;
-        }
-
-        function draw() {
-          const root = document.getElementById('modal-root');
-          const tempOshi = Object.assign({}, draft, { appBgImgId: appBgData ? '__temp_app_bg__' : null });
-          if (appBgData) memImages['__temp_app_bg__'] = appBgData;
-          const bgPrev = resolveAppBg(tempOshi);
-          delete memImages['__temp_app_bg__'];
-
-          let mOpts = '<option value="">未設定</option>';
-          for (let m = 1; m <= 12; m++) mOpts += '<option value="' + m + '" ' + (draft.birthdayMonth === m ? 'selected' : '') + '>' + m + '月</option>';
-          let dOpts = '<option value="">未設定</option>';
-          for (let d = 1; d <= 31; d++) dOpts += '<option value="' + d + '" ' + (draft.birthdayDay === d ? 'selected' : '') + '>' + d + '日</option>';
-
-          const cardPrevStyle = bgPrev.glass === 'frosted'
-            ? 'background:rgba(255,255,255,0.68);backdrop-filter:blur(8px);'
-            : bgPrev.glass === 'soft'
-            ? 'background:rgba(255,255,255,0.84);'
-            : 'background:#ffffff;';
-
-          root.innerHTML =
-            '<div class="modal-backdrop" data-action="close-modal">' +
-              '<div class="modal-sheet" data-stop="1">' +
-                '<div class="modal-header"><h3 class="modal-title">' + (isEdit ? '推しプロフィール・背面編集' : '新しい推しを追加') + '</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
-                '<form id="edit-oshi-form">' +
-                  '<div class="form-group"><label class="form-label">名前</label><input type="text" class="form-input" id="eo-name" value="' + esc(draft.name) + '" required /></div>' +
-                  '<div class="form-row-2">' +
-                    '<div class="form-group"><label class="form-label">年間目標金額（円）</label><input type="number" class="form-input" id="eo-goal" value="' + Number(draft.goalAmount) + '" min="1000" step="1000" required /></div>' +
-                    '<div class="form-group"><label class="form-label">YouTubeチャンネルID</label><input type="text" class="form-input" id="eo-yt" value="' + esc(draft.youtubeChannelId) + '" placeholder="UC..." /></div>' +
-                  '</div>' +
-                  '<div class="form-group">' +
-                    '<div style="display:flex;justify-content:space-between;"><label class="form-label">🎂 誕生日（任意）</label>' + ((draft.birthdayMonth || draft.birthdayDay) ? '<button type="button" class="link-btn" id="eo-bday-clr" style="padding:0;">クリア</button>' : '') + '</div>' +
-                    '<div class="form-row-2"><select class="form-input" id="eo-bm">' + mOpts + '</select><select class="form-input" id="eo-bd">' + dOpts + '</select></div>' +
-                  '</div>' +
-                  '<div class="form-group"><label class="form-label">推しカラー</label><div class="color-swatches">' +
-                    PRESET_COLORS.map(function (hex) {
-                      const act = draft.themeColor.toLowerCase() === hex.toLowerCase();
-                      return '<button type="button" class="swatch-btn ' + (act ? 'active' : '') + '" style="background:' + hex + ';color:#fff;" data-oc="' + hex + '">' + (act ? '✓' : '') + '</button>';
-                    }).join('') +
-                    '<label class="swatch-btn" style="border:1.5px dashed #94a3b8;color:#475569;position:relative;overflow:hidden;">＋<input type="color" id="eo-col-custom" value="' + esc(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
-                  '</div></div>' +
-                  '<div class="form-row-2" style="margin-bottom:12px;">' +
-                    '<div><input type="file" id="eo-av-inp" accept="image/*" class="hidden" /><button type="button" class="btn-soft" id="eo-av-btn" style="width:100%;">📷 アイコン画像</button>' + (avData ? '<button type="button" class="link-btn" id="eo-av-del">削除</button>' : '') + '</div>' +
-                    '<div><input type="file" id="eo-hero-inp" accept="image/*" class="hidden" /><button type="button" class="btn-soft" id="eo-hero-btn" style="width:100%;">🖼️ ヒーロー背景</button>' + (heroData ? '<button type="button" class="link-btn" id="eo-hero-del">削除</button>' : '') + '</div>' +
-                  '</div>' +
-
-                  '<div class="form-group" style="padding-top:12px;border-top:1px solid var(--border);">' +
-                    '<label class="form-label">アプリ全体の背面カスタマイズ（この推し選択時のみ）</label>' +
-                    '<div class="app-bg-preview" style="background:' + bgPrev.bg + ';">' +
-                      (bgPrev.showImg && bgPrev.imgUrl ? '<img class="app-bg-preview-img" src="' + bgPrev.imgUrl + '" alt="" style="object-position:' + bgPrev.objPos + ';filter:' + bgPrev.filter + ';" />' : '') +
-                      '<div class="app-bg-preview-veil" style="background:' + bgPrev.veilBg + ';"></div>' +
-                      '<div class="app-bg-preview-content">' +
-                        '<div style="font-size:11px;font-weight:800;color:' + (bgPrev.isDarkText ? '#fff' : '#0f172a') + ';">ワンタップ貯金</div>' +
-                        '<div class="app-bg-preview-cards">' +
-                          '<div class="app-bg-preview-card" style="' + cardPrevStyle + '"><span>✨ 毎日</span><span style="color:' + esc(draft.themeColor) + ';">+¥300</span></div>' +
-                          '<div class="app-bg-preview-card" style="' + cardPrevStyle + '"><span>🔴 ライブ</span><span style="color:' + esc(draft.themeColor) + ';">+¥100</span></div>' +
-                        '</div>' +
-                      '</div>' +
-                    '</div>' +
-                    '<div class="bg-opt-pills-4">' +
-                      '<button type="button" class="bg-opt-btn ' + (draft.appBgType === 'default' ? 'active' : '') + '" data-abt="default">⬜ 白</button>' +
-                      '<button type="button" class="bg-opt-btn ' + (draft.appBgType === 'theme' ? 'active' : '') + '" data-abt="theme">🎨 推し色</button>' +
-                      '<button type="button" class="bg-opt-btn ' + (draft.appBgType === 'color' ? 'active' : '') + '" data-abt="color">🖍️ カラー</button>' +
-                      '<button type="button" class="bg-opt-btn ' + (draft.appBgType === 'image' ? 'active' : '') + '" data-abt="image">🖼️ 画像</button>' +
-                    '</div>' +
-                    (draft.appBgType === 'color'
-                      ? '<div class="color-swatches" style="margin-bottom:8px;">' +
-                          APP_BG_COLORS.map(function (hex) {
-                            const act = draft.appBgColor.toLowerCase() === hex.toLowerCase();
-                            return '<button type="button" class="swatch-btn ' + (act ? 'active' : '') + '" style="background:' + hex + ';color:' + getOnThemeColor(hex) + ';border-color:' + (act ? '#0f172a' : '#e2e8f0') + ';" data-abc="' + hex + '">' + (act ? '✓' : '') + '</button>';
-                          }).join('') +
-                          '<label class="swatch-btn" style="border:1.5px dashed #94a3b8;color:#475569;position:relative;overflow:hidden;">＋<input type="color" id="eo-abg-custom" value="' + esc(draft.appBgColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
-                        '</div>' +
-                        '<div class="bg-opt-pills-2">' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgGradient ? 'active' : '') + '" data-abg="1">グラデーション</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (!draft.appBgGradient ? 'active' : '') + '" data-abg="0">単色</button>' +
-                        '</div>'
-                      : '') +
-                    (draft.appBgType === 'image'
-                      ? '<div style="display:flex;gap:6px;margin-bottom:8px;"><input type="file" id="eo-abimg-inp" accept="image/*" class="hidden" /><button type="button" class="btn-soft" id="eo-abimg-btn" style="flex:1;">🖼️ 背面画像を選ぶ</button>' + (appBgData ? '<button type="button" class="btn-gray" id="eo-abimg-del">削除</button>' : '') + '</div>' +
-                        '<div class="bg-opt-pills">' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgPosition === 'top' ? 'active' : '') + '" data-abpos="top">上</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgPosition === 'center' ? 'active' : '') + '" data-abpos="center">中央</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgPosition === 'bottom' ? 'active' : '') + '" data-abpos="bottom">下</button>' +
-                        '</div>' +
-                        '<div class="bg-opt-pills">' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgBlur === 'none' ? 'active' : '') + '" data-abblur="none">ぼかしなし</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgBlur === 'soft' ? 'active' : '') + '" data-abblur="soft">ぼかし弱</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgBlur === 'medium' ? 'active' : '') + '" data-abblur="medium">ぼかし中</button>' +
-                        '</div>' +
-                        '<div class="bg-opt-pills-4">' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgVeil === 'clear' ? 'active' : '') + '" data-abveil="clear">クリア</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgVeil === 'white_light' ? 'active' : '') + '" data-abveil="white_light">白薄</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgVeil === 'white_medium' ? 'active' : '') + '" data-abveil="white_medium">白標準</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appBgVeil === 'dark' ? 'active' : '') + '" data-abveil="dark">暗め</button>' +
-                        '</div>'
-                      : '') +
-                    (draft.appBgType !== 'default'
-                      ? '<div class="bg-opt-pills">' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appCardGlass === 'solid' ? 'active' : '') + '" data-abglass="solid">白くっきり</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appCardGlass === 'soft' ? 'active' : '') + '" data-abglass="soft">ほんのり透かす</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appCardGlass === 'frosted' ? 'active' : '') + '" data-abglass="frosted">すりガラス風</button>' +
-                        '</div>' +
-                        '<div class="bg-opt-pills">' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appTextTone === 'auto' ? 'active' : '') + '" data-abtone="auto">見出し自動</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appTextTone === 'dark' ? 'active' : '') + '" data-abtone="dark">見出し黒</button>' +
-                          '<button type="button" class="bg-opt-btn ' + (draft.appTextTone === 'light' ? 'active' : '') + '" data-abtone="light">見出し白</button>' +
-                        '</div>'
-                      : '') +
-                  '</div>' +
-                  '<button type="submit" class="btn-cta-full" style="background:' + esc(draft.themeColor) + ';color:' + getOnThemeColor(draft.themeColor) + ';">保存する</button>' +
-                '</form>' +
-              '</div>' +
-            '</div>';
-
-          const bClr = document.getElementById('eo-bday-clr');
-          if (bClr) bClr.addEventListener('click', function () { sync(); draft.birthdayMonth = null; draft.birthdayDay = null; draw(); });
-
-          root.querySelectorAll('[data-oc]').forEach(function (b) { b.addEventListener('click', function () { sync(); draft.themeColor = b.getAttribute('data-oc'); draw(); }); });
-          document.getElementById('eo-col-custom').addEventListener('change', function (e) { sync(); draft.themeColor = e.target.value; draw(); });
-
-          document.getElementById('eo-av-btn').addEventListener('click', function () { document.getElementById('eo-av-inp').click(); });
-          document.getElementById('eo-av-inp').addEventListener('change', async function (e) {
-            const f = e.target.files && e.target.files[0]; if (!f) return;
-            sync(); avData = await compressImage(f, 256, 0.82); draw();
-          });
-          const avDel = document.getElementById('eo-av-del');
-          if (avDel) avDel.addEventListener('click', function () { sync(); avData = null; draw(); });
-
-          document.getElementById('eo-hero-btn').addEventListener('click', function () { document.getElementById('eo-hero-inp').click(); });
-          document.getElementById('eo-hero-inp').addEventListener('change', async function (e) {
-            const f = e.target.files && e.target.files[0]; if (!f) return;
-            sync(); heroData = await compressImage(f, 720, 0.80); draw();
-          });
-          const hDel = document.getElementById('eo-hero-del');
-          if (hDel) hDel.addEventListener('click', function () { sync(); heroData = null; draw(); });
-
-          root.querySelectorAll('[data-abt]').forEach(function (b) { b.addEventListener('click', function () { sync(); draft.appBgType = b.getAttribute('data-abt'); draw(); }); });
-          root.querySelectorAll('[data-abc]').forEach(function (b) { b.addEventListener('click', function () { sync(); draft.appBgColor = b.getAttribute('data-abc'); draw(); }); });
-          const abCustom = document.getElementById('eo-abg-custom');
-          if (abCustom) abCustom.addEventListener('change', function (e) { sync(); draft.appBgColor = e.target.value; draw(); });
-          root.querySelectorAll('[data-abg]').forEach(function (b) { b.addEventListener('click', function () { sync(); draft.appBgGradient = b.getAttribute('data-abg') === '1'; draw(); }); });
-          root.querySelectorAll('[data-abpos]').forEach(function (b) { b.addEventListener('click', function () { sync(); draft.appBgPosition = b.getAttribute('data-abpos'); draw(); }); });
-          root.querySelectorAll('[data-abblur]').forEach(function (b) { b.addEventListener('click', function () { sync(); draft.appBgBlur = b.getAttribute('data-abblur'); draw(); }); });
-          root.querySelectorAll('[data-abveil]').forEach(function (b) { b.addEventListener('click', function () { sync(); draft.appBgVeil = b.getAttribute('data-abveil'); draw(); }); });
-          root.querySelectorAll('[data-abglass]').forEach(function (b) { b.addEventListener('click', function () { sync(); draft.appCardGlass = b.getAttribute('data-abglass'); draw(); }); });
-          root.querySelectorAll('[data-abtone]').forEach(function (b) { b.addEventListener('click', function () { sync(); draft.appTextTone = b.getAttribute('data-abtone'); draw(); }); });
-
-          const abImgBtn = document.getElementById('eo-abimg-btn');
-          const abImgInp = document.getElementById('eo-abimg-inp');
-          const abImgDel = document.getElementById('eo-abimg-del');
-          if (abImgBtn && abImgInp) {
-            abImgBtn.addEventListener('click', function () { abImgInp.click(); });
-            abImgInp.addEventListener('change', async function (e) {
-              const f = e.target.files && e.target.files[0]; if (!f) return;
-              sync(); appBgData = await compressImage(f, 1080, 0.78); draft.appBgType = 'image'; draw();
-            });
-          }
-          if (abImgDel) abImgDel.addEventListener('click', function () { sync(); appBgData = null; draw(); });
-
-          document.getElementById('edit-oshi-form').addEventListener('submit', async function (e) {
-            e.preventDefault();
-            sync();
-            const avId = 'img_' + draft.id + '_av';
-            const heroId = 'img_' + draft.id + '_hero';
-            const abgId = 'img_' + draft.id + '_abg';
-            draft.avatarImgId = avData ? avId : null;
-            draft.heroBgImgId = heroData ? heroId : null;
-            draft.appBgImgId = appBgData ? abgId : null;
-            await saveImageToDB(avId, avData);
-            await saveImageToDB(heroId, heroData);
-            await saveImageToDB(abgId, appBgData);
-            if (!draft.birthdayMonth || !draft.birthdayDay) { draft.birthdayMonth = null; draft.birthdayDay = null; }
-
-            if (isEdit) {
-              state.oshis = state.oshis.map(function (o) { return o.id === draft.id ? draft : o; });
-            } else {
-              state.oshis.push(draft);
-              state.selectedOshiId = draft.id;
+              '</div>';
+            const chgBtn = document.getElementById('ar-photo-change');
+            const delBtn = document.getElementById('ar-photo-del');
+            if (chgBtn && pInp) chgBtn.addEventListener('click', function () { pInp.click(); });
+            if (delBtn) {
+              delBtn.addEventListener('click', function () {
+                draft.photoData = null;
+                if (pInp) pInp.value = '';
+                renderPhotoArea();
+              });
             }
-            closeModal();
-            saveState();
-            render();
-            showToast('推しの設定を保存しました', '✅');
+          } else {
+            pArea.innerHTML = '<button type="button" class="btn-gray" id="ar-photo-btn" style="width:100%;">📷 写真を添付（自動圧縮）</button>';
+            const addBtn = document.getElementById('ar-photo-btn');
+            if (addBtn && pInp) addBtn.addEventListener('click', function () { pInp.click(); });
+          }
+        }
+
+        // 種別タブと保存ボタンの色のみをピンポイント更新
+        function updateTypeUI() {
+          root.querySelectorAll('[data-rt]').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-rt') === draft.type);
+          });
+          if (submitBtn) {
+            submitBtn.style.background = draft.type === 'spend' ? 'var(--danger)' : 'var(--theme)';
+            submitBtn.style.color = draft.type === 'spend' ? '#ffffff' : 'var(--on-theme)';
+          }
+        }
+
+        renderPhotoArea();
+        updateTypeUI();
+
+        // 貯金／出費タブ切り替え
+        root.querySelectorAll('[data-rt]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            draft.type = b.getAttribute('data-rt');
+            updateTypeUI();
+          });
+        });
+
+        // 各入力項目の変更をリアルタイムでdraftへ同期
+        document.getElementById('ar-oshi').addEventListener('change', function (e) { draft.oshiId = e.target.value; });
+        document.getElementById('ar-amt').addEventListener('input', function (e) { draft.amount = e.target.value; });
+        document.getElementById('ar-date').addEventListener('change', function (e) { draft.date = e.target.value; });
+        document.getElementById('ar-title').addEventListener('input', function (e) { draft.title = e.target.value; });
+        document.getElementById('ar-memo').addEventListener('input', function (e) { draft.memo = e.target.value; });
+
+        // 写真選択時の自動圧縮＆ピンポイント更新
+        if (pInp) {
+          pInp.addEventListener('change', async function (e) {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            try {
+              draft.photoData = await compressImage(f, 720, 0.78);
+              renderPhotoArea();
+            } catch (err) {
+              showToast('写真の読み込みに失敗しました', '⚠️');
+            }
           });
         }
-        draw();
-      }
 
-      // ==========================================
-      // 9. メイン描画・イベント処理
-      // ==========================================
-      function render() {
-        const main = document.getElementById('app-main');
-        if (!main) return;
-        applyThemeAndBg();
-        renderSwitcher();
-
-        const isAll = state.selectedOshiId === 'all';
-        const goal = isAll
-          ? state.oshis.reduce(function (sum, o) { return sum + (Number(o.goalAmount) || 0); }, 0)
-          : getActiveOshi().goalAmount;
-        const stats = calcStats(getScopedRecords(), goal);
-
-        if (ui.activeTab === 'home') main.innerHTML = renderHome(stats);
-        else if (ui.activeTab === 'calendar') main.innerHTML = renderCalendar();
-        else if (ui.activeTab === 'stats') main.innerHTML = renderStats(stats);
-        else if (ui.activeTab === 'settings') {
-          main.innerHTML = renderSettings();
-          bindSettingsEvents();
-        }
-
-        document.querySelectorAll('#bottom-nav .nav-btn').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-id') === ui.activeTab);
+        document.getElementById('add-rec-form').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const id = 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+          let photoImgId = null;
+          if (draft.photoData) {
+            photoImgId = 'img_' + id;
+            await saveImageToDB(photoImgId, draft.photoData);
+          }
+          state.records.unshift({
+            id: id,
+            oshiId: draft.oshiId || document.getElementById('ar-oshi').value,
+            type: draft.type,
+            amount: Math.max(1, Number(draft.amount) || 0),
+            date: draft.date || getToday2027Str(),
+            title: String(draft.title || '').trim() || (draft.type === 'save' ? '貯金' : '出費'),
+            memo: String(draft.memo || '').trim(),
+            photoImgId: photoImgId,
+            timestamp: Date.now()
+          });
+          closeModal();
+          saveState();
+          render();
+          showToast('記録を保存しました', '✨');
         });
       }
 
