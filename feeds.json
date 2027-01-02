@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T14:29:11.562819+00:00",
+  "updatedAt": "2027-01-02T15:27:23.650706+00:00",
   "channels": {
     "UCgmFrRcyH7d1zR9sIVQhFow": {
       "live": [
@@ -2338,6 +2338,15 @@
     "UCqc7_so3xdZJnSlfDjphwpg": {
       "live": [
         {
+          "id": "3tgTLvqd11E",
+          "videoId": "3tgTLvqd11E",
+          "title": "m",
+          "published": "2027-01-02T14:34:55+00:00",
+          "url": "https://www.youtube.com/watch?v=3tgTLvqd11E",
+          "thumbnail": "https://i.ytimg.com/vi/3tgTLvqd11E/hqdefault.jpg",
+          "type": "live"
+        },
+        {
           "id": "n7dEvT4Fx8M",
           "videoId": "n7dEvT4Fx8M",
           "title": "【リネージュ クラシック】新作MMORPGを教えてもらう　w/yukishiroコーチ,Cpt,kinako",
@@ -2461,15 +2470,6 @@
           "published": "2025-08-17T12:00:22+00:00",
           "url": "https://www.youtube.com/watch?v=jh88DNPhH-E",
           "thumbnail": "https://i.ytimg.com/vi/jh88DNPhH-E/hqdefault.jpg",
-          "type": "live"
-        },
-        {
-          "id": "tUT8kyxYtPQ",
-          "videoId": "tUT8kyxYtPQ",
-          "title": "#madtown",
-          "published": "2025-06-27T11:22:33+00:00",
-          "url": "https://www.youtube.com/watch?v=tUT8kyxYtPQ",
-          "thumbnail": "https://i.ytimg.com/vi/tUT8kyxYtPQ/hqdefault.jpg",
           "type": "live"
         }
       ],
@@ -2749,6 +2749,15 @@
       ],
       "items": [
         {
+          "id": "3tgTLvqd11E",
+          "videoId": "3tgTLvqd11E",
+          "title": "m",
+          "published": "2027-01-02T14:34:55+00:00",
+          "url": "https://www.youtube.com/watch?v=3tgTLvqd11E",
+          "thumbnail": "https://i.ytimg.com/vi/3tgTLvqd11E/hqdefault.jpg",
+          "type": "live"
+        },
+        {
           "id": "UXAFYcw5Mn8",
           "videoId": "UXAFYcw5Mn8",
           "title": "いろんな人から金回収してたら、KR勢だけ理由も聞かずに二言返事で貸してくれた【VCR STORY/GTA5】",
@@ -3007,15 +3016,6 @@
           "published": "2025-08-17T12:00:22+00:00",
           "url": "https://www.youtube.com/watch?v=jh88DNPhH-E",
           "thumbnail": "https://i.ytimg.com/vi/jh88DNPhH-E/hqdefault.jpg",
-          "type": "live"
-        },
-        {
-          "id": "tUT8kyxYtPQ",
-          "videoId": "tUT8kyxYtPQ",
-          "title": "#madtown",
-          "published": "2025-06-27T11:22:33+00:00",
-          "url": "https://www.youtube.com/watch?v=tUT8kyxYtPQ",
-          "thumbnail": "https://i.ytimg.com/vi/tUT8kyxYtPQ/hqdefault.jpg",
           "type": "live"
         },
         {
