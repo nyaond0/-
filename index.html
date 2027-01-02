@@ -1765,7 +1765,8 @@
             name: 'まとめ',
             themeColor: '#1e293b',
             avatarImgId: null,
-            heroBgImgId: null
+            heroBgImgId: null,
+            goalAmount: null
           },
           oshis: [
             createOshi(1, { id: 'oshi-lauren', name: 'ローレン・イロアス', youtubeChannelId: 'UCgmFrRcyH7d1zR9sIVQhFow', themeColor: '#dc2626' }),
@@ -1818,7 +1819,11 @@
             name: ap.name ? String(ap.name) : def.allProfile.name,
             themeColor: ap.themeColor ? String(ap.themeColor) : def.allProfile.themeColor,
             avatarImgId: ap.avatarImgId || null,
-            heroBgImgId: ap.heroBgImgId || null
+            heroBgImgId: ap.heroBgImgId || null,
+            goalAmount: (function () {
+              var g = ap.goalAmount != null ? Number(ap.goalAmount) : (raw.summaryConfig && raw.summaryConfig.goal != null ? Number(raw.summaryConfig.goal) : null);
+              return (g && g >= 1) ? Math.floor(g) : null;
+            })()
           },
           oshis: oshis,
           selectedOshiId: selId,
@@ -1951,6 +1956,15 @@
 
       function getActiveOshi() {
         return state.selectedOshiId === 'all' ? null : getOshi(state.selectedOshiId);
+      }
+
+      function getAllOshisGoalSum() {
+        return state.oshis.reduce(function (acc, o) { return acc + (Number(o.goalAmount) || 0); }, 0);
+      }
+
+      function getEffectiveSummaryGoal() {
+        var custom = Number(state.allProfile && state.allProfile.goalAmount);
+        return (custom && custom >= 1) ? custom : getAllOshisGoalSum();
       }
 
       function getScopedRecords() {
@@ -2937,6 +2951,8 @@
       function renderSettings() {
         var ap = state.allProfile;
         var apAv = getImg(ap.avatarImgId);
+        var oshisGoalSum = getAllOshisGoalSum();
+        var customGoalVal = (ap.goalAmount && Number(ap.goalAmount) >= 1) ? String(Math.floor(Number(ap.goalAmount))) : '';
         var oshiItems = state.oshis.map(function (o) {
           var av = getImg(o.avatarImgId);
           var bday = (o.birthdayMonth && o.birthdayDay) ? (' ・ 🎂 ' + o.birthdayMonth + '/' + o.birthdayDay) : '';
@@ -2965,6 +2981,16 @@
                     '<div class="record-meta">まとめ専用テーマカラー・アイコン・背景</div>' +
                   '</div>' +
                   '<button type="button" class="icon-btn-sm" data-action="edit-all" title="編集">✏️</button>' +
+                '</div>' +
+                '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">' +
+                  '<label class="form-label" for="summary-goal-inp">まとめの目標金額（円）</label>' +
+                  '<div style="display:flex;gap:8px;align-items:center;">' +
+                    '<input type="number" inputmode="numeric" min="1" class="form-input" id="summary-goal-inp" value="' + esc(customGoalVal) + '" placeholder="空欄で全推しの目標合計を使用" style="flex:1;" />' +
+                    '<button type="button" class="btn-gray" data-action="clear-summary-goal" style="padding:10px 12px;flex-shrink:0;">全員合計に戻す</button>' +
+                  '</div>' +
+                  '<div id="summary-goal-hint" style="font-size:10.5px;color:var(--text-sub);margin-top:6px;">' +
+                    (customGoalVal ? ('現在のまとめ目標：' + fmtYen(Number(customGoalVal)) + '（空欄時は全推しの目標合計 ' + fmtYen(oshisGoalSum) + ' を自動使用）') : ('空欄時は全推しの目標合計（' + fmtYen(oshisGoalSum) + '）を自動使用')) +
+                  '</div>' +
                 '</div>' +
               '</section>' +
 
@@ -3019,7 +3045,7 @@
                 '</div>' +
               '</section>' +
 
-              '<div class="version-footer">Version 3.2（カレンダー上下レイアウト・iPad最適化・全機能統合版）</div>' +
+              '<div class="version-footer">Version 3.3（まとめ目標金額設定・カレンダー上下レイアウト・iPad最適化・全機能統合版）</div>' +
             '</div>' +
           '</div>'
         );
@@ -3040,7 +3066,7 @@
 
           var isAll = state.selectedOshiId === 'all';
           var goalSum = isAll
-            ? state.oshis.reduce(function (acc, o) { return acc + (Number(o.goalAmount) || 0); }, 0)
+            ? getEffectiveSummaryGoal()
             : (getActiveOshi() ? getActiveOshi().goalAmount : 365000);
           var stats = calcStats(getScopedRecords(), goalSum);
 
@@ -3389,9 +3415,11 @@
 
       function openEditAllModal() {
         var ap = state.allProfile;
+        var oshisGoalSum = getAllOshisGoalSum();
         var draft = {
           name: ap.name || 'まとめ',
           themeColor: ap.themeColor || '#1e293b',
+          goalAmount: (ap.goalAmount && Number(ap.goalAmount) >= 1) ? String(Math.floor(Number(ap.goalAmount))) : '',
           avatarData: getImg(ap.avatarImgId),
           heroBgData: getImg(ap.heroBgImgId)
         };
@@ -3406,6 +3434,14 @@
             '<div class="modal-sheet" data-stop="1">' +
               '<div class="modal-header"><h3 class="modal-title">全員まとめの表示設定</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
               '<div class="form-group"><label class="form-label">表示名</label><input type="text" class="form-input" id="ea-name" value="' + esc(draft.name) + '" /></div>' +
+              '<div class="form-group">' +
+                '<label class="form-label">まとめの目標金額（円）</label>' +
+                '<div style="display:flex;gap:8px;align-items:center;">' +
+                  '<input type="number" inputmode="numeric" min="1" class="form-input" id="ea-goal" value="' + esc(draft.goalAmount) + '" placeholder="空欄で全推しの目標合計を使用" style="flex:1;" />' +
+                  '<button type="button" class="btn-gray" id="ea-goal-clear" style="padding:10px 12px;flex-shrink:0;">全員合計に戻す</button>' +
+                '</div>' +
+                '<div style="font-size:10.5px;color:var(--text-sub);margin-top:5px;">空欄時は全推しの目標合計（' + fmtYen(oshisGoalSum) + '）を自動使用</div>' +
+              '</div>' +
               '<div class="form-group">' +
                 '<label class="form-label">まとめ専用テーマカラー（上段タブ＆中央＋ボタン）</label>' +
                 '<div class="all-theme-preview">' +
@@ -3443,6 +3479,10 @@
         }
 
         document.getElementById('ea-name').addEventListener('input', updatePreview);
+        document.getElementById('ea-goal-clear').addEventListener('click', function () {
+          var gEl = document.getElementById('ea-goal');
+          if (gEl) gEl.value = '';
+        });
         root.querySelectorAll('[data-ac]').forEach(function (b) {
           b.addEventListener('click', function () {
             draft.themeColor = b.getAttribute('data-ac');
@@ -3472,6 +3512,9 @@
         document.getElementById('ea-save').addEventListener('click', async function () {
           state.allProfile.name = document.getElementById('ea-name').value.trim() || 'まとめ';
           state.allProfile.themeColor = draft.themeColor;
+          var rawGoal = document.getElementById('ea-goal').value.trim();
+          var parsedGoal = rawGoal ? Math.floor(Number(rawGoal)) : null;
+          state.allProfile.goalAmount = (parsedGoal && parsedGoal >= 1) ? parsedGoal : null;
           if (draft.avatarData) {
             state.allProfile.avatarImgId = 'all_avatar';
             await saveImageToDB('all_avatar', draft.avatarData);
@@ -3646,6 +3689,28 @@
       }
 
       function bindSettingsEvents() {
+        var sgInp = document.getElementById('summary-goal-inp');
+        if (sgInp) {
+          var commitSummaryGoal = function (showFeedback) {
+            var raw = sgInp.value.trim();
+            var num = raw ? Math.floor(Number(raw)) : null;
+            state.allProfile.goalAmount = (num && num >= 1) ? num : null;
+            saveState();
+            var hint = document.getElementById('summary-goal-hint');
+            var sum = getAllOshisGoalSum();
+            if (hint) {
+              hint.textContent = state.allProfile.goalAmount
+                ? ('現在のまとめ目標：' + fmtYen(state.allProfile.goalAmount) + '（空欄時は全推しの目標合計 ' + fmtYen(sum) + ' を自動使用）')
+                : ('空欄時は全推しの目標合計（' + fmtYen(sum) + '）を自動使用');
+            }
+            if (showFeedback) {
+              showToast(state.allProfile.goalAmount ? ('まとめ目標を ' + fmtYen(state.allProfile.goalAmount) + ' に設定しました') : 'まとめ目標を全推しの合計に戻しました', '✨');
+            }
+          };
+          sgInp.addEventListener('input', function () { commitSummaryGoal(false); });
+          sgInp.addEventListener('change', function () { commitSummaryGoal(true); });
+        }
+
         ['sync-owner', 'sync-repo', 'sync-branch', 'sync-token', 'sync-auto'].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) el.addEventListener('change', readSyncInputs);
@@ -3719,6 +3784,11 @@
           });
         } else if (action === 'edit-all') {
           openEditAllModal();
+        } else if (action === 'clear-summary-goal') {
+          state.allProfile.goalAmount = null;
+          saveState();
+          render();
+          showToast('まとめ目標を全推しの合計に戻しました', '✨');
         } else if (action === 'open-rules-edit') {
           openRulesEditModal();
         } else if (action === 'quick-rule') {
