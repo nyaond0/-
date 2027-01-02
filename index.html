@@ -109,8 +109,6 @@
       position: absolute;
       inset: 0;
       background: rgba(248, 250, 252, 0.72);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
     }
 
     /* =========================================
@@ -1738,8 +1736,8 @@
       function createOshi(idx, overrides) {
         var ov = overrides || {};
         var c = ov.themeColor || PRESET_COLORS[(idx - 1) % PRESET_COLORS.length];
-        var op = Number(ov.pageBgOpacity);
-        if (isNaN(op) || op < 0.05 || op > 0.95) op = 0.72;
+        var op = ov.pageBgOpacity != null ? Number(ov.pageBgOpacity) : 0.72;
+        if (isNaN(op) || op < 0 || op > 0.9) op = 0.72;
         return {
           id: ov.id ? String(ov.id) : ('oshi-' + Date.now() + '-' + idx),
           name: ov.name != null ? String(ov.name) : ('推し' + idx),
@@ -1766,6 +1764,10 @@
             themeColor: '#1e293b',
             avatarImgId: null,
             heroBgImgId: null,
+            pageBgType: 'none',
+            pageBgColor: '#f8fafc',
+            pageBgImgId: null,
+            pageBgOpacity: 0.72,
             goalAmount: null
           },
           oshis: [
@@ -1820,6 +1822,13 @@
             themeColor: ap.themeColor ? String(ap.themeColor) : def.allProfile.themeColor,
             avatarImgId: ap.avatarImgId || null,
             heroBgImgId: ap.heroBgImgId || null,
+            pageBgType: ap.pageBgType || 'none',
+            pageBgColor: ap.pageBgColor || '#f8fafc',
+            pageBgImgId: ap.pageBgImgId || null,
+            pageBgOpacity: (function () {
+              var op = ap.pageBgOpacity != null ? Number(ap.pageBgOpacity) : 0.72;
+              return (isNaN(op) || op < 0 || op > 0.9) ? 0.72 : op;
+            })(),
             goalAmount: (function () {
               var g = ap.goalAmount != null ? Number(ap.goalAmount) : (raw.summaryConfig && raw.summaryConfig.goal != null ? Number(raw.summaryConfig.goal) : null);
               return (g && g >= 1) ? Math.floor(g) : null;
@@ -2082,9 +2091,10 @@
       // 4. テーマカラー＆背景の厳密な分離
       // ==========================================
       function applyThemeAndBackground() {
-        var isCleanPage = (state.selectedOshiId === 'all' || ui.activeTab === 'settings');
+        var isSettings = (ui.activeTab === 'settings');
+        var isAll = (state.selectedOshiId === 'all');
         var active = getActiveOshi();
-        var color = isCleanPage
+        var color = (isAll || isSettings)
           ? (state.allProfile.themeColor || '#1e293b')
           : (active ? active.themeColor : '#1e293b');
         var rgb = hexToRgb(color);
@@ -2102,7 +2112,8 @@
         var bgLayer = document.getElementById('page-bg-layer');
         if (!bgLayer) return;
 
-        if (isCleanPage || !active || active.pageBgType === 'none') {
+        var bgTarget = isAll ? state.allProfile : active;
+        if (isSettings || !bgTarget || !bgTarget.pageBgType || bgTarget.pageBgType === 'none') {
           bgLayer.classList.add('hidden');
           bgLayer.innerHTML = '';
           bgLayer.style.background = '';
@@ -2111,16 +2122,18 @@
         }
 
         bgLayer.classList.remove('hidden');
-        if (active.pageBgType === 'image' && getImg(active.pageBgImgId)) {
-          var scrimAlpha = typeof active.pageBgOpacity === 'number' ? active.pageBgOpacity : 0.72;
+        if (bgTarget.pageBgType === 'image' && getImg(bgTarget.pageBgImgId)) {
+          var scrimAlpha = (typeof bgTarget.pageBgOpacity === 'number' && !isNaN(bgTarget.pageBgOpacity)) ? bgTarget.pageBgOpacity : 0.72;
           bgLayer.style.background = '';
-          bgLayer.style.backgroundImage = 'url("' + getImg(active.pageBgImgId) + '")';
-          bgLayer.innerHTML = '<div class="page-bg-scrim" style="background:rgba(248,250,252,' + scrimAlpha + ');"></div>';
-        } else if (active.pageBgType === 'color') {
+          bgLayer.style.backgroundImage = 'url("' + getImg(bgTarget.pageBgImgId) + '")';
+          bgLayer.innerHTML = scrimAlpha > 0
+            ? '<div class="page-bg-scrim" style="background:rgba(248,250,252,' + scrimAlpha + ');"></div>'
+            : '';
+        } else if (bgTarget.pageBgType === 'color') {
           bgLayer.innerHTML = '';
           bgLayer.style.backgroundImage = '';
-          bgLayer.style.background = active.pageBgColor || '#f8fafc';
-        } else if (active.pageBgType === 'gradient') {
+          bgLayer.style.background = bgTarget.pageBgColor || '#f8fafc';
+        } else if (bgTarget.pageBgType === 'gradient') {
           bgLayer.innerHTML = '';
           bgLayer.style.backgroundImage = '';
           bgLayer.style.background = 'linear-gradient(180deg, rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.16) 0%, #f8fafc 65%)';
@@ -2358,6 +2371,7 @@
         var ids = new Set();
         if (state.allProfile.avatarImgId) ids.add(state.allProfile.avatarImgId);
         if (state.allProfile.heroBgImgId) ids.add(state.allProfile.heroBgImgId);
+        if (state.allProfile.pageBgImgId) ids.add(state.allProfile.pageBgImgId);
         state.oshis.forEach(function (o) {
           if (o.avatarImgId) ids.add(o.avatarImgId);
           if (o.heroBgImgId) ids.add(o.heroBgImgId);
@@ -3045,7 +3059,7 @@
                 '</div>' +
               '</section>' +
 
-              '<div class="version-footer">Version 3.3（まとめ目標金額設定・カレンダー上下レイアウト・iPad最適化・全機能統合版）</div>' +
+              '<div class="version-footer">Version 3.4（背景画像の自動ぼかし撤廃・全機能統合版）</div>' +
             '</div>' +
           '</div>'
         );
@@ -3421,7 +3435,11 @@
           themeColor: ap.themeColor || '#1e293b',
           goalAmount: (ap.goalAmount && Number(ap.goalAmount) >= 1) ? String(Math.floor(Number(ap.goalAmount))) : '',
           avatarData: getImg(ap.avatarImgId),
-          heroBgData: getImg(ap.heroBgImgId)
+          heroBgData: getImg(ap.heroBgImgId),
+          pageBgType: ap.pageBgType || 'none',
+          pageBgColor: ap.pageBgColor || '#f8fafc',
+          pageBgOpacity: (typeof ap.pageBgOpacity === 'number' && !isNaN(ap.pageBgOpacity)) ? ap.pageBgOpacity : 0.72,
+          pageBgData: getImg(ap.pageBgImgId)
         };
 
         var root = document.getElementById('modal-root');
@@ -3450,9 +3468,26 @@
                 '</div>' +
                 '<div class="color-swatches">' + swatches + '<input type="color" id="ea-color-pick" value="' + esc(draft.themeColor) + '" style="width:32px;height:32px;border:none;background:none;" /></div>' +
               '</div>' +
-              '<div class="form-row-2" style="margin-bottom:14px;">' +
+              '<div class="form-row-2" style="margin-bottom:12px;">' +
                 '<div><label class="form-label">まとめアイコン</label><input type="file" id="ea-av-inp" accept="image/*" class="hidden" /><button type="button" class="btn-gray" id="ea-av-btn" style="width:100%;">📷 変更</button></div>' +
                 '<div><label class="form-label">ヒーロー背景画像</label><input type="file" id="ea-bg-inp" accept="image/*" class="hidden" /><button type="button" class="btn-gray" id="ea-bg-btn" style="width:100%;">🖼️ 変更</button></div>' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label class="form-label">まとめページの背面デザイン</label>' +
+                '<select class="form-input" id="ea-pbg-type">' +
+                  '<option value="none" ' + (draft.pageBgType === 'none' ? 'selected' : '') + '>標準（クリーンな白）</option>' +
+                  '<option value="gradient" ' + (draft.pageBgType === 'gradient' ? 'selected' : '') + '>テーマカラーの淡いグラデーション</option>' +
+                  '<option value="color" ' + (draft.pageBgType === 'color' ? 'selected' : '') + '>単色背景</option>' +
+                  '<option value="image" ' + (draft.pageBgType === 'image' ? 'selected' : '') + '>背景画像</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="form-row-2" style="margin-bottom:12px;">' +
+                '<div><label class="form-label">単色背景カラー</label><input type="color" id="ea-pbg-col" value="' + esc(draft.pageBgColor) + '" style="width:100%;height:36px;border-radius:10px;border:1px solid var(--border);" /></div>' +
+                '<div><label class="form-label">ページ背景画像</label><input type="file" id="ea-pbg-inp" accept="image/*" class="hidden" /><button type="button" class="btn-gray" id="ea-pbg-btn" style="width:100%;">🖼️ 選ぶ</button></div>' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label class="form-label">背景画像の白フィルター濃さ（見やすさ調整：0%でくっきり）</label>' +
+                '<input type="range" id="ea-pbg-op" min="0" max="0.9" step="0.05" value="' + esc(draft.pageBgOpacity) + '" style="width:100%;" />' +
               '</div>' +
               '<button type="button" class="btn-cta-full" id="ea-save">保存する</button>' +
             '</div>' +
@@ -3497,8 +3532,10 @@
 
         var avInp = document.getElementById('ea-av-inp');
         var bgInp = document.getElementById('ea-bg-inp');
+        var pbgInp = document.getElementById('ea-pbg-inp');
         document.getElementById('ea-av-btn').addEventListener('click', function () { avInp.click(); });
         document.getElementById('ea-bg-btn').addEventListener('click', function () { bgInp.click(); });
+        document.getElementById('ea-pbg-btn').addEventListener('click', function () { pbgInp.click(); });
 
         avInp.addEventListener('change', async function (e) {
           var f = e.target.files && e.target.files[0];
@@ -3508,6 +3545,14 @@
           var f = e.target.files && e.target.files[0];
           if (f) { draft.heroBgData = await compressImage(f, 800, 0.78); showToast('背景画像を選択しました', '🖼️'); }
         });
+        pbgInp.addEventListener('change', async function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (f) {
+            draft.pageBgData = await compressImage(f, 900, 0.78);
+            document.getElementById('ea-pbg-type').value = 'image';
+            showToast('ページ背景を選択しました', '🖼️');
+          }
+        });
 
         document.getElementById('ea-save').addEventListener('click', async function () {
           state.allProfile.name = document.getElementById('ea-name').value.trim() || 'まとめ';
@@ -3515,6 +3560,10 @@
           var rawGoal = document.getElementById('ea-goal').value.trim();
           var parsedGoal = rawGoal ? Math.floor(Number(rawGoal)) : null;
           state.allProfile.goalAmount = (parsedGoal && parsedGoal >= 1) ? parsedGoal : null;
+          state.allProfile.pageBgType = document.getElementById('ea-pbg-type').value;
+          state.allProfile.pageBgColor = document.getElementById('ea-pbg-col').value;
+          var parsedOp = Number(document.getElementById('ea-pbg-op').value);
+          state.allProfile.pageBgOpacity = isNaN(parsedOp) ? 0.72 : parsedOp;
           if (draft.avatarData) {
             state.allProfile.avatarImgId = 'all_avatar';
             await saveImageToDB('all_avatar', draft.avatarData);
@@ -3522,6 +3571,10 @@
           if (draft.heroBgData) {
             state.allProfile.heroBgImgId = 'all_herobg';
             await saveImageToDB('all_herobg', draft.heroBgData);
+          }
+          if (draft.pageBgData) {
+            state.allProfile.pageBgImgId = 'all_pagebg';
+            await saveImageToDB('all_pagebg', draft.pageBgData);
           }
           closeModal();
           saveState();
@@ -3576,7 +3629,7 @@
                     '<option value="none" ' + (draft.pageBgType === 'none' ? 'selected' : '') + '>標準（クリーンな白）</option>' +
                     '<option value="gradient" ' + (draft.pageBgType === 'gradient' ? 'selected' : '') + '>テーマカラーの淡いグラデーション</option>' +
                     '<option value="color" ' + (draft.pageBgType === 'color' ? 'selected' : '') + '>単色背景</option>' +
-                    '<option value="image" ' + (draft.pageBgType === 'image' ? 'selected' : '') + '>背景画像（自動ぼかし付き）</option>' +
+                    '<option value="image" ' + (draft.pageBgType === 'image' ? 'selected' : '') + '>背景画像</option>' +
                   '</select>' +
                 '</div>' +
                 '<div class="form-row-2" style="margin-bottom:12px;">' +
@@ -3584,8 +3637,8 @@
                   '<div><label class="form-label">ページ背景画像</label><input type="file" id="eo-pbg-inp" accept="image/*" class="hidden" /><button type="button" class="btn-gray" id="eo-pbg-btn" style="width:100%;">🖼️ 選ぶ</button></div>' +
                 '</div>' +
                 '<div class="form-group">' +
-                  '<label class="form-label">背景画像の白フィルター濃さ（見やすさ調整）</label>' +
-                  '<input type="range" id="eo-pbg-op" min="0.2" max="0.92" step="0.04" value="' + esc(draft.pageBgOpacity) + '" style="width:100%;" />' +
+                  '<label class="form-label">背景画像の白フィルター濃さ（見やすさ調整：0%でくっきり）</label>' +
+                  '<input type="range" id="eo-pbg-op" min="0" max="0.9" step="0.05" value="' + esc(draft.pageBgOpacity) + '" style="width:100%;" />' +
                 '</div>' +
                 '<button type="submit" class="btn-cta-full">保存する</button>' +
               '</form>' +
@@ -3645,7 +3698,8 @@
           o.birthdayDay = bd;
           o.pageBgType = document.getElementById('eo-pbg-type').value;
           o.pageBgColor = document.getElementById('eo-pbg-col').value;
-          o.pageBgOpacity = Number(document.getElementById('eo-pbg-op').value) || 0.72;
+          var parsedOshiOp = Number(document.getElementById('eo-pbg-op').value);
+          o.pageBgOpacity = isNaN(parsedOshiOp) ? 0.72 : parsedOshiOp;
 
           if (draft.avatarData) {
             o.avatarImgId = 'av_' + o.id;
