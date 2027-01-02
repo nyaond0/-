@@ -7,17 +7,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>私の推し活貯金箱 2027</title>
   <style>
+    /* =========================================
+       Design Tokens & Base Reset
+    ========================================= */
     :root {
       --theme: #1e293b;
       --theme-dark: #0f172a;
       --theme-soft: rgba(30, 41, 59, 0.10);
-      --theme-softer: rgba(30, 41, 59, 0.05);
-      --theme-border: rgba(30, 41, 59, 0.25);
+      --theme-border: rgba(30, 41, 59, 0.24);
       --on-theme: #ffffff;
       --theme-pill-border: transparent;
 
       --bg-outer: #e2e8f0;
-      --bg-default: #f8fafc;
+      --bg-page: #f8fafc;
       --bg-card: #ffffff;
       --bg-subtle: #f1f5f9;
       --text-main: #0f172a;
@@ -30,12 +32,6 @@
       --danger-border: rgba(225, 29, 72, 0.24);
       --emerald: #059669;
       --emerald-soft: #ecfdf5;
-      --sky: #0284c7;
-      --sky-soft: #f0f9ff;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --indigo: #4f46e5;
-      --indigo-soft: #eef2ff;
 
       --radius-xl: 24px;
       --radius-lg: 18px;
@@ -82,112 +78,33 @@
       display: none !important;
     }
 
-    /* Fixed App Background Layer */
-    .app-bg-layer {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background: var(--bg-default);
-      transition: background 0.3s ease;
-    }
-
-    .app-bg-img {
-      position: absolute;
-      inset: -14px;
-      width: calc(100% + 28px);
-      height: calc(100% + 28px);
-      object-fit: cover;
-      transition: opacity 0.3s ease, filter 0.3s ease, object-position 0.3s ease;
-    }
-
-    .app-bg-veil {
-      position: absolute;
-      inset: 0;
-      transition: background 0.3s ease;
-    }
-
-    /* App Shell */
+    /* =========================================
+       App Shell & Fixed Clean Background
+    ========================================= */
     .app-shell {
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
       margin: 0 auto;
       position: relative;
-      z-index: 1;
+      background: var(--bg-page);
       display: flex;
       flex-direction: column;
       box-shadow: 0 0 48px rgba(15, 23, 42, 0.08);
-      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* Card Glassmorphism Modes (Active only for Individual Oshi on Home/Cal/Stats) */
-    body.card-glass-soft .card,
-    body.card-glass-soft .rule-btn,
-    body.card-glass-soft .record-item,
-    body.card-glass-soft .summary-box,
-    body.card-glass-soft .empty-box {
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-color: rgba(255, 255, 255, 0.65);
-    }
-
-    body.card-glass-frosted .card,
-    body.card-glass-frosted .rule-btn,
-    body.card-glass-frosted .record-item,
-    body.card-glass-frosted .summary-box,
-    body.card-glass-frosted .empty-box {
-      background: rgba(255, 255, 255, 0.68);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-color: rgba(255, 255, 255, 0.50);
-    }
-
-    body.card-glass-soft .switcher-wrap,
-    body.card-glass-frosted .switcher-wrap {
-      background: rgba(255, 255, 255, 0.62);
-      border-bottom-color: rgba(255, 255, 255, 0.35);
-    }
-
-    body.card-glass-soft .bottom-nav,
-    body.card-glass-frosted .bottom-nav {
-      background: rgba(255, 255, 255, 0.82);
-      border-top-color: rgba(255, 255, 255, 0.45);
-    }
-
-    /* Dark Background Heading Contrast */
-    body.bg-is-dark .app-main > section:not(.card) .section-title,
-    body.bg-is-dark .app-main > section:not(.card) .link-btn {
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(15, 23, 42, 0.5);
-    }
-
-    body.bg-is-dark .switcher-wrap {
-      background: rgba(15, 23, 42, 0.32);
-      border-bottom-color: rgba(255, 255, 255, 0.14);
-    }
-
-    body.bg-is-dark .switcher-add {
-      color: rgba(255, 255, 255, 0.92);
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-
-    /* Top Sticky Oshi Switcher */
+    /* =========================================
+       Top Sticky Oshi Switcher
+    ========================================= */
     .switcher-wrap {
       position: sticky;
       top: 0;
       z-index: 35;
-      background: rgba(248, 250, 252, 0.90);
+      background: rgba(248, 250, 252, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
       padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
     }
 
@@ -268,7 +185,9 @@
       flex-shrink: 0;
     }
 
-    /* Main Content */
+    /* =========================================
+       Main Content & Cards
+    ========================================= */
     .app-main {
       flex: 1;
       padding: 14px 16px 24px;
@@ -277,86 +196,6 @@
       gap: 16px;
     }
 
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      z-index: 40;
-    }
-
-    .nav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 5px 2px;
-      border-radius: 12px;
-      color: var(--text-muted);
-      font-size: 10px;
-      font-weight: 700;
-      gap: 3px;
-      white-space: nowrap;
-    }
-
-    .nav-btn svg {
-      width: 21px;
-      height: 21px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .nav-btn.active {
-      color: var(--theme);
-    }
-
-    .nav-btn.active svg {
-      stroke-width: 2.3;
-    }
-
-    .nav-fab-slot {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .nav-fab {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--theme);
-      color: var(--on-theme);
-      border: 1px solid var(--theme-pill-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: -22px;
-      box-shadow: 0 8px 20px var(--theme-border), 0 0 0 4px var(--bg-default);
-    }
-
-    .nav-fab svg {
-      width: 24px;
-      height: 24px;
-      stroke: var(--on-theme);
-      stroke-width: 2.6;
-      stroke-linecap: round;
-    }
-
-    /* Cards & Section Headers */
     .card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
@@ -395,10 +234,12 @@
       color: var(--theme);
     }
 
-    /* 2-Layer Hero Card */
+    /* =========================================
+       Hero Card
+    ========================================= */
     .hero-card {
       border-radius: var(--radius-xl);
-      min-height: 220px;
+      min-height: 214px;
       padding: 16px 18px 18px;
       color: #ffffff;
       position: relative;
@@ -411,7 +252,7 @@
     }
 
     .hero-card.has-bg-img {
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     }
 
     .hero-bg-img {
@@ -464,10 +305,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(15, 23, 42, 0.30);
+      background: rgba(15, 23, 42, 0.34);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.20);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 4px 10px 4px 5px;
       border-radius: 999px;
       font-size: 11px;
@@ -514,7 +355,7 @@
 
     .hero-spacer {
       flex: 1;
-      min-height: 40px;
+      min-height: 36px;
     }
 
     .hero-bottom-block {
@@ -525,7 +366,7 @@
     .hero-goal-caption {
       font-size: 11px;
       font-weight: 600;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-bottom: 2px;
     }
 
@@ -561,7 +402,7 @@
       height: 100%;
       background: #ffffff;
       border-radius: 999px;
-      transition: width 0.4s ease;
+      transition: width 0.35s ease;
     }
 
     .hero-meta-row {
@@ -572,7 +413,9 @@
       opacity: 0.92;
     }
 
-    /* All Summary Oshi List */
+    /* =========================================
+       Summary Oshi List & Quick Rules
+    ========================================= */
     .oshi-mini-list {
       display: flex;
       flex-direction: column;
@@ -581,7 +424,7 @@
 
     .oshi-mini-card {
       width: 100%;
-      background: var(--bg-default);
+      background: var(--bg-page);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 10px 12px;
@@ -605,7 +448,56 @@
       border-radius: 999px;
     }
 
-    /* YouTube Feed Checker */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .rule-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .rule-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rule-emoji {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .rule-amt {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--theme);
+      background: var(--theme-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .rule-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================
+       YouTube Feed Section
+    ========================================= */
     .feed-badge-fast {
       display: inline-flex;
       align-items: center;
@@ -632,7 +524,7 @@
 
     .feed-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: var(--bg-subtle);
       padding: 3px;
       border-radius: 12px;
@@ -641,9 +533,9 @@
     }
 
     .feed-tab-btn {
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 9px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-sub);
       text-align: center;
@@ -665,7 +557,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      background: var(--bg-default);
+      background: var(--bg-page);
     }
 
     .video-thumb-wrap {
@@ -696,6 +588,18 @@
       border-radius: 999px;
     }
 
+    .video-type-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
     .video-body {
       padding: 10px 11px;
     }
@@ -720,78 +624,38 @@
       align-items: center;
     }
 
-    .video-actions {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .video-date a {
+      color: var(--theme);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .video-save-row {
+      display: flex;
       gap: 6px;
     }
 
     .video-act-btn {
-      padding: 7px 6px;
+      flex: 1;
+      padding: 8px 10px;
       border-radius: 10px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--theme);
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .video-act-btn:active {
-      background: var(--theme-soft);
-      border-color: var(--theme);
-    }
-
-    /* Quick Rules Grid */
-    .rules-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .rule-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 12px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .rule-btn-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .rule-emoji {
-      font-size: 19px;
-      line-height: 1;
-    }
-
-    .rule-amt {
       font-size: 11px;
       font-weight: 800;
       color: var(--theme);
-      background: var(--theme-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
+      text-align: center;
     }
 
-    .rule-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .video-act-btn.done {
+      background: var(--emerald-soft);
+      border-color: rgba(5, 150, 105, 0.25);
+      color: var(--emerald);
     }
 
-    /* Badges & Record List */
+    /* =========================================
+       Records & Badges
+    ========================================= */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -845,6 +709,7 @@
     .record-body {
       flex: 1;
       min-width: 0;
+      text-align: left;
     }
 
     .record-badges {
@@ -886,11 +751,6 @@
       white-space: nowrap;
     }
 
-    .record-actions {
-      display: flex;
-      gap: 4px;
-    }
-
     .icon-btn-sm {
       width: 28px;
       height: 28px;
@@ -908,7 +768,9 @@
       color: var(--danger);
     }
 
-    /* Calendar */
+    /* =========================================
+       Calendar
+    ========================================= */
     .cal-header {
       display: flex;
       align-items: center;
@@ -938,7 +800,7 @@
     .cal-month-title {
       font-size: 14px;
       font-weight: 800;
-      min-width: 88px;
+      min-width: 92px;
       text-align: center;
     }
 
@@ -1005,7 +867,7 @@
       align-items: center;
       position: relative;
       overflow: hidden;
-      background: var(--bg-default);
+      background: var(--bg-page);
     }
 
     .cal-cell.empty {
@@ -1032,7 +894,7 @@
     .cal-cell-shade {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.10) 45%, rgba(0, 0, 0, 0.72));
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.72));
     }
 
     .cal-cell-top {
@@ -1054,14 +916,6 @@
       line-height: 1;
     }
 
-    .cal-bday-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      display: inline-block;
-      border: 0.5px solid rgba(255, 255, 255, 0.8);
-    }
-
     .cal-cell-bot {
       width: 100%;
       text-align: center;
@@ -1072,26 +926,9 @@
       line-height: 1.1;
     }
 
-    .bday-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .bday-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    /* Stats */
+    /* =========================================
+       Stats
+    ========================================= */
     .summary-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1146,7 +983,90 @@
       margin-right: 4px;
     }
 
-    /* Buttons & Forms */
+    /* =========================================
+       Bottom Navigation
+    ========================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 2px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn.active {
+      color: var(--theme);
+    }
+
+    .nav-btn.active svg {
+      stroke-width: 2.3;
+    }
+
+    .nav-fab-slot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav-fab {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--theme);
+      color: var(--on-theme);
+      border: 1px solid var(--theme-pill-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -22px;
+      box-shadow: 0 8px 20px var(--theme-border), 0 0 0 4px var(--bg-page);
+    }
+
+    .nav-fab svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--on-theme);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+    }
+
+    /* =========================================
+       Buttons, Forms, Modals
+    ========================================= */
     .btn-primary-pill {
       background: var(--theme);
       color: var(--on-theme);
@@ -1198,17 +1118,6 @@
       box-shadow: 0 6px 16px var(--theme-border);
     }
 
-    .btn-danger-outline {
-      width: 100%;
-      border: 1px solid #fecdd3;
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 11px;
-      border-radius: 14px;
-    }
-
     .form-group {
       margin-bottom: 12px;
     }
@@ -1227,7 +1136,7 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       font-size: 13px;
-      background: var(--bg-default);
+      background: var(--bg-page);
       color: var(--text-main);
     }
 
@@ -1287,46 +1196,6 @@
       transform: scale(1.08);
     }
 
-    .bg-opt-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .bg-opt-pills-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .bg-opt-pills-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .bg-opt-btn {
-      padding: 7px 5px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-default);
-      color: var(--text-sub);
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .bg-opt-btn.active {
-      border-color: var(--theme);
-      background: var(--theme-soft);
-      color: var(--theme);
-    }
-
-    /* Previews inside Edit Modals */
     .all-theme-preview {
       display: flex;
       align-items: center;
@@ -1334,7 +1203,7 @@
       gap: 12px;
       padding: 12px 14px;
       border-radius: 14px;
-      background: var(--bg-default);
+      background: var(--bg-page);
       border: 1px solid var(--border);
       margin-bottom: 10px;
     }
@@ -1350,66 +1219,12 @@
       font-weight: 700;
     }
 
-    .app-bg-preview {
-      border-radius: 16px;
-      padding: 12px;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 10px;
-      border: 1px solid var(--border);
-      min-height: 106px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .app-bg-preview-img {
-      position: absolute;
-      inset: -8px;
-      width: calc(100% + 16px);
-      height: calc(100% + 16px);
-      object-fit: cover;
-      z-index: 0;
-    }
-
-    .app-bg-preview-veil {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    .app-bg-preview-content {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .app-bg-preview-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .app-bg-preview-card {
-      border-radius: 10px;
-      padding: 8px;
-      border: 1px solid rgba(226, 232, 240, 0.85);
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    /* Cloud Sync UI */
     .sync-status-box {
       font-size: 11px;
       font-weight: 700;
       padding: 10px 12px;
       border-radius: 12px;
-      background: var(--bg-default);
+      background: var(--bg-page);
       border: 1px solid var(--border);
       color: var(--text-sub);
       margin-bottom: 10px;
@@ -1454,7 +1269,6 @@
       display: none;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1550,6 +1364,14 @@
       color: var(--text-sub);
     }
 
+    .version-footer {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      padding: 6px 0 12px;
+      font-weight: 600;
+    }
+
     .toast {
       position: fixed;
       bottom: calc(92px + env(safe-area-inset-bottom, 0px));
@@ -1573,12 +1395,6 @@
   </style>
 </head>
 <body>
-  <!-- Fixed App Background Layer -->
-  <div class="app-bg-layer" id="app-bg-layer">
-    <img class="app-bg-img hidden" id="app-bg-img" alt="" />
-    <div class="app-bg-veil" id="app-bg-veil"></div>
-  </div>
-
   <div class="app-shell">
     <!-- Top Sticky Oshi Switcher -->
     <div class="switcher-wrap" id="switcher-wrap">
@@ -1614,6 +1430,7 @@
     </nav>
   </div>
 
+  <!-- Modal & Toast Containers -->
   <div id="modal-root"></div>
   <div id="toast-root"></div>
 
@@ -1622,7 +1439,7 @@
       'use strict';
 
       // ==========================================
-      // 1. 定数・安全なストレージラッパー（iframe/実機両対応）
+      // 1. 定数・安全なストレージ（localStorage & IndexedDB）
       // ==========================================
       const STATE_KEY = 'watashi_no_oshikatsu_chokinbako_v4';
       const SYNC_KEY = 'oshi_bank_github_sync_cfg_v1';
@@ -1630,8 +1447,8 @@
       const DB_STORE = 'images';
 
       const PRESET_COLORS = [
-        '#b91c1c', '#475569', '#7c3aed', '#d97706', '#0ea5e9',
-        '#ec4899', '#059669', '#2563eb', '#1e293b'
+        '#7c3aed', '#dc2626', '#334155', '#2563eb', '#f59e0b',
+        '#ec4899', '#059669', '#0ea5e9', '#1e293b'
       ];
 
       const ALL_THEME_PRESETS = [
@@ -1646,12 +1463,14 @@
         { hex: '#059669', label: 'エメラルド' }
       ];
 
-      const APP_BG_COLORS = [
-        '#f8fafc', '#fdf2f8', '#eff6ff', '#f5f3ff', '#ecfdf5',
-        '#fef3c7', '#e2e8f0', '#ddd6fe', '#fecdd3', '#1e293b', '#0f172a'
+      const DEFAULT_OSHI_RULES = [
+        { id: 'qr1', emoji: '✨', label: '毎日コツコツ', amount: 300 },
+        { id: 'qr2', emoji: '🔴', label: '配信リアタイ', amount: 500 },
+        { id: 'qr3', emoji: '🎬', label: '動画投稿', amount: 300 },
+        { id: 'qr4', emoji: '📱', label: 'Shorts', amount: 100 },
+        { id: 'qr5', emoji: '💖', label: '神回・尊い', amount: 1000 }
       ];
 
-      // インメモリキャッシュ（IndexedDB/localStorage不可環境でも確実に動作）
       const memKV = {};
       const memImages = {};
       let idbAvailable = true;
@@ -1734,8 +1553,7 @@
           const db = await openImageDB();
           await new Promise(function (res) {
             const tx = db.transaction(DB_STORE, 'readonly');
-            const store = tx.objectStore(DB_STORE);
-            const req = store.openCursor();
+            const req = tx.objectStore(DB_STORE).openCursor();
             req.onsuccess = function (e) {
               const cursor = e.target.result;
               if (cursor) {
@@ -1758,14 +1576,18 @@
       }
 
       // ==========================================
-      // 2. デフォルト状態・マイグレーション
+      // 2. 状態管理・デフォルトデータ
       // ==========================================
-      function getToday2027Str() {
-        const d = new Date();
-        const y = d.getFullYear() === 2027 ? 2027 : 2027;
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return y + '-' + m + '-' + day;
+      function cloneRules(rules) {
+        const src = Array.isArray(rules) && rules.length > 0 ? rules : DEFAULT_OSHI_RULES;
+        return src.map(function (r, i) {
+          return {
+            id: r.id || ('qr-' + Date.now() + '-' + i),
+            emoji: r.emoji || '✨',
+            label: r.label || '貯金',
+            amount: Math.max(1, Number(r.amount) || 100)
+          };
+        });
       }
 
       function createOshi(idx, overrides) {
@@ -1774,22 +1596,17 @@
           id: 'oshi-' + Date.now() + '-' + idx,
           name: '推し' + idx,
           youtubeChannelId: '',
+          youtubeKeyword: '',
           goalAmount: 365000,
           themeColor: c,
           avatarImgId: null,
           heroBgImgId: null,
           birthdayMonth: null,
           birthdayDay: null,
-          appBgType: 'default',
-          appBgColor: '#f5f3ff',
-          appBgGradient: true,
-          appBgImgId: null,
-          appBgPosition: 'center',
-          appBgBlur: 'none',
-          appBgVeil: 'white_light',
-          appCardGlass: 'solid',
-          appTextTone: 'auto'
-        }, overrides || {});
+          rules: cloneRules(DEFAULT_OSHI_RULES)
+        }, overrides || {}, {
+          rules: cloneRules(overrides && overrides.rules)
+        });
       }
 
       function getDefaultState() {
@@ -1801,20 +1618,13 @@
             heroBgImgId: null
           },
           oshis: [
-            createOshi(1, { id: 'oshi-lauren', name: 'ローレン・イロアス', youtubeChannelId: 'UCgmFrRcyH7d1zR9sIVQhFow', themeColor: '#b91c1c' }),
-            createOshi(2, { id: 'oshi-kuzuha', name: '葛葉', youtubeChannelId: 'UCSFCh5NL4qXrAy9u-u2lX3g', themeColor: '#475569' }),
-            createOshi(3, { id: 'oshi-sho', name: '星導ショウ', youtubeChannelId: 'UCgZ0pH7j6c9z-pkOG3PYw1Q', themeColor: '#7c3aed' }),
-            createOshi(4, { id: 'oshi-mondo', name: 'Mondo', youtubeChannelId: 'UCqc7_so3xdZJnSlfDjphwpg', themeColor: '#d97706' }),
-            createOshi(5, { id: 'oshi-vanilla', name: 'VanilLa', youtubeChannelId: 'UCWueV72q02od55xENhVrI8g', themeColor: '#0ea5e9' })
+            createOshi(1, { id: 'oshi-sho', name: '星導ショウ', youtubeChannelId: 'UCgZ0pH7j6c9z-pkOG3PYw1Q', themeColor: '#7c3aed' }),
+            createOshi(2, { id: 'oshi-lauren', name: 'ローレン・イロアス', youtubeChannelId: 'UCgmFrRcyH7d1zR9sIVQhFow', themeColor: '#dc2626' }),
+            createOshi(3, { id: 'oshi-kuzuha', name: '葛葉', youtubeChannelId: 'UCSFCh5NL4qXrAy9u-u2lX3g', themeColor: '#334155' }),
+            createOshi(4, { id: 'oshi-mondo', name: 'Mondo', youtubeChannelId: 'UCqc7_so3xdZJnSlfDjphwpg', themeColor: '#2563eb' }),
+            createOshi(5, { id: 'oshi-vanilla', name: 'VanilLa', youtubeChannelId: 'UCWueV72q02od55xENhVrI8g', themeColor: '#f59e0b' })
           ],
           selectedOshiId: 'all',
-          rules: [
-            { id: 'r1', emoji: '✨', label: '毎日コツコツ', amount: 300 },
-            { id: 'r2', emoji: '🔴', label: 'ライブ(個人)', amount: 100 },
-            { id: 'r3', emoji: '🤝', label: 'ライブ(コラボ)', amount: 100 },
-            { id: 'r4', emoji: '🎬', label: '通常動画', amount: 100 },
-            { id: 'r5', emoji: '📱', label: 'ショート動画', amount: 100 }
-          ],
           records: [],
           recordedVideoIds: [],
           localUpdatedAt: 0
@@ -1825,8 +1635,13 @@
         const def = getDefaultState();
         if (!raw || typeof raw !== 'object') return def;
         const ap = raw.allProfile || {};
+        const legacyRules = Array.isArray(raw.rules) && raw.rules.length > 0 ? raw.rules : DEFAULT_OSHI_RULES;
         const oshis = Array.isArray(raw.oshis) && raw.oshis.length > 0
-          ? raw.oshis.map(function (o, i) { return createOshi(i + 1, o); })
+          ? raw.oshis.map(function (o, i) {
+              return createOshi(i + 1, Object.assign({}, o, {
+                rules: Array.isArray(o.rules) && o.rules.length > 0 ? o.rules : legacyRules
+              }));
+            })
           : def.oshis;
         const validIds = new Set(oshis.map(function (o) { return o.id; }));
         const selId = (raw.selectedOshiId === 'all' || validIds.has(raw.selectedOshiId)) ? raw.selectedOshiId : 'all';
@@ -1840,7 +1655,6 @@
           },
           oshis: oshis,
           selectedOshiId: selId,
-          rules: Array.isArray(raw.rules) && raw.rules.length > 0 ? raw.rules : def.rules,
           records: Array.isArray(raw.records) ? raw.records : [],
           recordedVideoIds: Array.isArray(raw.recordedVideoIds) ? raw.recordedVideoIds : [],
           localUpdatedAt: Number(raw.localUpdatedAt) || 0
@@ -1875,33 +1689,30 @@
       let autoSyncTimer = null;
 
       function saveSyncConfig() {
-        try {
-          safeSetLocal(SYNC_KEY, JSON.stringify(syncCfg));
-        } catch (e) {}
+        try { safeSetLocal(SYNC_KEY, JSON.stringify(syncCfg)); } catch (e) {}
       }
 
       function saveState(opts) {
         if (!opts || !opts.skipTimestamp) {
           state.localUpdatedAt = Date.now();
         }
-        try {
-          safeSetLocal(STATE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        try { safeSetLocal(STATE_KEY, JSON.stringify(state)); } catch (e) {}
         if ((!opts || !opts.skipAutoSync) && syncCfg.autoSync && isSyncReady()) {
           if (autoSyncTimer) clearTimeout(autoSyncTimer);
           autoSyncTimer = setTimeout(function () {
             if (!ui.isSyncing) pushToGitHub(true);
-          }, 2500);
+          }, 3000);
         }
       }
 
       const ui = {
         activeTab: 'home',
-        calMonth: new Date().getMonth(), // 0-11 (2027年)
+        calMonth: new Date().getMonth(),
         calFilter: 'all',
-        feedTab: 'live',
+        feedTab: 'all',
         feedsData: null,
         feedsLoaded: false,
+        feedsError: '',
         isFetchingFeeds: false,
         showToken: false,
         isSyncing: false,
@@ -1919,6 +1730,11 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function getToday2027Str() {
+        const d = new Date();
+        return '2027-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
 
       function fmtYen(n) {
@@ -1958,11 +1774,6 @@
       function darkenHex(hex, f) {
         const rgb = hexToRgb(hex);
         return 'rgb(' + Math.round(rgb.r * f) + ',' + Math.round(rgb.g * f) + ',' + Math.round(rgb.b * f) + ')';
-      }
-
-      function mixWhite(hex, ratio) {
-        const rgb = hexToRgb(hex);
-        return 'rgb(' + Math.round(rgb.r * (1 - ratio) + 255 * ratio) + ',' + Math.round(rgb.g * (1 - ratio) + 255 * ratio) + ',' + Math.round(rgb.b * (1 - ratio) + 255 * ratio) + ')';
       }
 
       function getOshi(id) {
@@ -2021,7 +1832,7 @@
         };
       }
 
-      function compressImage(file, maxDim, quality) {
+      function compressImage(file, maxWidth, quality) {
         return new Promise(function (resolve, reject) {
           const reader = new FileReader();
           reader.onerror = reject;
@@ -2031,16 +1842,16 @@
             img.onload = function () {
               let w = img.width;
               let h = img.height;
-              const lim = maxDim || 720;
-              if (w > lim || h > lim) {
-                if (w >= h) { h = Math.round(h * (lim / w)); w = lim; }
-                else { w = Math.round(w * (lim / h)); h = lim; }
+              const lim = maxWidth || 800;
+              if (w > lim) {
+                h = Math.round(h * (lim / w));
+                w = lim;
               }
               const canvas = document.createElement('canvas');
               canvas.width = w;
               canvas.height = h;
               canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL('image/jpeg', quality || 0.78));
+              resolve(canvas.toDataURL('image/jpeg', quality || 0.75));
             };
             img.src = ev.target.result;
           };
@@ -2072,57 +1883,11 @@
       }
 
       // ==========================================
-      // 4. テーマカラー＆アプリ背面の厳密分離適用
+      // 4. テーマカラー適用（まとめページの完全独立）
       // ==========================================
-      function resolveAppBg(oshi) {
-        const type = (oshi && oshi.appBgType) || 'default';
-        const themeCol = (oshi && oshi.themeColor) || '#1e293b';
-        const col = (oshi && oshi.appBgColor) || '#f5f3ff';
-        const grad = !(oshi && oshi.appBgGradient === false);
-        const imgUrl = oshi && oshi.appBgImgId ? getImg(oshi.appBgImgId) : null;
-        const pos = (oshi && oshi.appBgPosition) || 'center';
-        const blur = (oshi && oshi.appBgBlur) || 'none';
-        const veil = (oshi && oshi.appBgVeil) || 'white_light';
-        const glass = (oshi && oshi.appCardGlass) || 'solid';
-        const tone = (oshi && oshi.appTextTone) || 'auto';
-
-        let bg = '#f8fafc';
-        let showImg = false;
-        let veilBg = 'transparent';
-        let autoDark = false;
-
-        if (type === 'theme') {
-          bg = 'linear-gradient(160deg, ' + mixWhite(themeCol, 0.84) + ' 0%, ' + mixWhite(themeCol, 0.94) + ' 55%, #ffffff 100%)';
-        } else if (type === 'color') {
-          bg = grad
-            ? 'linear-gradient(160deg, ' + col + ' 0%, ' + (isDarkColor(col) ? darkenHex(col, 0.72) : mixWhite(col, 0.55)) + ' 100%)'
-            : col;
-          autoDark = isDarkColor(col);
-        } else if (type === 'image' && imgUrl) {
-          showImg = true;
-          bg = '#0f172a';
-          if (veil === 'white_light') veilBg = 'rgba(255,255,255,0.38)';
-          else if (veil === 'white_medium') veilBg = 'rgba(255,255,255,0.68)';
-          else if (veil === 'dark') { veilBg = 'rgba(15,23,42,0.50)'; autoDark = true; }
-          else { veilBg = 'rgba(15,23,42,0.12)'; autoDark = true; }
-        }
-
-        const isDarkText = type === 'default' ? false : (tone === 'light' ? true : tone === 'dark' ? false : autoDark);
-        return {
-          bg: bg,
-          showImg: showImg,
-          imgUrl: imgUrl,
-          objPos: pos === 'top' ? 'center top' : pos === 'bottom' ? 'center bottom' : 'center center',
-          filter: blur === 'medium' ? 'blur(8px)' : blur === 'soft' ? 'blur(3px)' : 'none',
-          veilBg: veilBg,
-          isDarkText: isDarkText,
-          glass: type === 'default' ? 'solid' : glass
-        };
-      }
-
-      function applyThemeAndBg() {
-        const isAll = state.selectedOshiId === 'all';
-        const active = isAll ? null : getActiveOshi();
+      function applyTheme() {
+        const isAll = state.selectedOshiId === 'all' || ui.activeTab === 'settings';
+        const active = getActiveOshi();
         const color = isAll
           ? (state.allProfile.themeColor || '#1e293b')
           : (active ? active.themeColor : '#1e293b');
@@ -2134,42 +1899,18 @@
         root.style.setProperty('--theme', color);
         root.style.setProperty('--theme-dark', darkenHex(color, 0.76));
         root.style.setProperty('--theme-soft', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.10)');
-        root.style.setProperty('--theme-softer', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.05)');
         root.style.setProperty('--theme-border', 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.26)');
         root.style.setProperty('--on-theme', onTheme);
         root.style.setProperty('--theme-pill-border', pillBorder);
-
-        // まとめページと推し設定タブは常にデフォルト背景に完全固定
-        const useCustomBg = Boolean(active) && ui.activeTab !== 'settings';
-        const cfg = useCustomBg ? resolveAppBg(active) : resolveAppBg(null);
-
-        const layer = document.getElementById('app-bg-layer');
-        const imgEl = document.getElementById('app-bg-img');
-        const veilEl = document.getElementById('app-bg-veil');
-        if (layer && imgEl && veilEl) {
-          layer.style.background = cfg.bg;
-          if (cfg.showImg && cfg.imgUrl) {
-            if (imgEl.getAttribute('src') !== cfg.imgUrl) imgEl.src = cfg.imgUrl;
-            imgEl.classList.remove('hidden');
-            imgEl.style.objectPosition = cfg.objPos;
-            imgEl.style.filter = cfg.filter;
-          } else {
-            imgEl.classList.add('hidden');
-          }
-          veilEl.style.background = cfg.veilBg;
-        }
-
-        document.body.classList.toggle('bg-is-dark', cfg.isDarkText);
-        document.body.classList.toggle('card-glass-soft', cfg.glass === 'soft');
-        document.body.classList.toggle('card-glass-frosted', cfg.glass === 'frosted');
       }
 
       // ==========================================
-      // 5. YouTube feeds.json 高速読み込み
+      // 5. YouTube feeds.json 柔軟パーサー＆取得
       // ==========================================
       async function loadFeedsJson(showFeedback) {
         if (ui.isFetchingFeeds) return;
         ui.isFetchingFeeds = true;
+        ui.feedsError = '';
         render();
         try {
           const ctrl = new AbortController();
@@ -2178,33 +1919,96 @@
           clearTimeout(timer);
           if (res.ok) {
             const json = await res.json();
-            if (json && json.channels) {
-              ui.feedsData = json;
-              ui.feedsLoaded = true;
-              if (showFeedback) showToast('最新の配信情報を取得しました', '⚡');
-            }
-          } else if (showFeedback) {
-            showToast('feeds.jsonが見つかりませんでした', '📡');
+            ui.feedsData = json;
+            ui.feedsLoaded = true;
+            if (showFeedback) showToast('最新の配信・動画を取得しました', '⚡');
+          } else {
+            ui.feedsError = 'feeds.json がまだ配置されていません（ステータス: ' + res.status + '）';
+            if (showFeedback) showToast('feeds.jsonが見つかりませんでした', '📡');
           }
         } catch (e) {
-          if (showFeedback) showToast('feeds.jsonの読み込みに失敗しました', '⚠️');
+          ui.feedsError = 'feeds.json を取得できませんでした（GitHub Actionsの自動更新またはローカル配置をご確認ください）';
+          if (showFeedback) showToast('feeds.jsonの取得に失敗しました', '⚠️');
         } finally {
           ui.isFetchingFeeds = false;
           render();
         }
       }
 
+      function normalizeVideoItem(v, fallbackType) {
+        const vid = v.videoId || v.id || '';
+        const url = v.url || v.link || (vid ? 'https://www.youtube.com/watch?v=' + vid : '#');
+        const rawType = String(v.type || v.category || fallbackType || '').toLowerCase();
+        let kind = 'video';
+        if (rawType.indexOf('live') !== -1 || rawType.indexOf('stream') !== -1) kind = 'live';
+        else if (rawType.indexOf('short') !== -1 || String(url).indexOf('/shorts/') !== -1) kind = 'short';
+
+        return {
+          videoId: vid || url,
+          title: v.title || '無題の動画',
+          url: url,
+          thumbnail: v.thumbnail || v.thumb || (vid ? 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg' : ''),
+          published: v.published || v.publishedAt || v.date || '',
+          channelId: v.channelId || v.channel_id || '',
+          channelName: v.channelName || v.author || v.oshiName || '',
+          kind: kind
+        };
+      }
+
       function getOshiFeedItems(oshi, tab) {
-        if (!oshi || !oshi.youtubeChannelId || !ui.feedsData || !ui.feedsData.channels) return [];
-        const ch = ui.feedsData.channels[oshi.youtubeChannelId];
-        if (!ch) return [];
-        if (Array.isArray(ch[tab])) return ch[tab];
-        const items = Array.isArray(ch.items) ? ch.items : (Array.isArray(ch) ? ch : []);
-        return items.filter(function (it) {
-          const k = it.type || it.category || 'video';
-          if (tab === 'short') return k === 'short' || k === 'shorts';
-          return k === tab;
+        if (!oshi || !ui.feedsData) return [];
+        const data = ui.feedsData;
+        const results = [];
+        const seen = new Set();
+
+        function pushItem(raw, fallbackType) {
+          const item = normalizeVideoItem(raw, fallbackType);
+          if (seen.has(item.videoId)) return;
+          seen.add(item.videoId);
+          results.push(item);
+        }
+
+        // パターン1: { channels: { [channelId]: { live:[], video:[], short:[], items:[] } } }
+        if (data.channels && typeof data.channels === 'object') {
+          const ch = oshi.youtubeChannelId ? data.channels[oshi.youtubeChannelId] : null;
+          if (ch) {
+            if (Array.isArray(ch.live)) ch.live.forEach(function (v) { pushItem(v, 'live'); });
+            if (Array.isArray(ch.video)) ch.video.forEach(function (v) { pushItem(v, 'video'); });
+            if (Array.isArray(ch.short)) ch.short.forEach(function (v) { pushItem(v, 'short'); });
+            if (Array.isArray(ch.shorts)) ch.shorts.forEach(function (v) { pushItem(v, 'short'); });
+            if (Array.isArray(ch.items)) ch.items.forEach(function (v) { pushItem(v, ''); });
+            if (Array.isArray(ch)) ch.forEach(function (v) { pushItem(v, ''); });
+          }
+        }
+
+        // パターン2: 配列 / { items: [] } / { feeds: [] }
+        const flatList = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.items) ? data.items : (Array.isArray(data.feeds) ? data.feeds : []));
+
+        if (flatList.length > 0) {
+          const cid = String(oshi.youtubeChannelId || '').trim().toLowerCase();
+          const nameKey = String(oshi.name || '').trim().toLowerCase();
+          const extraKey = String(oshi.youtubeKeyword || '').trim().toLowerCase();
+
+          flatList.forEach(function (raw) {
+            const rCid = String(raw.channelId || raw.channel_id || '').toLowerCase();
+            const rAuthor = String(raw.channelName || raw.author || raw.oshiName || '').toLowerCase();
+            const rTitle = String(raw.title || '').toLowerCase();
+            const match =
+              (cid && rCid && rCid === cid) ||
+              (nameKey && (rAuthor.indexOf(nameKey) !== -1 || rTitle.indexOf(nameKey) !== -1)) ||
+              (extraKey && (rAuthor.indexOf(extraKey) !== -1 || rTitle.indexOf(extraKey) !== -1));
+            if (match) pushItem(raw, '');
+          });
+        }
+
+        results.sort(function (a, b) {
+          return String(b.published).localeCompare(String(a.published));
         });
+
+        if (tab === 'all') return results;
+        return results.filter(function (it) { return it.kind === tab; });
       }
 
       // ==========================================
@@ -2298,7 +2102,6 @@
         state.oshis.forEach(function (o) {
           if (o.avatarImgId) ids.add(o.avatarImgId);
           if (o.heroBgImgId) ids.add(o.heroBgImgId);
-          if (o.appBgImgId) ids.add(o.appBgImgId);
         });
         state.records.forEach(function (r) {
           if (r.photoImgId) ids.add(r.photoImgId);
@@ -2324,7 +2127,7 @@
           } else {
             const info = await res.json();
             if (info.private === false) {
-              setSyncStatus('warn', '⚠️ 注意：このリポジトリは「Public（公開）」です！必ずGitHub設定でPrivate（非公開）にしてください。');
+              setSyncStatus('warn', '⚠️ 注意：このリポジトリはPublicです！必ずPrivate（非公開）にしてください。');
             } else {
               setSyncStatus('ok', '✅ 接続成功！非公開リポジトリ（' + info.full_name + '）を確認しました。');
               showToast('接続テスト成功！', '✅');
@@ -2358,19 +2161,19 @@
           for (let i = 0; i < toUpload.length; i++) {
             const it = toUpload[i];
             if (!silent) setSyncStatus('idle', '☁️ 画像を差分同期中 (' + (i + 1) + '/' + toUpload.length + ')...');
-            await ghPutFile('images/' + it.id + '.txt', it.dataUrl, 'sync image ' + it.id);
+            await ghPutFile('images/' + it.id + '.json', JSON.stringify({ dataUrl: it.dataUrl }), 'sync image ' + it.id);
             syncCfg.syncedImageHashes[it.id] = it.hash;
             saveSyncConfig();
           }
 
-          if (!silent) setSyncStatus('idle', '☁️ data.json を保存中...');
+          if (!silent) setSyncStatus('idle', '☁️ 状態データを保存中...');
           const payload = {
-            version: 1,
+            version: 2,
             updatedAt: state.localUpdatedAt || Date.now(),
             imageHashes: imageHashes,
             state: state
           };
-          await ghPutFile('data.json', JSON.stringify(payload), 'sync data.json');
+          await ghPutFile('oshi-bank-state.json', JSON.stringify(payload), 'sync oshi-bank-state.json');
           syncCfg.lastSyncedAt = Date.now();
           saveSyncConfig();
           setSyncStatus('ok', '✅ クラウド保存完了（' + fmtTime(syncCfg.lastSyncedAt) + ' / 画像更新 ' + toUpload.length + '件）');
@@ -2388,9 +2191,12 @@
         ui.isSyncing = true;
         setSyncStatus('idle', '📥 クラウドのデータを確認中...');
         try {
-          const file = await ghGetFile('data.json');
+          let file = await ghGetFile('oshi-bank-state.json');
           if (!file || !file.content) {
-            setSyncStatus('warn', 'クラウドに data.json がまだありません。先にスマホから保存してください。');
+            file = await ghGetFile('data.json');
+          }
+          if (!file || !file.content) {
+            setSyncStatus('warn', 'クラウドに保存データがまだありません。先にスマホから保存してください。');
             return;
           }
           const remote = JSON.parse(file.content);
@@ -2404,9 +2210,17 @@
             if (!localData || hashStr(localData) !== remoteHashes[id]) {
               setSyncStatus('idle', '📥 画像を取得中 (' + (i + 1) + '/' + keys.length + ')...');
               try {
-                const imgFile = await ghGetFile('images/' + id + '.txt');
+                let imgFile = await ghGetFile('images/' + id + '.json');
+                let dataUrl = null;
                 if (imgFile && imgFile.content) {
-                  await saveImageToDB(id, imgFile.content);
+                  const parsedImg = JSON.parse(imgFile.content);
+                  dataUrl = parsedImg && parsedImg.dataUrl ? parsedImg.dataUrl : null;
+                } else {
+                  const legacyImg = await ghGetFile('images/' + id + '.txt');
+                  if (legacyImg && legacyImg.content) dataUrl = legacyImg.content;
+                }
+                if (dataUrl) {
+                  await saveImageToDB(id, dataUrl);
                   syncCfg.syncedImageHashes[id] = remoteHashes[id];
                   fetchedCount++;
                 }
@@ -2478,14 +2292,16 @@
         const themeCol = isAll ? state.allProfile.themeColor : active.themeColor;
         const avUrl = getImg(isAll ? state.allProfile.avatarImgId : active.avatarImgId);
         const bgUrl = getImg(isAll ? state.allProfile.heroBgImgId : active.heroBgImgId);
-        const bday = (!isAll && active.birthdayMonth && active.birthdayDay) ? (active.birthdayMonth + '/' + active.birthdayDay) : '';
+        const bday = (!isAll && active.birthdayMonth && active.birthdayDay)
+          ? (String(active.birthdayMonth).padStart(2, '0') + '/' + String(active.birthdayDay).padStart(2, '0'))
+          : '';
 
         const cardStyle = bgUrl
           ? 'background:#0f172a;'
           : 'background:linear-gradient(145deg, ' + esc(themeCol) + ' 0%, ' + darkenHex(themeCol, 0.72) + ' 100%);';
 
         const bgLayers = bgUrl
-          ? '<img class="hero-bg-img" src="' + bgUrl + '" alt="" /><div class="hero-bg-overlay" style="background:linear-gradient(to bottom, rgba(15,23,42,0.12) 0%, rgba(15,23,42,0.20) 45%, rgba(15,23,42,0.82) 100%);"></div>'
+          ? '<img class="hero-bg-img" src="' + bgUrl + '" alt="" /><div class="hero-bg-overlay" style="background:linear-gradient(to bottom, rgba(15,23,42,0.16) 0%, rgba(15,23,42,0.26) 45%, rgba(15,23,42,0.82) 100%);"></div>'
           : '<div class="hero-orb"></div>';
 
         return (
@@ -2524,20 +2340,17 @@
         return (
           '<div class="record-item">' +
             (photo ? '<button type="button" class="record-thumb" data-action="view-photo" data-id="' + esc(r.photoImgId) + '"><img src="' + photo + '" alt="" /></button>' : '') +
-            '<div class="record-body">' +
+            '<button type="button" class="record-body" data-action="view-record" data-id="' + esc(r.id) + '">' +
               '<div class="record-badges">' +
                 (state.selectedOshiId === 'all' ? '<span class="badge" style="background:' + esc(oshi.themeColor) + ';color:#fff;">' + esc(oshi.name) + '</span>' : '') +
                 '<span class="badge ' + (isSave ? 'badge-save' : 'badge-spend') + '">' + (isSave ? '貯金' : '出費') + '</span>' +
               '</div>' +
               '<div class="record-title">' + esc(r.title) + '</div>' +
               '<div class="record-meta">' + esc(r.date.replace(/-/g, '/')) + (r.memo ? ' ・ ' + esc(r.memo) : '') + '</div>' +
-            '</div>' +
+            '</button>' +
             '<div class="record-right">' +
               '<div class="record-amt" style="color:' + amtColor + ';">' + (isSave ? '+' : '-') + fmtYen(r.amount) + '</div>' +
-              '<div class="record-actions">' +
-                '<button type="button" class="icon-btn-sm" data-action="attach-rec-photo" data-id="' + esc(r.id) + '" title="写真添付">📷</button>' +
-                '<button type="button" class="icon-btn-sm del" data-action="del-rec" data-id="' + esc(r.id) + '" title="削除">🗑️</button>' +
-              '</div>' +
+              '<button type="button" class="icon-btn-sm del" data-action="del-rec" data-id="' + esc(r.id) + '" title="削除">🗑️</button>' +
             '</div>' +
           '</div>'
         );
@@ -2547,6 +2360,10 @@
         const isAll = state.selectedOshiId === 'all';
         const active = getActiveOshi();
         const heroHtml = renderHeroCard(stats);
+        const recent = getScopedRecords().slice(0, 5);
+        const recentHtml = recent.length
+          ? '<div class="record-list">' + recent.map(renderRecordItem).join('') + '</div>'
+          : '<div class="empty-box">まだ記録がありません。ワンタップ貯金か中央の「＋」から追加しましょう。</div>';
 
         if (isAll) {
           const cards = state.oshis.map(function (o) {
@@ -2571,45 +2388,19 @@
             '<section class="card">' +
               '<div class="section-header"><h3 class="section-title">推し別の達成状況</h3></div>' +
               '<div class="oshi-mini-list">' + cards + '</div>' +
+            '</section>' +
+            '<section>' +
+              '<div class="section-header">' +
+                '<h3 class="section-title">最近の記録</h3>' +
+                '<button type="button" class="link-btn accent" data-action="switch-tab" data-id="stats">すべて見る ›</button>' +
+              '</div>' +
+              recentHtml +
             '</section>';
         }
 
-        // 個別推し：1. YouTubeチェッカー
-        const feedItems = getOshiFeedItems(active, ui.feedTab).slice(0, 6);
-        const recSet = new Set(state.recordedVideoIds || []);
-        const badgeHtml = ui.feedsLoaded && ui.feedsData && ui.feedsData.updatedAt
-          ? '<span class="feed-badge-fast">⚡ 自動更新: ' + esc(fmtTime(ui.feedsData.updatedAt)) + '</span>'
-          : '<span class="feed-badge-idle">📡 未取得</span>';
-
-        const videoCardsHtml = feedItems.length > 0
-          ? '<div class="video-list">' + feedItems.map(function (v) {
-              const vid = v.videoId || v.id || '';
-              const isDone = recSet.has(vid);
-              const thumb = v.thumbnail || v.thumb || ('https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg');
-              const pub = String(v.published || '').slice(0, 10);
-              return (
-                '<div class="video-card">' +
-                  '<a class="video-thumb-wrap" href="' + esc(v.url || v.link || ('https://www.youtube.com/watch?v=' + vid)) + '" target="_blank" rel="noopener noreferrer">' +
-                    '<img src="' + esc(thumb) + '" alt="" loading="lazy" />' +
-                    (isDone ? '<span class="video-done-badge">✓ 記録済み</span>' : '') +
-                  '</a>' +
-                  '<div class="video-body">' +
-                    '<div class="video-title">' + esc(v.title || '無題') + '</div>' +
-                    '<div class="video-date"><span>' + esc(pub) + '</span><span>YouTube ↗</span></div>' +
-                    '<div class="video-actions">' +
-                      '<button type="button" class="video-act-btn" data-action="save-video" data-vid="' + esc(vid) + '" data-kind="ライブ(個人)" data-amt="100" data-title="' + esc(v.title || '') + '" data-date="' + esc(pub) + '">ライブ(個人)+¥100</button>' +
-                      '<button type="button" class="video-act-btn" data-action="save-video" data-vid="' + esc(vid) + '" data-kind="ライブ(コラボ)" data-amt="100" data-title="' + esc(v.title || '') + '" data-date="' + esc(pub) + '">ライブ(コラボ)+¥100</button>' +
-                      '<button type="button" class="video-act-btn" data-action="save-video" data-vid="' + esc(vid) + '" data-kind="通常動画" data-amt="100" data-title="' + esc(v.title || '') + '" data-date="' + esc(pub) + '">動画+¥100</button>' +
-                      '<button type="button" class="video-act-btn" data-action="save-video" data-vid="' + esc(vid) + '" data-kind="ショート動画" data-amt="100" data-title="' + esc(v.title || '') + '" data-date="' + esc(pub) + '">ショート+¥100</button>' +
-                    '</div>' +
-                  '</div>' +
-                '</div>'
-              );
-            }).join('') + '</div>'
-          : '<div class="empty-box" style="padding:14px;">この枠の動画はまだありません。「🔄 更新」を押して取得してください。</div>';
-
-        // 2. ワンタップ貯金
-        const rulesHtml = state.rules.map(function (r) {
+        // (A) ワンタップ貯金（推しごとにカスタマイズ可能）
+        const oshiRules = active.rules || DEFAULT_OSHI_RULES;
+        const rulesHtml = oshiRules.map(function (r) {
           return (
             '<button type="button" class="rule-btn" data-action="quick-rule" data-id="' + esc(r.id) + '">' +
               '<div class="rule-btn-top"><span class="rule-emoji">' + esc(r.emoji) + '</span><span class="rule-amt">+' + fmtYen(r.amount) + '</span></div>' +
@@ -2618,32 +2409,66 @@
           );
         }).join('');
 
-        // 3. 最近の記録
-        const recent = getScopedRecords().slice(0, 4);
-        const recentHtml = recent.length
-          ? '<div class="record-list">' + recent.map(renderRecordItem).join('') + '</div>'
-          : '<div class="empty-box">まだ記録がありません。ワンタップ貯金か中央の「＋」から追加しましょう。</div>';
+        // (B) YouTube最新配信・動画（feeds.json自動取得）
+        const feedItems = getOshiFeedItems(active, ui.feedTab).slice(0, 6);
+        const recSet = new Set(state.recordedVideoIds || []);
+        const badgeHtml = ui.feedsLoaded && ui.feedsData && ui.feedsData.updatedAt
+          ? '<span class="feed-badge-fast">⚡ 自動更新: ' + esc(fmtTime(ui.feedsData.updatedAt)) + '</span>'
+          : (ui.feedsLoaded ? '<span class="feed-badge-fast">⚡ feeds.json 取得済</span>' : '<span class="feed-badge-idle">📡 未取得</span>');
+
+        let videoCardsHtml = '';
+        if (feedItems.length > 0) {
+          videoCardsHtml = '<div class="video-list">' + feedItems.map(function (v) {
+            const isDone = recSet.has(v.videoId);
+            const pub = String(v.published || '').slice(0, 10);
+            const kindLabel = v.kind === 'live' ? '配信' : v.kind === 'short' ? 'Shorts' : '動画';
+            const defAmt = v.kind === 'live' ? 500 : v.kind === 'short' ? 100 : 300;
+            return (
+              '<div class="video-card">' +
+                '<a class="video-thumb-wrap" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' +
+                  (v.thumbnail ? '<img src="' + esc(v.thumbnail) + '" alt="" loading="lazy" />' : '') +
+                  (isDone ? '<span class="video-done-badge">貯金済✓</span>' : '') +
+                  '<span class="video-type-badge">' + kindLabel + '</span>' +
+                '</a>' +
+                '<div class="video-body">' +
+                  '<div class="video-title">' + esc(v.title) + '</div>' +
+                  '<div class="video-date"><span>' + esc(pub) + '</span><a href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a></div>' +
+                  '<div class="video-save-row">' +
+                    '<button type="button" class="video-act-btn ' + (isDone ? 'done' : '') + '" data-action="save-video" data-vid="' + esc(v.videoId) + '" data-kind="' + kindLabel + '" data-amt="' + defAmt + '" data-title="' + esc(v.title) + '" data-date="' + esc(pub) + '">' +
+                      (isDone ? '貯金済✓（もう一度＋' + fmtYen(defAmt) + '）' : '＋貯金（' + fmtYen(defAmt) + '）') +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('') + '</div>';
+        } else {
+          videoCardsHtml = '<div class="empty-box" style="padding:14px;">' +
+            esc(ui.feedsError || 'この枠の配信・動画はまだありません。「🔄 更新」を押すか、推し設定でYouTubeチャンネルIDを確認してください。') +
+          '</div>';
+        }
 
         return heroHtml +
+          '<section>' +
+            '<div class="section-header">' +
+              '<h3 class="section-title">⚡ ワンタップ貯金</h3>' +
+              '<button type="button" class="link-btn accent" data-action="open-rules-edit">ルール編集</button>' +
+            '</div>' +
+            '<div class="rules-grid">' + rulesHtml + '</div>' +
+          '</section>' +
           '<section class="card">' +
             '<div class="section-header">' +
-              '<h3 class="section-title">📺 YouTubeチェッカー</h3>' +
+              '<h3 class="section-title">📺 YouTube最新配信・動画</h3>' +
               '<button type="button" class="btn-gray" data-action="refresh-feeds" style="padding:5px 10px;">' + (ui.isFetchingFeeds ? '取得中...' : '🔄 更新') + '</button>' +
             '</div>' +
             '<div style="margin-bottom:10px;">' + badgeHtml + '</div>' +
             '<div class="feed-tabs">' +
-              '<button type="button" class="feed-tab-btn ' + (ui.feedTab === 'live' ? 'active' : '') + '" data-action="set-feed-tab" data-id="live">🔴 ライブ</button>' +
+              '<button type="button" class="feed-tab-btn ' + (ui.feedTab === 'all' ? 'active' : '') + '" data-action="set-feed-tab" data-id="all">すべて</button>' +
+              '<button type="button" class="feed-tab-btn ' + (ui.feedTab === 'live' ? 'active' : '') + '" data-action="set-feed-tab" data-id="live">🔴 配信</button>' +
               '<button type="button" class="feed-tab-btn ' + (ui.feedTab === 'video' ? 'active' : '') + '" data-action="set-feed-tab" data-id="video">🎬 動画</button>' +
-              '<button type="button" class="feed-tab-btn ' + (ui.feedTab === 'short' ? 'active' : '') + '" data-action="set-feed-tab" data-id="short">📱 ショート</button>' +
+              '<button type="button" class="feed-tab-btn ' + (ui.feedTab === 'short' ? 'active' : '') + '" data-action="set-feed-tab" data-id="short">📱 Shorts</button>' +
             '</div>' +
             videoCardsHtml +
-          '</section>' +
-          '<section>' +
-            '<div class="section-header">' +
-              '<h3 class="section-title">ワンタップ貯金</h3>' +
-              '<button type="button" class="link-btn" data-action="open-rules-edit">編集</button>' +
-            '</div>' +
-            '<div class="rules-grid">' + rulesHtml + '</div>' +
           '</section>' +
           '<section>' +
             '<div class="section-header">' +
@@ -2692,19 +2517,8 @@
           const bdays = isAll
             ? state.oshis.filter(function (o) { return o.birthdayMonth === mNum && o.birthdayDay === d; })
             : (getActiveOshi().birthdayMonth === mNum && getActiveOshi().birthdayDay === d ? [getActiveOshi()] : []);
-
           const hasPhoto = Boolean(info && info.photo);
-          let topRight = '';
-          if (bdays.length > 0) {
-            if (isAll) {
-              const dots = bdays.slice(0, 3).map(function (bo) {
-                return '<span class="cal-bday-dot" style="background:' + esc(bo.themeColor) + ';"></span>';
-              }).join('');
-              topRight = '<span class="cal-bday-mark">' + dots + '🎂</span>';
-            } else {
-              topRight = '<span class="cal-bday-mark">🎂</span>';
-            }
-          }
+          const topRight = bdays.length > 0 ? '<span class="cal-bday-mark">🎂</span>' : '';
 
           let bot = '';
           if (info) {
@@ -2717,9 +2531,8 @@
             }
           }
 
-          const bdayBorder = (!isAll && bdays.length > 0) ? 'border-color:var(--theme-border);' : '';
           cells +=
-            '<button type="button" class="cal-cell ' + (ds === todayStr ? 'today ' : '') + (hasPhoto ? 'has-photo' : '') + '" style="' + bdayBorder + '" data-action="cal-day" data-id="' + ds + '">' +
+            '<button type="button" class="cal-cell ' + (ds === todayStr ? 'today ' : '') + (hasPhoto ? 'has-photo' : '') + '" data-action="cal-day" data-id="' + ds + '">' +
               (hasPhoto ? '<img class="cal-cell-bg" src="' + info.photo + '" alt="" /><div class="cal-cell-shade"></div>' : '') +
               '<div class="cal-cell-top" style="color:' + (hasPhoto ? '#ffffff' : 'var(--text-main)') + ';"><span>' + d + '</span>' + topRight + '</div>' +
               '<div class="cal-cell-bot">' + bot + '</div>' +
@@ -2748,7 +2561,6 @@
 
       function renderStats(stats) {
         const scoped = getScopedRecords();
-        const isAll = state.selectedOshiId === 'all';
         const months = [];
         for (let m = 1; m <= 12; m++) {
           months.push({ key: '2027-' + String(m).padStart(2, '0'), label: m + '月', save: 0, spend: 0 });
@@ -2772,37 +2584,11 @@
           );
         }).join('');
 
-        let breakdownHtml = '';
-        if (isAll) {
-          const list = state.oshis.map(function (o) {
-            const sum = state.records.filter(function (r) { return r.oshiId === o.id && r.type === 'save'; }).reduce(function (a, b) { return a + (Number(b.amount) || 0); }, 0);
-            return { label: o.name, color: o.themeColor, sum: sum };
-          });
-          const total = list.reduce(function (a, b) { return a + b.sum; }, 0);
-          breakdownHtml =
-            '<section class="card">' +
-              '<div class="section-header"><h3 class="section-title">推し別 貯金内訳</h3></div>' +
-              '<div class="share-bar">' + list.map(function (it) { return total > 0 && it.sum > 0 ? '<div style="width:' + ((it.sum / total) * 100) + '%;background:' + esc(it.color) + ';"></div>' : ''; }).join('') + '</div>' +
-              '<div class="share-legend">' + list.map(function (it) { return '<span><span class="share-dot" style="background:' + esc(it.color) + ';"></span>' + esc(it.label) + ' ' + fmtYen(it.sum) + '</span>'; }).join('') + '</div>' +
-            '</section>';
-        } else {
-          const map = {};
-          scoped.filter(function (r) { return r.type === 'save'; }).forEach(function (r) {
-            const k = r.title || 'その他';
-            map[k] = (map[k] || 0) + (Number(r.amount) || 0);
-          });
-          const entries = Object.keys(map).map(function (k) { return { k: k, v: map[k] }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 6);
-          breakdownHtml =
-            '<section class="card">' +
-              '<div class="section-header"><h3 class="section-title">カテゴリ別 貯金内訳</h3></div>' +
-              (entries.length
-                ? entries.map(function (e) {
-                    const pct = stats.saved > 0 ? Math.round((e.v / stats.saved) * 100) : 0;
-                    return '<div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;"><span>' + esc(e.k) + '</span><span>' + fmtYen(e.v) + ' (' + pct + '%)</span></div><div class="oshi-mini-bar"><div class="oshi-mini-bar-fill" style="width:' + pct + '%;background:var(--theme);"></div></div></div>';
-                  }).join('')
-                : '<div style="font-size:12px;color:var(--text-muted);">まだ貯金データがありません。</div>') +
-            '</section>';
-        }
+        const oshiSummary = state.oshis.map(function (o) {
+          const recs = state.records.filter(function (r) { return r.oshiId === o.id; });
+          const st = calcStats(recs, o.goalAmount);
+          return '<div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;"><span>' + esc(o.name) + '</span><span>' + fmtYen(st.saved) + ' (' + st.progress + '%)</span></div><div class="oshi-mini-bar"><div class="oshi-mini-bar-fill" style="width:' + st.progress + '%;background:' + esc(o.themeColor) + ';"></div></div></div>';
+        }).join('');
 
         return (
           '<div class="summary-3">' +
@@ -2814,7 +2600,10 @@
             '<div class="section-header"><h3 class="section-title">2027年 月別推移</h3><span style="font-size:10px;color:var(--text-muted);font-weight:700;"><span style="color:var(--theme);">■</span> 貯金 <span style="color:var(--danger);">■</span> 出費</span></div>' +
             '<svg viewBox="0 0 320 142" style="width:100%;height:142px;display:block;">' + bars + '</svg>' +
           '</section>' +
-          breakdownHtml +
+          '<section class="card">' +
+            '<div class="section-header"><h3 class="section-title">推し別 達成率サマリー</h3></div>' +
+            oshiSummary +
+          '</section>' +
           '<section>' +
             '<div class="section-header"><h3 class="section-title">すべての記録（' + scoped.length + '件）</h3></div>' +
             (scoped.length ? '<div class="record-list">' + scoped.map(renderRecordItem).join('') + '</div>' : '<div class="empty-box">記録がありません。</div>') +
@@ -2848,7 +2637,7 @@
               '<div class="switcher-avatar" style="width:40px;height:40px;background:' + esc(ap.themeColor) + ';color:' + getOnThemeColor(ap.themeColor) + ';">' + (apAv ? '<img src="' + apAv + '" alt="" />' : esc(ap.name.charAt(0))) + '</div>' +
               '<div class="record-body">' +
                 '<div class="record-title">' + esc(ap.name) + '</div>' +
-                '<div class="record-meta">テーマカラー・アイコン・ヒーロー背景</div>' +
+                '<div class="record-meta">まとめ専用テーマカラー・アイコン・背景</div>' +
               '</div>' +
               '<button type="button" class="icon-btn-sm" data-action="edit-all" title="編集">✏️</button>' +
             '</div>' +
@@ -2875,7 +2664,7 @@
               '<div><label class="form-label">ブランチ</label><input type="text" class="form-input" id="sync-branch" value="' + esc(syncCfg.branch) + '" placeholder="main" autocomplete="off" /></div>' +
               '<div><label class="form-label">Personal Access Token</label><div class="token-wrap"><input type="' + (ui.showToken ? 'text' : 'password') + '" class="form-input" id="sync-token" value="' + esc(syncCfg.token) + '" placeholder="github_pat_..." autocomplete="off" /><button type="button" class="btn-gray" data-action="toggle-token" style="padding:0 10px;">' + (ui.showToken ? '🙈' : '👁️') + '</button></div></div>' +
             '</div>' +
-            '<label class="toggle-row"><div><div class="toggle-title">変更時に自動でクラウド保存</div><div class="toggle-sub">記録や設定を変えると数秒後に自動同期</div></div><input type="checkbox" id="sync-auto" ' + (syncCfg.autoSync ? 'checked' : '') + ' /></label>' +
+            '<label class="toggle-row"><div><div class="toggle-title">変更時に自動でクラウド保存</div><div class="toggle-sub">記録や設定を変えると3秒後に自動同期</div></div><input type="checkbox" id="sync-auto" ' + (syncCfg.autoSync ? 'checked' : '') + ' /></label>' +
             '<div style="display:grid;gap:8px;margin-top:10px;">' +
               '<button type="button" class="btn-gray" data-action="sync-test">🔌 接続テスト</button>' +
               '<div class="form-row-2">' +
@@ -2901,12 +2690,43 @@
               '<button type="button" class="btn-gray" data-action="import-json">📥 JSON読み込み</button>' +
               '<input type="file" id="inp-import-json" accept="application/json" class="hidden" />' +
             '</div>' +
-          '</section>'
+          '</section>' +
+
+          '<div class="version-footer">Version 2.6（写真位置修正・入力保持・全機能統合版）</div>'
         );
       }
 
+      function render() {
+        applyTheme();
+        renderSwitcher();
+
+        document.querySelectorAll('#bottom-nav .nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-id') === ui.activeTab);
+        });
+
+        const main = document.getElementById('app-main');
+        if (!main) return;
+
+        const isAll = state.selectedOshiId === 'all';
+        const goal = isAll
+          ? state.oshis.reduce(function (s, o) { return s + (Number(o.goalAmount) || 0); }, 0)
+          : getActiveOshi().goalAmount;
+        const stats = calcStats(getScopedRecords(), goal);
+
+        if (ui.activeTab === 'home') {
+          main.innerHTML = renderHome(stats);
+        } else if (ui.activeTab === 'calendar') {
+          main.innerHTML = renderCalendar();
+        } else if (ui.activeTab === 'stats') {
+          main.innerHTML = renderStats(stats);
+        } else if (ui.activeTab === 'settings') {
+          main.innerHTML = renderSettings();
+          bindSettingsEvents();
+        }
+      }
+
       // ==========================================
-      // 8. モーダル群（alert/confirm不使用）
+      // 8. モーダル群（alert / confirm 不使用）
       // ==========================================
       function closeModal() {
         const root = document.getElementById('modal-root');
@@ -2942,16 +2762,16 @@
           '</div>';
       }
 
+      // ★ 最優先要件：「記録を追加」モーダル（初回のみDOM構築・ピンポイント更新で入力消失を完全防止）
       function openAddRecordModal(presetDate) {
-        // 入力中の値をリアルタイムで保持する一時状態（再描画やタブ切替で消えないように保護）
         const draft = {
           type: 'save',
           oshiId: state.selectedOshiId === 'all' ? state.oshis[0].id : state.selectedOshiId,
+          photoData: null,
           amount: '500',
           date: presetDate || getToday2027Str(),
           title: '',
-          memo: '',
-          photoData: null
+          memo: ''
         };
 
         const root = document.getElementById('modal-root');
@@ -2961,7 +2781,7 @@
           return '<option value="' + esc(o.id) + '" ' + (o.id === draft.oshiId ? 'selected' : '') + '>' + esc(o.name) + '</option>';
         }).join('');
 
-        // モーダルDOMは初回のみ構築し、以降の操作では該当パーツだけをピンポイント更新する
+        // 項目順序：(1)貯金/出費 → (2)推し → (3)写真添付 → (4)金額＆日付 → (5)項目名 → (6)メモ → (7)保存ボタン
         root.innerHTML =
           '<div class="modal-backdrop" data-action="close-modal">' +
             '<div class="modal-sheet" data-stop="1">' +
@@ -2981,9 +2801,9 @@
                   '<div class="form-group"><label class="form-label">金額（円）</label><input type="number" class="form-input" id="ar-amt" min="1" value="' + esc(draft.amount) + '" required /></div>' +
                   '<div class="form-group"><label class="form-label">日付（2027年）</label><input type="date" class="form-input" id="ar-date" min="2027-01-01" max="2027-12-31" value="' + esc(draft.date) + '" required /></div>' +
                 '</div>' +
-                '<div class="form-group"><label class="form-label">項目名</label><input type="text" class="form-input" id="ar-title" value="' + esc(draft.title) + '" placeholder="例：毎日コツコツ / グッズ代" required /></div>' +
-                '<div class="form-group"><label class="form-label">メモ（任意）</label><input type="text" class="form-input" id="ar-memo" value="' + esc(draft.memo) + '" placeholder="ひとこと" /></div>' +
-                '<button type="submit" class="btn-cta-full" id="ar-submit-btn" style="background:var(--theme);color:var(--on-theme);">保存する</button>' +
+                '<div class="form-group"><label class="form-label">項目名</label><input type="text" class="form-input" id="ar-title" placeholder="例：毎日コツコツ / グッズ代" required /></div>' +
+                '<div class="form-group"><label class="form-label">メモ（任意）</label><input type="text" class="form-input" id="ar-memo" placeholder="ひとこと" /></div>' +
+                '<button type="submit" class="btn-cta-full" id="ar-submit-btn">保存する</button>' +
               '</form>' +
             '</div>' +
           '</div>';
@@ -2992,50 +2812,41 @@
         const pArea = document.getElementById('ar-photo-area');
         const submitBtn = document.getElementById('ar-submit-btn');
 
-        // 写真エリアのみをピンポイントで更新（他の入力欄には一切触れない）
-        function renderPhotoArea() {
+        // 写真エリアのみピンポイント更新（他の入力欄には一切触れない）
+        function updatePhotoArea() {
           if (!pArea) return;
           if (draft.photoData) {
             pArea.innerHTML =
-              '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg-default);border:1px solid var(--border);">' +
-                '<img src="' + draft.photoData + '" alt="添付写真プレビュー" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;" />' +
-                '<div style="flex:1;min-width:0;display:flex;gap:6px;">' +
-                  '<button type="button" class="btn-soft" id="ar-photo-change" style="flex:1;">📷 写真を変更</button>' +
-                  '<button type="button" class="btn-gray" id="ar-photo-del">削除</button>' +
+              '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg-page);border:1px solid var(--border);">' +
+                '<img src="' + draft.photoData + '" alt="添付写真" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;" />' +
+                '<div style="flex:1;display:flex;gap:6px;">' +
+                  '<button type="button" class="btn-soft" id="ar-photo-chg" style="flex:1;">📷 変更</button>' +
+                  '<button type="button" class="btn-gray" id="ar-photo-del">× 写真を外す</button>' +
                 '</div>' +
               '</div>';
-            const chgBtn = document.getElementById('ar-photo-change');
-            const delBtn = document.getElementById('ar-photo-del');
-            if (chgBtn && pInp) chgBtn.addEventListener('click', function () { pInp.click(); });
-            if (delBtn) {
-              delBtn.addEventListener('click', function () {
-                draft.photoData = null;
-                if (pInp) pInp.value = '';
-                renderPhotoArea();
-              });
-            }
+            document.getElementById('ar-photo-chg').addEventListener('click', function () { pInp.click(); });
+            document.getElementById('ar-photo-del').addEventListener('click', function () {
+              draft.photoData = null;
+              pInp.value = '';
+              updatePhotoArea();
+            });
           } else {
-            pArea.innerHTML = '<button type="button" class="btn-gray" id="ar-photo-btn" style="width:100%;">📷 写真を添付（自動圧縮）</button>';
-            const addBtn = document.getElementById('ar-photo-btn');
-            if (addBtn && pInp) addBtn.addEventListener('click', function () { pInp.click(); });
+            pArea.innerHTML = '<button type="button" class="btn-gray" id="ar-photo-add" style="width:100%;">📷 写真を選ぶ（自動圧縮）</button>';
+            document.getElementById('ar-photo-add').addEventListener('click', function () { pInp.click(); });
           }
         }
 
-        // 種別タブと保存ボタンの色のみをピンポイント更新
         function updateTypeUI() {
           root.querySelectorAll('[data-rt]').forEach(function (b) {
             b.classList.toggle('active', b.getAttribute('data-rt') === draft.type);
           });
-          if (submitBtn) {
-            submitBtn.style.background = draft.type === 'spend' ? 'var(--danger)' : 'var(--theme)';
-            submitBtn.style.color = draft.type === 'spend' ? '#ffffff' : 'var(--on-theme)';
-          }
+          submitBtn.style.background = draft.type === 'spend' ? 'var(--danger)' : 'var(--theme)';
+          submitBtn.style.color = draft.type === 'spend' ? '#ffffff' : 'var(--on-theme)';
         }
 
-        renderPhotoArea();
+        updatePhotoArea();
         updateTypeUI();
 
-        // 貯金／出費タブ切り替え
         root.querySelectorAll('[data-rt]').forEach(function (b) {
           b.addEventListener('click', function () {
             draft.type = b.getAttribute('data-rt');
@@ -3043,26 +2854,16 @@
           });
         });
 
-        // 各入力項目の変更をリアルタイムでdraftへ同期
-        document.getElementById('ar-oshi').addEventListener('change', function (e) { draft.oshiId = e.target.value; });
-        document.getElementById('ar-amt').addEventListener('input', function (e) { draft.amount = e.target.value; });
-        document.getElementById('ar-date').addEventListener('change', function (e) { draft.date = e.target.value; });
-        document.getElementById('ar-title').addEventListener('input', function (e) { draft.title = e.target.value; });
-        document.getElementById('ar-memo').addEventListener('input', function (e) { draft.memo = e.target.value; });
-
-        // 写真選択時の自動圧縮＆ピンポイント更新
-        if (pInp) {
-          pInp.addEventListener('change', async function (e) {
-            const f = e.target.files && e.target.files[0];
-            if (!f) return;
-            try {
-              draft.photoData = await compressImage(f, 720, 0.78);
-              renderPhotoArea();
-            } catch (err) {
-              showToast('写真の読み込みに失敗しました', '⚠️');
-            }
-          });
-        }
+        pInp.addEventListener('change', async function (e) {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          try {
+            draft.photoData = await compressImage(f, 800, 0.75);
+            updatePhotoArea();
+          } catch (err) {
+            showToast('写真の読み込みに失敗しました', '⚠️');
+          }
+        });
 
         document.getElementById('add-rec-form').addEventListener('submit', async function (e) {
           e.preventDefault();
@@ -3074,12 +2875,12 @@
           }
           state.records.unshift({
             id: id,
-            oshiId: draft.oshiId || document.getElementById('ar-oshi').value,
+            oshiId: document.getElementById('ar-oshi').value,
             type: draft.type,
-            amount: Math.max(1, Number(draft.amount) || 0),
-            date: draft.date || getToday2027Str(),
-            title: String(draft.title || '').trim() || (draft.type === 'save' ? '貯金' : '出費'),
-            memo: String(draft.memo || '').trim(),
+            amount: Math.max(1, Number(document.getElementById('ar-amt').value) || 0),
+            date: document.getElementById('ar-date').value || getToday2027Str(),
+            title: String(document.getElementById('ar-title').value || '').trim() || (draft.type === 'save' ? '貯金' : '出費'),
+            memo: String(document.getElementById('ar-memo').value || '').trim(),
             photoImgId: photoImgId,
             timestamp: Date.now()
           });
@@ -3090,6 +2891,310 @@
         });
       }
 
+      function openRecordDetailModal(recId) {
+        const r = state.records.find(function (x) { return x.id === recId; });
+        if (!r) return;
+        const oshi = getOshi(r.oshiId);
+        const photo = getImg(r.photoImgId);
+        const root = document.getElementById('modal-root');
+        root.innerHTML =
+          '<div class="modal-backdrop" data-action="close-modal">' +
+            '<div class="modal-sheet" data-stop="1">' +
+              '<div class="modal-header"><h3 class="modal-title">記録の詳細</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
+              (photo ? '<img src="' + photo + '" alt="" style="width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-bottom:12px;" />' : '') +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+                '<span class="badge" style="background:' + esc(oshi.themeColor) + ';color:#fff;">' + esc(oshi.name) + '</span>' +
+                '<span style="font-size:18px;font-weight:900;color:' + (r.type === 'save' ? oshi.themeColor : 'var(--danger)') + ';">' + (r.type === 'save' ? '+' : '-') + fmtYen(r.amount) + '</span>' +
+              '</div>' +
+              '<div style="font-size:14px;font-weight:800;margin-bottom:4px;">' + esc(r.title) + '</div>' +
+              '<div style="font-size:12px;color:var(--text-sub);margin-bottom:14px;">' + esc(r.date.replace(/-/g, '/')) + (r.memo ? ' ・ ' + esc(r.memo) : '') + '</div>' +
+              '<button type="button" class="btn-gray" data-action="del-rec" data-id="' + esc(r.id) + '" style="width:100%;color:var(--danger);background:var(--danger-soft);">🗑️ この記録を削除する</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function openDayDetailModal(dateStr) {
+        const recs = getScopedRecords().filter(function (r) { return r.date === dateStr; });
+        const parts = dateStr.split('-');
+        const mNum = Number(parts[1]);
+        const dNum = Number(parts[2]);
+        const bdays = state.oshis.filter(function (o) { return o.birthdayMonth === mNum && o.birthdayDay === dNum; });
+        const root = document.getElementById('modal-root');
+
+        root.innerHTML =
+          '<div class="modal-backdrop" data-action="close-modal">' +
+            '<div class="modal-sheet" data-stop="1">' +
+              '<div class="modal-header"><h3 class="modal-title">' + esc(dateStr.replace(/-/g, '/')) + ' の記録</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
+              (bdays.length ? '<div style="margin-bottom:10px;font-size:12px;font-weight:700;color:var(--theme);">🎂 ' + bdays.map(function (o) { return esc(o.name); }).join('・') + ' のお誕生日</div>' : '') +
+              (recs.length ? '<div class="record-list" style="margin-bottom:14px;">' + recs.map(renderRecordItem).join('') + '</div>' : '<div class="empty-box" style="margin-bottom:14px;">この日の記録はまだありません。</div>') +
+              '<button type="button" class="btn-cta-full" data-action="add-for-day" data-id="' + esc(dateStr) + '">＋ この日に記録を追加</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function openRulesEditModal() {
+        const active = getActiveOshi();
+        if (!active) return;
+        let draftRules = cloneRules(active.rules);
+
+        function paint() {
+          const root = document.getElementById('modal-root');
+          const rows = draftRules.map(function (r, idx) {
+            return (
+              '<div style="display:grid;grid-template-columns:46px 1fr 78px 30px;gap:6px;margin-bottom:8px;align-items:center;">' +
+                '<input type="text" class="form-input re-emoji" data-idx="' + idx + '" value="' + esc(r.emoji) + '" style="text-align:center;padding:8px 4px;" />' +
+                '<input type="text" class="form-input re-label" data-idx="' + idx + '" value="' + esc(r.label) + '" placeholder="項目名" />' +
+                '<input type="number" class="form-input re-amt" data-idx="' + idx + '" value="' + esc(r.amount) + '" min="1" />' +
+                '<button type="button" class="icon-btn-sm del re-del" data-idx="' + idx + '">✕</button>' +
+              '</div>'
+            );
+          }).join('');
+
+          root.innerHTML =
+            '<div class="modal-backdrop" data-action="close-modal">' +
+              '<div class="modal-sheet" data-stop="1">' +
+                '<div class="modal-header"><h3 class="modal-title">' + esc(active.name) + ' のワンタップ貯金</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
+                '<div>' + rows + '</div>' +
+                '<button type="button" class="btn-gray" id="re-add" style="width:100%;margin-bottom:12px;">＋ ボタンを追加</button>' +
+                '<button type="button" class="btn-cta-full" id="re-save">保存する</button>' +
+              '</div>' +
+            '</div>';
+
+          function syncInputs() {
+            root.querySelectorAll('.re-emoji').forEach(function (el) { draftRules[Number(el.dataset.idx)].emoji = el.value || '✨'; });
+            root.querySelectorAll('.re-label').forEach(function (el) { draftRules[Number(el.dataset.idx)].label = el.value || '貯金'; });
+            root.querySelectorAll('.re-amt').forEach(function (el) { draftRules[Number(el.dataset.idx)].amount = Math.max(1, Number(el.value) || 100); });
+          }
+
+          root.querySelectorAll('.re-del').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              syncInputs();
+              if (draftRules.length <= 1) return;
+              draftRules.splice(Number(btn.dataset.idx), 1);
+              paint();
+            });
+          });
+
+          document.getElementById('re-add').addEventListener('click', function () {
+            syncInputs();
+            draftRules.push({ id: 'qr-' + Date.now(), emoji: '⭐', label: '新しい項目', amount: 300 });
+            paint();
+          });
+
+          document.getElementById('re-save').addEventListener('click', function () {
+            syncInputs();
+            active.rules = cloneRules(draftRules);
+            closeModal();
+            saveState();
+            render();
+            showToast('ワンタップ貯金ルールを保存しました', '✨');
+          });
+        }
+        paint();
+      }
+
+      function openEditAllModal() {
+        const ap = state.allProfile;
+        const draft = {
+          name: ap.name || 'まとめ',
+          themeColor: ap.themeColor || '#1e293b',
+          avatarData: getImg(ap.avatarImgId),
+          heroBgData: getImg(ap.heroBgImgId)
+        };
+
+        const root = document.getElementById('modal-root');
+        const swatches = ALL_THEME_PRESETS.map(function (c) {
+          return '<button type="button" class="swatch-btn ' + (draft.themeColor === c.hex ? 'active' : '') + '" data-ac="' + c.hex + '" style="background:' + c.hex + ';color:' + getOnThemeColor(c.hex) + ';" title="' + c.label + '">' + (draft.themeColor === c.hex ? '✓' : '') + '</button>';
+        }).join('');
+
+        root.innerHTML =
+          '<div class="modal-backdrop" data-action="close-modal">' +
+            '<div class="modal-sheet" data-stop="1">' +
+              '<div class="modal-header"><h3 class="modal-title">全員まとめの表示設定</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
+              '<div class="form-group"><label class="form-label">表示名</label><input type="text" class="form-input" id="ea-name" value="' + esc(draft.name) + '" /></div>' +
+              '<div class="form-group">' +
+                '<label class="form-label">まとめ専用テーマカラー（上段タブ＆中央＋ボタン）</label>' +
+                '<div class="all-theme-preview">' +
+                  '<span id="ea-prev-pill" class="switcher-pill active" style="background:' + esc(draft.themeColor) + ';color:' + getOnThemeColor(draft.themeColor) + ';"><span>' + esc(draft.name) + '</span></span>' +
+                  '<span id="ea-prev-fab" class="all-theme-preview-fab" style="background:' + esc(draft.themeColor) + ';color:' + getOnThemeColor(draft.themeColor) + ';">＋</span>' +
+                '</div>' +
+                '<div class="color-swatches" id="ea-swatches">' + swatches + '<input type="color" id="ea-color-pick" value="' + esc(draft.themeColor) + '" style="width:32px;height:32px;border:none;background:none;" /></div>' +
+              '</div>' +
+              '<div class="form-row-2" style="margin-bottom:14px;">' +
+                '<div><label class="form-label">まとめアイコン</label><input type="file" id="ea-av-inp" accept="image/*" class="hidden" /><button type="button" class="btn-gray" id="ea-av-btn" style="width:100%;">📷 変更</button></div>' +
+                '<div><label class="form-label">ヒーロー背景画像</label><input type="file" id="ea-bg-inp" accept="image/*" class="hidden" /><button type="button" class="btn-gray" id="ea-bg-btn" style="width:100%;">🖼️ 変更</button></div>' +
+              '</div>' +
+              '<button type="button" class="btn-cta-full" id="ea-save">保存する</button>' +
+            '</div>' +
+          '</div>';
+
+        function updatePreview() {
+          const pill = document.getElementById('ea-prev-pill');
+          const fab = document.getElementById('ea-prev-fab');
+          const onC = getOnThemeColor(draft.themeColor);
+          if (pill) {
+            pill.style.background = draft.themeColor;
+            pill.style.color = onC;
+            pill.textContent = document.getElementById('ea-name').value || 'まとめ';
+          }
+          if (fab) {
+            fab.style.background = draft.themeColor;
+            fab.style.color = onC;
+          }
+          root.querySelectorAll('[data-ac]').forEach(function (b) {
+            const act = b.getAttribute('data-ac') === draft.themeColor;
+            b.classList.toggle('active', act);
+            b.textContent = act ? '✓' : '';
+          });
+        }
+
+        document.getElementById('ea-name').addEventListener('input', updatePreview);
+        root.querySelectorAll('[data-ac]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            draft.themeColor = b.getAttribute('data-ac');
+            document.getElementById('ea-color-pick').value = draft.themeColor;
+            updatePreview();
+          });
+        });
+        document.getElementById('ea-color-pick').addEventListener('input', function (e) {
+          draft.themeColor = e.target.value;
+          updatePreview();
+        });
+
+        const avInp = document.getElementById('ea-av-inp');
+        const bgInp = document.getElementById('ea-bg-inp');
+        document.getElementById('ea-av-btn').addEventListener('click', function () { avInp.click(); });
+        document.getElementById('ea-bg-btn').addEventListener('click', function () { bgInp.click(); });
+
+        avInp.addEventListener('change', async function (e) {
+          const f = e.target.files && e.target.files[0];
+          if (f) { draft.avatarData = await compressImage(f, 300, 0.8); showToast('アイコンを選択しました', '📷'); }
+        });
+        bgInp.addEventListener('change', async function (e) {
+          const f = e.target.files && e.target.files[0];
+          if (f) { draft.heroBgData = await compressImage(f, 800, 0.78); showToast('背景画像を選択しました', '🖼️'); }
+        });
+
+        document.getElementById('ea-save').addEventListener('click', async function () {
+          state.allProfile.name = document.getElementById('ea-name').value.trim() || 'まとめ';
+          state.allProfile.themeColor = draft.themeColor;
+          if (draft.avatarData) {
+            state.allProfile.avatarImgId = 'all_avatar';
+            await saveImageToDB('all_avatar', draft.avatarData);
+          }
+          if (draft.heroBgData) {
+            state.allProfile.heroBgImgId = 'all_herobg';
+            await saveImageToDB('all_herobg', draft.heroBgData);
+          }
+          closeModal();
+          saveState();
+          render();
+          showToast('まとめ設定を保存しました', '✨');
+        });
+      }
+
+      function openEditOshiModal(targetOshi) {
+        const isNew = !targetOshi;
+        const o = targetOshi || createOshi(state.oshis.length + 1, { name: '' });
+        const draft = {
+          themeColor: o.themeColor,
+          avatarData: getImg(o.avatarImgId),
+          heroBgData: getImg(o.heroBgImgId)
+        };
+        const bdayStr = (o.birthdayMonth && o.birthdayDay)
+          ? (String(o.birthdayMonth).padStart(2, '0') + '-' + String(o.birthdayDay).padStart(2, '0'))
+          : '';
+
+        const swatches = PRESET_COLORS.map(function (c) {
+          return '<button type="button" class="swatch-btn ' + (draft.themeColor === c ? 'active' : '') + '" data-oc="' + c + '" style="background:' + c + ';color:#fff;">' + (draft.themeColor === c ? '✓' : '') + '</button>';
+        }).join('');
+
+        const root = document.getElementById('modal-root');
+        root.innerHTML =
+          '<div class="modal-backdrop" data-action="close-modal">' +
+            '<div class="modal-sheet" data-stop="1">' +
+              '<div class="modal-header"><h3 class="modal-title">' + (isNew ? '推しを追加' : '推しを編集') + '</h3><button type="button" class="btn-close-circle" data-action="close-modal">✕</button></div>' +
+              '<form id="eo-form">' +
+                '<div class="form-group"><label class="form-label">推しの名前</label><input type="text" class="form-input" id="eo-name" value="' + esc(o.name) + '" required /></div>' +
+                '<div class="form-row-2">' +
+                  '<div class="form-group"><label class="form-label">年間目標金額（円）</label><input type="number" class="form-input" id="eo-goal" min="1000" value="' + esc(o.goalAmount) + '" required /></div>' +
+                  '<div class="form-group"><label class="form-label">誕生日（MM-DD）</label><input type="text" class="form-input" id="eo-bday" value="' + esc(bdayStr) + '" placeholder="例: 09-10" /></div>' +
+                '</div>' +
+                '<div class="form-group"><label class="form-label">YouTube チャンネルID（任意）</label><input type="text" class="form-input" id="eo-yt" value="' + esc(o.youtubeChannelId || '') + '" placeholder="UC..." /></div>' +
+                '<div class="form-group"><label class="form-label">テーマカラー</label><div class="color-swatches">' + swatches + '<input type="color" id="eo-pick" value="' + esc(draft.themeColor) + '" style="width:32px;height:32px;border:none;background:none;" /></div></div>' +
+                '<div class="form-row-2" style="margin-bottom:14px;">' +
+                  '<div><label class="form-label">アイコン画像</label><input type="file" id="eo-av-inp" accept="image/*" class="hidden" /><button type="button" class="btn-gray" id="eo-av-btn" style="width:100%;">📷 変更</button></div>' +
+                  '<div><label class="form-label">カード背景画像</label><input type="file" id="eo-bg-inp" accept="image/*" class="hidden" /><button type="button" class="btn-gray" id="eo-bg-btn" style="width:100%;">🖼️ 変更</button></div>' +
+                '</div>' +
+                '<button type="submit" class="btn-cta-full">保存する</button>' +
+              '</form>' +
+            '</div>' +
+          '</div>';
+
+        root.querySelectorAll('[data-oc]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            draft.themeColor = b.getAttribute('data-oc');
+            document.getElementById('eo-pick').value = draft.themeColor;
+            root.querySelectorAll('[data-oc]').forEach(function (x) {
+              const act = x.getAttribute('data-oc') === draft.themeColor;
+              x.classList.toggle('active', act);
+              x.textContent = act ? '✓' : '';
+            });
+          });
+        });
+        document.getElementById('eo-pick').addEventListener('input', function (e) { draft.themeColor = e.target.value; });
+
+        const avInp = document.getElementById('eo-av-inp');
+        const bgInp = document.getElementById('eo-bg-inp');
+        document.getElementById('eo-av-btn').addEventListener('click', function () { avInp.click(); });
+        document.getElementById('eo-bg-btn').addEventListener('click', function () { bgInp.click(); });
+
+        avInp.addEventListener('change', async function (e) {
+          const f = e.target.files && e.target.files[0];
+          if (f) { draft.avatarData = await compressImage(f, 300, 0.8); showToast('アイコンを選択しました', '📷'); }
+        });
+        bgInp.addEventListener('change', async function (e) {
+          const f = e.target.files && e.target.files[0];
+          if (f) { draft.heroBgData = await compressImage(f, 800, 0.78); showToast('背景画像を選択しました', '🖼️'); }
+        });
+
+        document.getElementById('eo-form').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const bRaw = document.getElementById('eo-bday').value.trim();
+          let bm = null, bd = null;
+          const m = bRaw.match(/^(\d{1,2})[-\/](\d{1,2})$/);
+          if (m) { bm = Number(m[1]); bd = Number(m[2]); }
+
+          o.name = document.getElementById('eo-name').value.trim() || '推し';
+          o.goalAmount = Math.max(1000, Number(document.getElementById('eo-goal').value) || 365000);
+          o.youtubeChannelId = document.getElementById('eo-yt').value.trim();
+          o.themeColor = draft.themeColor;
+          o.birthdayMonth = bm;
+          o.birthdayDay = bd;
+
+          if (draft.avatarData) {
+            o.avatarImgId = 'av_' + o.id;
+            await saveImageToDB(o.avatarImgId, draft.avatarData);
+          }
+          if (draft.heroBgData) {
+            o.heroBgImgId = 'bg_' + o.id;
+            await saveImageToDB(o.heroBgImgId, draft.heroBgData);
+          }
+
+          if (isNew) {
+            state.oshis.push(o);
+            state.selectedOshiId = o.id;
+          }
+          closeModal();
+          saveState();
+          render();
+          showToast(isNew ? '推しを追加しました' : '推し設定を保存しました', '✨');
+        });
+      }
+
+      // ==========================================
+      // 9. イベントバインディング
+      // ==========================================
       function readSyncInputs() {
         const o = document.getElementById('sync-owner');
         const r = document.getElementById('sync-repo');
@@ -3181,9 +3286,10 @@
         } else if (action === 'open-rules-edit') {
           openRulesEditModal();
         } else if (action === 'quick-rule') {
-          const rule = state.rules.find(function (r) { return r.id === id; });
           const active = getActiveOshi();
-          if (!rule || !active) return;
+          if (!active) return;
+          const rule = (active.rules || DEFAULT_OSHI_RULES).find(function (r) { return r.id === id; });
+          if (!rule) return;
           state.records.unshift({
             id: 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             oshiId: active.id,
@@ -3207,8 +3313,8 @@
           const active = getActiveOshi();
           if (!active) return;
           const vid = actEl.getAttribute('data-vid');
-          const kind = actEl.getAttribute('data-kind');
-          const amt = Number(actEl.getAttribute('data-amt')) || 100;
+          const kind = actEl.getAttribute('data-kind') || '動画';
+          const amt = Number(actEl.getAttribute('data-amt')) || 300;
           const title = actEl.getAttribute('data-title') || kind;
           const vDate = actEl.getAttribute('data-date');
           const date = (vDate && vDate.indexOf('2027-') === 0) ? vDate : getToday2027Str();
@@ -3230,6 +3336,8 @@
           saveState();
           render();
           showToast(kind + ' +' + fmtYen(amt) + ' を記録しました', '✨');
+        } else if (action === 'view-record') {
+          openRecordDetailModal(id);
         } else if (action === 'del-rec') {
           const rec = state.records.find(function (r) { return r.id === id; });
           if (!rec) return;
@@ -3239,26 +3347,6 @@
             render();
             showToast('削除しました', '🗑️');
           });
-        } else if (action === 'attach-rec-photo') {
-          const inp = document.createElement('input');
-          inp.type = 'file';
-          inp.accept = 'image/*';
-          inp.onchange = async function (ev) {
-            const f = ev.target.files && ev.target.files[0];
-            if (!f) return;
-            try {
-              const dataUrl = await compressImage(f, 720, 0.78);
-              const imgId = 'img_' + id;
-              await saveImageToDB(imgId, dataUrl);
-              state.records = state.records.map(function (r) {
-                return r.id === id ? Object.assign({}, r, { photoImgId: imgId }) : r;
-              });
-              saveState();
-              render();
-              showToast('写真を添付しました', '📷');
-            } catch (err) {}
-          };
-          inp.click();
         } else if (action === 'view-photo') {
           openPhotoModal(id);
         } else if (action === 'cal-prev') {
@@ -3343,10 +3431,7 @@
           }
         } catch (e) {}
 
-        // 起動直後に即座にUI描画（真っ白防止）
         render();
-
-        // 画像とfeeds.jsonを非同期で読み込み反映
         await loadAllImagesFromDB();
         render();
         loadFeedsJson(false);
