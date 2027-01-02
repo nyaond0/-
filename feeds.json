@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:28:13.965199+00:00",
+  "updatedAt": "2027-01-02T11:27:00.130329+00:00",
   "channels": {
     "UCgmFrRcyH7d1zR9sIVQhFow": {
       "live": [
@@ -1518,6 +1518,15 @@
     "UCgZ0pH7j6c9z-pkOG3PYw1Q": {
       "live": [
         {
+          "id": "28X8rGpCzi0",
+          "videoId": "28X8rGpCzi0",
+          "title": "【深夜徘徊】今年はホラゲーをやります【星導ショウ/にじさんじ】",
+          "published": "2027-01-02T11:05:38+00:00",
+          "url": "https://www.youtube.com/watch?v=28X8rGpCzi0",
+          "thumbnail": "https://i.ytimg.com/vi/28X8rGpCzi0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
           "id": "9-pc0ev0Ysk",
           "videoId": "9-pc0ev0Ysk",
           "title": "【Trees Hate You】木にいじめられます【星導ショウ/にじさんじ】",
@@ -1641,15 +1650,6 @@
           "published": "2026-12-06T12:35:12+00:00",
           "url": "https://www.youtube.com/watch?v=ZHEQu87G_Gg",
           "thumbnail": "https://i.ytimg.com/vi/ZHEQu87G_Gg/hqdefault.jpg",
-          "type": "live"
-        },
-        {
-          "id": "sdi2hvbptZQ",
-          "videoId": "sdi2hvbptZQ",
-          "title": "【#にじクアドラ】TEAM KANAE 本番ヤスオいきます【星導ショウ/にじさんじ】",
-          "published": "2026-12-05T12:26:57+00:00",
-          "url": "https://www.youtube.com/watch?v=sdi2hvbptZQ",
-          "thumbnail": "https://i.ytimg.com/vi/sdi2hvbptZQ/hqdefault.jpg",
           "type": "live"
         }
       ],
@@ -1929,6 +1929,15 @@
       ],
       "items": [
         {
+          "id": "28X8rGpCzi0",
+          "videoId": "28X8rGpCzi0",
+          "title": "【深夜徘徊】今年はホラゲーをやります【星導ショウ/にじさんじ】",
+          "published": "2027-01-02T11:05:38+00:00",
+          "url": "https://www.youtube.com/watch?v=28X8rGpCzi0",
+          "thumbnail": "https://i.ytimg.com/vi/28X8rGpCzi0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
           "id": "9-pc0ev0Ysk",
           "videoId": "9-pc0ev0Ysk",
           "title": "【Trees Hate You】木にいじめられます【星導ショウ/にじさんじ】",
@@ -2062,15 +2071,6 @@
           "url": "https://www.youtube.com/watch?v=KqU_w7pb8g8",
           "thumbnail": "https://i.ytimg.com/vi/KqU_w7pb8g8/hqdefault.jpg",
           "type": "video"
-        },
-        {
-          "id": "sdi2hvbptZQ",
-          "videoId": "sdi2hvbptZQ",
-          "title": "【#にじクアドラ】TEAM KANAE 本番ヤスオいきます【星導ショウ/にじさんじ】",
-          "published": "2026-12-05T12:26:57+00:00",
-          "url": "https://www.youtube.com/watch?v=sdi2hvbptZQ",
-          "thumbnail": "https://i.ytimg.com/vi/sdi2hvbptZQ/hqdefault.jpg",
-          "type": "live"
         },
         {
           "id": "1Tskyg1CJ18",
