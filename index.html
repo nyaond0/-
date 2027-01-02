@@ -2354,8 +2354,8 @@
 
       function applyAppBackground() {
         const active = getActiveOshi();
-        const profile = active || state.allProfile;
-        const cfg = resolveAppBgConfig(profile);
+        const useCustomBg = Boolean(active) && ui.activeTab !== 'settings';
+        const cfg = useCustomBg ? resolveAppBgConfig(active) : resolveAppBgConfig(null);
 
         const layer = document.getElementById('app-bg-layer');
         const imgEl = document.getElementById('app-bg-img');
@@ -4025,7 +4025,6 @@
                     '<label class="swatch-btn" style="border:1.5px dashed #9ca3af;color:#4b5563;position:relative;overflow:hidden;">＋<input type="color" id="ae-custom-col" value="' + escapeHtml(draft.themeColor) + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;" /></label>' +
                   '</div></div>' +
                   renderHeroBgEditorSection(draft, 'ae') +
-                  renderAppBgEditorSection(draft, 'ae') +
                   '<button type="submit" class="btn-cta-full" style="background:' + escapeHtml(draft.themeColor) + ';">保存する</button>' +
                 '</form>' +
               '</div>' +
@@ -4048,7 +4047,6 @@
 
           document.getElementById('ae-custom-col').addEventListener('change', function (e) { syncFields(); draft.themeColor = e.target.value; draw(); });
           bindHeroBgEditorEvents(root, draft, 'ae', syncFields, draw);
-          bindAppBgEditorEvents(root, draft, 'ae', syncFields, draw);
 
           document.getElementById('ae-form').addEventListener('submit', function (e) {
             e.preventDefault();
