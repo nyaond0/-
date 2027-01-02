@@ -1,35 +1,3456 @@
 {
-  "updatedAt": "2027-01-02T07:46:16.190454+00:00",
+  "updatedAt": "2027-01-02T08:37:38.873440+00:00",
   "channels": {
     "UCgmFrRcyH7d1zR9sIVQhFow": {
-      "live": [],
-      "video": [],
-      "short": [],
-      "items": []
+      "live": [
+        {
+          "id": "dINXhubgP_U",
+          "videoId": "dINXhubgP_U",
+          "title": "２０２６ありがとうございました奴",
+          "published": "2026-12-31T13:40:27+00:00",
+          "url": "https://www.youtube.com/watch?v=dINXhubgP_U",
+          "thumbnail": "https://i.ytimg.com/vi/dINXhubgP_U/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "d_7bWuV9i7Q",
+          "videoId": "d_7bWuV9i7Q",
+          "title": "【VCR STORY】最終日 ありがとうVCRSTORY【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-30T18:08:27+00:00",
+          "url": "https://www.youtube.com/watch?v=d_7bWuV9i7Q",
+          "thumbnail": "https://i.ytimg.com/vi/d_7bWuV9i7Q/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "10eMuLF4jkk",
+          "videoId": "10eMuLF4jkk",
+          "title": "【VCR STORY】VCRSTORYお前もう・・・体が・・・【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-29T18:42:29+00:00",
+          "url": "https://www.youtube.com/watch?v=10eMuLF4jkk",
+          "thumbnail": "https://i.ytimg.com/vi/10eMuLF4jkk/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "yEuHzoQEX2Y",
+          "videoId": "yEuHzoQEX2Y",
+          "title": "【VCR STORY】大型中型全制覇するど【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-28T18:20:05+00:00",
+          "url": "https://www.youtube.com/watch?v=yEuHzoQEX2Y",
+          "thumbnail": "https://i.ytimg.com/vi/yEuHzoQEX2Y/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "RW8B-z_QrNI",
+          "videoId": "RW8B-z_QrNI",
+          "title": "【VCR STORY】月見で一杯花見で一杯【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-27T19:11:23+00:00",
+          "url": "https://www.youtube.com/watch?v=RW8B-z_QrNI",
+          "thumbnail": "https://i.ytimg.com/vi/RW8B-z_QrNI/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "2G7nxY2wNj8",
+          "videoId": "2G7nxY2wNj8",
+          "title": "【VCR STORY】大型リベンジ feat.デスライド君【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-26T18:27:52+00:00",
+          "url": "https://www.youtube.com/watch?v=2G7nxY2wNj8",
+          "thumbnail": "https://i.ytimg.com/vi/2G7nxY2wNj8/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "DdFAnRoQ6fE",
+          "videoId": "DdFAnRoQ6fE",
+          "title": "【VCR STORY】全ての大型を成功させる方法３選【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-25T18:29:24+00:00",
+          "url": "https://www.youtube.com/watch?v=DdFAnRoQ6fE",
+          "thumbnail": "https://i.ytimg.com/vi/DdFAnRoQ6fE/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "ZoraXPIHtLQ",
+          "videoId": "ZoraXPIHtLQ",
+          "title": "【VCR STORY】メリーーーーークリスマス！！！【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-24T18:31:36+00:00",
+          "url": "https://www.youtube.com/watch?v=ZoraXPIHtLQ",
+          "thumbnail": "https://i.ytimg.com/vi/ZoraXPIHtLQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "62xEzfBakfY",
+          "videoId": "62xEzfBakfY",
+          "title": "【 #白銀の城 】美しい街で起きる事件を追う【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-24T12:48:19+00:00",
+          "url": "https://www.youtube.com/watch?v=62xEzfBakfY",
+          "thumbnail": "https://i.ytimg.com/vi/62xEzfBakfY/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "6EjHU3tA-Po",
+          "videoId": "6EjHU3tA-Po",
+          "title": "【VCR STORY】パシもサーバールームも来たらしい【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-23T18:33:51+00:00",
+          "url": "https://www.youtube.com/watch?v=6EjHU3tA-Po",
+          "thumbnail": "https://i.ytimg.com/vi/6EjHU3tA-Po/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "UQlCoxBEom0",
+          "videoId": "UQlCoxBEom0",
+          "title": "【VCR STORY】Paulownia Crane レツゲリ【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-20T18:24:16+00:00",
+          "url": "https://www.youtube.com/watch?v=UQlCoxBEom0",
+          "thumbnail": "https://i.ytimg.com/vi/UQlCoxBEom0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "EspBG5pSoXs",
+          "videoId": "EspBG5pSoXs",
+          "title": "【VCR STORY】ロスサントスの街をイグナスでビュ～～ン【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-19T18:27:15+00:00",
+          "url": "https://www.youtube.com/watch?v=EspBG5pSoXs",
+          "thumbnail": "https://i.ytimg.com/vi/EspBG5pSoXs/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "0k4h3ZmN5Yo",
+          "videoId": "0k4h3ZmN5Yo",
+          "title": "【VCR STORY】俺、車を買う【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-18T18:44:06+00:00",
+          "url": "https://www.youtube.com/watch?v=0k4h3ZmN5Yo",
+          "thumbnail": "https://i.ytimg.com/vi/0k4h3ZmN5Yo/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "3AH2LgOxpkQ",
+          "videoId": "3AH2LgOxpkQ",
+          "title": "【VCR STORY】おはようございますギャング２日目【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-17T18:31:47+00:00",
+          "url": "https://www.youtube.com/watch?v=3AH2LgOxpkQ",
+          "thumbnail": "https://i.ytimg.com/vi/3AH2LgOxpkQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "g3g553VT1x0",
+          "videoId": "g3g553VT1x0",
+          "title": "【VCR STORY】ギャングになった男のVCR STORY１日目【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-16T18:29:15+00:00",
+          "url": "https://www.youtube.com/watch?v=g3g553VT1x0",
+          "thumbnail": "https://i.ytimg.com/vi/g3g553VT1x0/hqdefault.jpg",
+          "type": "live"
+        }
+      ],
+      "video": [
+        {
+          "id": "iXCqj7fRlsQ",
+          "videoId": "iXCqj7fRlsQ",
+          "title": "BRB - Music Video - / ローレン・イロアス",
+          "published": "2026-07-19T11:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=iXCqj7fRlsQ",
+          "thumbnail": "https://i.ytimg.com/vi/iXCqj7fRlsQ/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "O1y_QBv-cFo",
+          "videoId": "O1y_QBv-cFo",
+          "title": "【全曲試聴動画】ローレン・イロアス 1st Mini Album「No One」XFDムービー 【#ローレン_ノーワン】",
+          "published": "2026-03-14T04:00:18+00:00",
+          "url": "https://www.youtube.com/watch?v=O1y_QBv-cFo",
+          "thumbnail": "https://i.ytimg.com/vi/O1y_QBv-cFo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "V4hNyzulXME",
+          "videoId": "V4hNyzulXME",
+          "title": "アンノウン・マザーグース / Covered by ローレン・イロアス",
+          "published": "2025-09-08T11:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=V4hNyzulXME",
+          "thumbnail": "https://i.ytimg.com/vi/V4hNyzulXME/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Nc87dxVeNvs",
+          "videoId": "Nc87dxVeNvs",
+          "title": "【F:NEX】1/7 スケールフィギュア「ローレン・イロアス」",
+          "published": "2025-08-01T03:00:25+00:00",
+          "url": "https://www.youtube.com/watch?v=Nc87dxVeNvs",
+          "thumbnail": "https://i.ytimg.com/vi/Nc87dxVeNvs/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "qI_O50tayxY",
+          "videoId": "qI_O50tayxY",
+          "title": "モニタリング / Covered by ローレン・イロアス",
+          "published": "2025-03-12T12:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=qI_O50tayxY",
+          "thumbnail": "https://i.ytimg.com/vi/qI_O50tayxY/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "nHz1dI2o0Ws",
+          "videoId": "nHz1dI2o0Ws",
+          "title": "ずうっといっしょ！/ Covered by ローレン・イロアス",
+          "published": "2024-09-06T11:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=nHz1dI2o0Ws",
+          "thumbnail": "https://i.ytimg.com/vi/nHz1dI2o0Ws/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Gg6n0nFqlVI",
+          "videoId": "Gg6n0nFqlVI",
+          "title": "人マニア / Covered by ローレン・イロアス",
+          "published": "2024-02-09T12:00:11+00:00",
+          "url": "https://www.youtube.com/watch?v=Gg6n0nFqlVI",
+          "thumbnail": "https://i.ytimg.com/vi/Gg6n0nFqlVI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "rHD1CDwlx4g",
+          "videoId": "rHD1CDwlx4g",
+          "title": "ダーリン / Covered by ローレン・イロアス",
+          "published": "2023-08-14T11:30:09+00:00",
+          "url": "https://www.youtube.com/watch?v=rHD1CDwlx4g",
+          "thumbnail": "https://i.ytimg.com/vi/rHD1CDwlx4g/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "j9nD1Y9ao6Q",
+          "videoId": "j9nD1Y9ao6Q",
+          "title": "Overdose / Covered by ローレン・イロアス",
+          "published": "2022-11-06T11:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=j9nD1Y9ao6Q",
+          "thumbnail": "https://i.ytimg.com/vi/j9nD1Y9ao6Q/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "95bJWriwqKM",
+          "videoId": "95bJWriwqKM",
+          "title": "ド屑 / Covered by ローレン・イロアス",
+          "published": "2022-09-06T11:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=95bJWriwqKM",
+          "thumbnail": "https://i.ytimg.com/vi/95bJWriwqKM/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "blDFlCiAYSU",
+          "videoId": "blDFlCiAYSU",
+          "title": "【#にじばろカスタム】神        視        点【ローレン・イロアス/にじさんじ】",
+          "published": "2022-05-12T11:53:40+00:00",
+          "url": "https://www.youtube.com/watch?v=blDFlCiAYSU",
+          "thumbnail": "https://i.ytimg.com/vi/blDFlCiAYSU/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "r66UzB0WuGo",
+          "videoId": "r66UzB0WuGo",
+          "title": "神っぽいな / Covered by ローレン・イロアス",
+          "published": "2021-11-26T10:30:12+00:00",
+          "url": "https://www.youtube.com/watch?v=r66UzB0WuGo",
+          "thumbnail": "https://i.ytimg.com/vi/r66UzB0WuGo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "0yrssbRMAfU",
+          "videoId": "0yrssbRMAfU",
+          "title": "フォニイ / Covered by ローレン・イロアス",
+          "published": "2021-10-14T11:00:13+00:00",
+          "url": "https://www.youtube.com/watch?v=0yrssbRMAfU",
+          "thumbnail": "https://i.ytimg.com/vi/0yrssbRMAfU/hqdefault.jpg",
+          "type": "video"
+        }
+      ],
+      "short": [
+        {
+          "id": "cIKoIgsVNVM",
+          "videoId": "cIKoIgsVNVM",
+          "title": "【#ローレン・イロアス】『ダーリンメランコリー 』試聴動画",
+          "published": "2026-08-05T09:00:18+00:00",
+          "url": "https://www.youtube.com/watch?v=cIKoIgsVNVM",
+          "thumbnail": "https://i.ytimg.com/vi/cIKoIgsVNVM/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "d486xYWXQGo",
+          "videoId": "d486xYWXQGo",
+          "title": "ライブでお披露目した新衣装！ #ローレン_1stライブ #Shorts",
+          "published": "2026-08-03T09:00:24+00:00",
+          "url": "https://www.youtube.com/watch?v=d486xYWXQGo",
+          "thumbnail": "https://i.ytimg.com/vi/d486xYWXQGo/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "X2P9yG1uPxs",
+          "videoId": "X2P9yG1uPxs",
+          "title": "#ローレン_1stライブ 本日開催！18:30スタート！ #Shorts",
+          "published": "2026-07-30T03:30:36+00:00",
+          "url": "https://www.youtube.com/watch?v=X2P9yG1uPxs",
+          "thumbnail": "https://i.ytimg.com/vi/X2P9yG1uPxs/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "97xjX7gSxJg",
+          "videoId": "97xjX7gSxJg",
+          "title": "#ローレン_1stライブ 7月30日(木)開催！ #Shorts",
+          "published": "2026-07-23T09:30:25+00:00",
+          "url": "https://www.youtube.com/watch?v=97xjX7gSxJg",
+          "thumbnail": "https://i.ytimg.com/vi/97xjX7gSxJg/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "BS3BQPWP__I",
+          "videoId": "BS3BQPWP__I",
+          "title": "「リロービート」でタオルを回してライブを盛り上げよう！#ローレン_1stライブ  #Shorts",
+          "published": "2026-07-17T09:00:22+00:00",
+          "url": "https://www.youtube.com/watch?v=BS3BQPWP__I",
+          "thumbnail": "https://i.ytimg.com/vi/BS3BQPWP__I/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "_RLXfyifyZM",
+          "videoId": "_RLXfyifyZM",
+          "title": "【予約受付中！】ローレン・イロアス 1st Mini Album「No One」特典Blu-ray映像をちょい見せ！【#ローレン_ノーワン】",
+          "published": "2026-02-25T08:00:45+00:00",
+          "url": "https://www.youtube.com/watch?v=_RLXfyifyZM",
+          "thumbnail": "https://i.ytimg.com/vi/_RLXfyifyZM/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "fa4PZV2F7R8",
+          "videoId": "fa4PZV2F7R8",
+          "title": "nqrse作詞作曲のオリジナル楽曲「BRB」初披露！#ローレン_ノーワン【ローレン・イロアス／にじさんじ】",
+          "published": "2026-01-28T13:06:23+00:00",
+          "url": "https://www.youtube.com/watch?v=fa4PZV2F7R8",
+          "thumbnail": "https://i.ytimg.com/vi/fa4PZV2F7R8/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "j8OZU-4hkB0",
+          "videoId": "j8OZU-4hkB0",
+          "title": "ローレン・イロアス 1st Mini  Album「No One」2026/4/22(水)発売！＆1st LIVE “FACE” 開催決定！【にじさんじ】#Shorts",
+          "published": "2026-01-28T11:46:00+00:00",
+          "url": "https://www.youtube.com/watch?v=j8OZU-4hkB0",
+          "thumbnail": "https://i.ytimg.com/vi/j8OZU-4hkB0/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "9qvUaUK-PPk",
+          "videoId": "9qvUaUK-PPk",
+          "title": "#2時だとか_1stライブ ライバーカメラ配信視聴チケット発売中！【ローレン・イロアス／にじさんじ】",
+          "published": "2025-06-16T10:30:08+00:00",
+          "url": "https://www.youtube.com/watch?v=9qvUaUK-PPk",
+          "thumbnail": "https://i.ytimg.com/vi/9qvUaUK-PPk/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "yBFn9nTwjWA",
+          "videoId": "yBFn9nTwjWA",
+          "title": "【さくゆい体操】罰ゲームで踊らせていただきました。【ローレン・イロアス】",
+          "published": "2024-04-08T09:38:25+00:00",
+          "url": "https://www.youtube.com/watch?v=yBFn9nTwjWA",
+          "thumbnail": "https://i.ytimg.com/vi/yBFn9nTwjWA/hqdefault.jpg",
+          "type": "short"
+        }
+      ],
+      "items": [
+        {
+          "id": "dINXhubgP_U",
+          "videoId": "dINXhubgP_U",
+          "title": "２０２６ありがとうございました奴",
+          "published": "2026-12-31T13:40:27+00:00",
+          "url": "https://www.youtube.com/watch?v=dINXhubgP_U",
+          "thumbnail": "https://i.ytimg.com/vi/dINXhubgP_U/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "d_7bWuV9i7Q",
+          "videoId": "d_7bWuV9i7Q",
+          "title": "【VCR STORY】最終日 ありがとうVCRSTORY【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-30T18:08:27+00:00",
+          "url": "https://www.youtube.com/watch?v=d_7bWuV9i7Q",
+          "thumbnail": "https://i.ytimg.com/vi/d_7bWuV9i7Q/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "10eMuLF4jkk",
+          "videoId": "10eMuLF4jkk",
+          "title": "【VCR STORY】VCRSTORYお前もう・・・体が・・・【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-29T18:42:29+00:00",
+          "url": "https://www.youtube.com/watch?v=10eMuLF4jkk",
+          "thumbnail": "https://i.ytimg.com/vi/10eMuLF4jkk/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "yEuHzoQEX2Y",
+          "videoId": "yEuHzoQEX2Y",
+          "title": "【VCR STORY】大型中型全制覇するど【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-28T18:20:05+00:00",
+          "url": "https://www.youtube.com/watch?v=yEuHzoQEX2Y",
+          "thumbnail": "https://i.ytimg.com/vi/yEuHzoQEX2Y/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "RW8B-z_QrNI",
+          "videoId": "RW8B-z_QrNI",
+          "title": "【VCR STORY】月見で一杯花見で一杯【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-27T19:11:23+00:00",
+          "url": "https://www.youtube.com/watch?v=RW8B-z_QrNI",
+          "thumbnail": "https://i.ytimg.com/vi/RW8B-z_QrNI/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "2G7nxY2wNj8",
+          "videoId": "2G7nxY2wNj8",
+          "title": "【VCR STORY】大型リベンジ feat.デスライド君【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-26T18:27:52+00:00",
+          "url": "https://www.youtube.com/watch?v=2G7nxY2wNj8",
+          "thumbnail": "https://i.ytimg.com/vi/2G7nxY2wNj8/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "DdFAnRoQ6fE",
+          "videoId": "DdFAnRoQ6fE",
+          "title": "【VCR STORY】全ての大型を成功させる方法３選【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-25T18:29:24+00:00",
+          "url": "https://www.youtube.com/watch?v=DdFAnRoQ6fE",
+          "thumbnail": "https://i.ytimg.com/vi/DdFAnRoQ6fE/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "ZoraXPIHtLQ",
+          "videoId": "ZoraXPIHtLQ",
+          "title": "【VCR STORY】メリーーーーークリスマス！！！【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-24T18:31:36+00:00",
+          "url": "https://www.youtube.com/watch?v=ZoraXPIHtLQ",
+          "thumbnail": "https://i.ytimg.com/vi/ZoraXPIHtLQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "62xEzfBakfY",
+          "videoId": "62xEzfBakfY",
+          "title": "【 #白銀の城 】美しい街で起きる事件を追う【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-24T12:48:19+00:00",
+          "url": "https://www.youtube.com/watch?v=62xEzfBakfY",
+          "thumbnail": "https://i.ytimg.com/vi/62xEzfBakfY/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "6EjHU3tA-Po",
+          "videoId": "6EjHU3tA-Po",
+          "title": "【VCR STORY】パシもサーバールームも来たらしい【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-23T18:33:51+00:00",
+          "url": "https://www.youtube.com/watch?v=6EjHU3tA-Po",
+          "thumbnail": "https://i.ytimg.com/vi/6EjHU3tA-Po/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "UQlCoxBEom0",
+          "videoId": "UQlCoxBEom0",
+          "title": "【VCR STORY】Paulownia Crane レツゲリ【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-20T18:24:16+00:00",
+          "url": "https://www.youtube.com/watch?v=UQlCoxBEom0",
+          "thumbnail": "https://i.ytimg.com/vi/UQlCoxBEom0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "EspBG5pSoXs",
+          "videoId": "EspBG5pSoXs",
+          "title": "【VCR STORY】ロスサントスの街をイグナスでビュ～～ン【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-19T18:27:15+00:00",
+          "url": "https://www.youtube.com/watch?v=EspBG5pSoXs",
+          "thumbnail": "https://i.ytimg.com/vi/EspBG5pSoXs/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "0k4h3ZmN5Yo",
+          "videoId": "0k4h3ZmN5Yo",
+          "title": "【VCR STORY】俺、車を買う【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-18T18:44:06+00:00",
+          "url": "https://www.youtube.com/watch?v=0k4h3ZmN5Yo",
+          "thumbnail": "https://i.ytimg.com/vi/0k4h3ZmN5Yo/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "3AH2LgOxpkQ",
+          "videoId": "3AH2LgOxpkQ",
+          "title": "【VCR STORY】おはようございますギャング２日目【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-17T18:31:47+00:00",
+          "url": "https://www.youtube.com/watch?v=3AH2LgOxpkQ",
+          "thumbnail": "https://i.ytimg.com/vi/3AH2LgOxpkQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "g3g553VT1x0",
+          "videoId": "g3g553VT1x0",
+          "title": "【VCR STORY】ギャングになった男のVCR STORY１日目【ローレン・イロアス/にじさんじ】",
+          "published": "2026-12-16T18:29:15+00:00",
+          "url": "https://www.youtube.com/watch?v=g3g553VT1x0",
+          "thumbnail": "https://i.ytimg.com/vi/g3g553VT1x0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "cIKoIgsVNVM",
+          "videoId": "cIKoIgsVNVM",
+          "title": "【#ローレン・イロアス】『ダーリンメランコリー 』試聴動画",
+          "published": "2026-08-05T09:00:18+00:00",
+          "url": "https://www.youtube.com/watch?v=cIKoIgsVNVM",
+          "thumbnail": "https://i.ytimg.com/vi/cIKoIgsVNVM/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "d486xYWXQGo",
+          "videoId": "d486xYWXQGo",
+          "title": "ライブでお披露目した新衣装！ #ローレン_1stライブ #Shorts",
+          "published": "2026-08-03T09:00:24+00:00",
+          "url": "https://www.youtube.com/watch?v=d486xYWXQGo",
+          "thumbnail": "https://i.ytimg.com/vi/d486xYWXQGo/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "X2P9yG1uPxs",
+          "videoId": "X2P9yG1uPxs",
+          "title": "#ローレン_1stライブ 本日開催！18:30スタート！ #Shorts",
+          "published": "2026-07-30T03:30:36+00:00",
+          "url": "https://www.youtube.com/watch?v=X2P9yG1uPxs",
+          "thumbnail": "https://i.ytimg.com/vi/X2P9yG1uPxs/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "97xjX7gSxJg",
+          "videoId": "97xjX7gSxJg",
+          "title": "#ローレン_1stライブ 7月30日(木)開催！ #Shorts",
+          "published": "2026-07-23T09:30:25+00:00",
+          "url": "https://www.youtube.com/watch?v=97xjX7gSxJg",
+          "thumbnail": "https://i.ytimg.com/vi/97xjX7gSxJg/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "iXCqj7fRlsQ",
+          "videoId": "iXCqj7fRlsQ",
+          "title": "BRB - Music Video - / ローレン・イロアス",
+          "published": "2026-07-19T11:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=iXCqj7fRlsQ",
+          "thumbnail": "https://i.ytimg.com/vi/iXCqj7fRlsQ/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "BS3BQPWP__I",
+          "videoId": "BS3BQPWP__I",
+          "title": "「リロービート」でタオルを回してライブを盛り上げよう！#ローレン_1stライブ  #Shorts",
+          "published": "2026-07-17T09:00:22+00:00",
+          "url": "https://www.youtube.com/watch?v=BS3BQPWP__I",
+          "thumbnail": "https://i.ytimg.com/vi/BS3BQPWP__I/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "O1y_QBv-cFo",
+          "videoId": "O1y_QBv-cFo",
+          "title": "【全曲試聴動画】ローレン・イロアス 1st Mini Album「No One」XFDムービー 【#ローレン_ノーワン】",
+          "published": "2026-03-14T04:00:18+00:00",
+          "url": "https://www.youtube.com/watch?v=O1y_QBv-cFo",
+          "thumbnail": "https://i.ytimg.com/vi/O1y_QBv-cFo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "_RLXfyifyZM",
+          "videoId": "_RLXfyifyZM",
+          "title": "【予約受付中！】ローレン・イロアス 1st Mini Album「No One」特典Blu-ray映像をちょい見せ！【#ローレン_ノーワン】",
+          "published": "2026-02-25T08:00:45+00:00",
+          "url": "https://www.youtube.com/watch?v=_RLXfyifyZM",
+          "thumbnail": "https://i.ytimg.com/vi/_RLXfyifyZM/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "fa4PZV2F7R8",
+          "videoId": "fa4PZV2F7R8",
+          "title": "nqrse作詞作曲のオリジナル楽曲「BRB」初披露！#ローレン_ノーワン【ローレン・イロアス／にじさんじ】",
+          "published": "2026-01-28T13:06:23+00:00",
+          "url": "https://www.youtube.com/watch?v=fa4PZV2F7R8",
+          "thumbnail": "https://i.ytimg.com/vi/fa4PZV2F7R8/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "j8OZU-4hkB0",
+          "videoId": "j8OZU-4hkB0",
+          "title": "ローレン・イロアス 1st Mini  Album「No One」2026/4/22(水)発売！＆1st LIVE “FACE” 開催決定！【にじさんじ】#Shorts",
+          "published": "2026-01-28T11:46:00+00:00",
+          "url": "https://www.youtube.com/watch?v=j8OZU-4hkB0",
+          "thumbnail": "https://i.ytimg.com/vi/j8OZU-4hkB0/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "V4hNyzulXME",
+          "videoId": "V4hNyzulXME",
+          "title": "アンノウン・マザーグース / Covered by ローレン・イロアス",
+          "published": "2025-09-08T11:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=V4hNyzulXME",
+          "thumbnail": "https://i.ytimg.com/vi/V4hNyzulXME/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Nc87dxVeNvs",
+          "videoId": "Nc87dxVeNvs",
+          "title": "【F:NEX】1/7 スケールフィギュア「ローレン・イロアス」",
+          "published": "2025-08-01T03:00:25+00:00",
+          "url": "https://www.youtube.com/watch?v=Nc87dxVeNvs",
+          "thumbnail": "https://i.ytimg.com/vi/Nc87dxVeNvs/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "9qvUaUK-PPk",
+          "videoId": "9qvUaUK-PPk",
+          "title": "#2時だとか_1stライブ ライバーカメラ配信視聴チケット発売中！【ローレン・イロアス／にじさんじ】",
+          "published": "2025-06-16T10:30:08+00:00",
+          "url": "https://www.youtube.com/watch?v=9qvUaUK-PPk",
+          "thumbnail": "https://i.ytimg.com/vi/9qvUaUK-PPk/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "qI_O50tayxY",
+          "videoId": "qI_O50tayxY",
+          "title": "モニタリング / Covered by ローレン・イロアス",
+          "published": "2025-03-12T12:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=qI_O50tayxY",
+          "thumbnail": "https://i.ytimg.com/vi/qI_O50tayxY/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "nHz1dI2o0Ws",
+          "videoId": "nHz1dI2o0Ws",
+          "title": "ずうっといっしょ！/ Covered by ローレン・イロアス",
+          "published": "2024-09-06T11:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=nHz1dI2o0Ws",
+          "thumbnail": "https://i.ytimg.com/vi/nHz1dI2o0Ws/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "yBFn9nTwjWA",
+          "videoId": "yBFn9nTwjWA",
+          "title": "【さくゆい体操】罰ゲームで踊らせていただきました。【ローレン・イロアス】",
+          "published": "2024-04-08T09:38:25+00:00",
+          "url": "https://www.youtube.com/watch?v=yBFn9nTwjWA",
+          "thumbnail": "https://i.ytimg.com/vi/yBFn9nTwjWA/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "Gg6n0nFqlVI",
+          "videoId": "Gg6n0nFqlVI",
+          "title": "人マニア / Covered by ローレン・イロアス",
+          "published": "2024-02-09T12:00:11+00:00",
+          "url": "https://www.youtube.com/watch?v=Gg6n0nFqlVI",
+          "thumbnail": "https://i.ytimg.com/vi/Gg6n0nFqlVI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "rHD1CDwlx4g",
+          "videoId": "rHD1CDwlx4g",
+          "title": "ダーリン / Covered by ローレン・イロアス",
+          "published": "2023-08-14T11:30:09+00:00",
+          "url": "https://www.youtube.com/watch?v=rHD1CDwlx4g",
+          "thumbnail": "https://i.ytimg.com/vi/rHD1CDwlx4g/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "j9nD1Y9ao6Q",
+          "videoId": "j9nD1Y9ao6Q",
+          "title": "Overdose / Covered by ローレン・イロアス",
+          "published": "2022-11-06T11:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=j9nD1Y9ao6Q",
+          "thumbnail": "https://i.ytimg.com/vi/j9nD1Y9ao6Q/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "95bJWriwqKM",
+          "videoId": "95bJWriwqKM",
+          "title": "ド屑 / Covered by ローレン・イロアス",
+          "published": "2022-09-06T11:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=95bJWriwqKM",
+          "thumbnail": "https://i.ytimg.com/vi/95bJWriwqKM/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "blDFlCiAYSU",
+          "videoId": "blDFlCiAYSU",
+          "title": "【#にじばろカスタム】神        視        点【ローレン・イロアス/にじさんじ】",
+          "published": "2022-05-12T11:53:40+00:00",
+          "url": "https://www.youtube.com/watch?v=blDFlCiAYSU",
+          "thumbnail": "https://i.ytimg.com/vi/blDFlCiAYSU/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "r66UzB0WuGo",
+          "videoId": "r66UzB0WuGo",
+          "title": "神っぽいな / Covered by ローレン・イロアス",
+          "published": "2021-11-26T10:30:12+00:00",
+          "url": "https://www.youtube.com/watch?v=r66UzB0WuGo",
+          "thumbnail": "https://i.ytimg.com/vi/r66UzB0WuGo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "0yrssbRMAfU",
+          "videoId": "0yrssbRMAfU",
+          "title": "フォニイ / Covered by ローレン・イロアス",
+          "published": "2021-10-14T11:00:13+00:00",
+          "url": "https://www.youtube.com/watch?v=0yrssbRMAfU",
+          "thumbnail": "https://i.ytimg.com/vi/0yrssbRMAfU/hqdefault.jpg",
+          "type": "video"
+        }
+      ]
     },
     "UCSFCh5NL4qXrAy9u-u2lX3g": {
-      "live": [],
-      "video": [],
-      "short": [],
-      "items": []
+      "live": [
+        {
+          "id": "4GLugIeJInY",
+          "videoId": "4GLugIeJInY",
+          "title": "【雑】こしとし",
+          "published": "2026-12-31T17:24:37+00:00",
+          "url": "https://www.youtube.com/watch?v=4GLugIeJInY",
+          "thumbnail": "https://i.ytimg.com/vi/4GLugIeJInY/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "kV5lU7LDiEg",
+          "videoId": "kV5lU7LDiEg",
+          "title": "【VCR STORY】食べ放題【GTA】#14 最終回",
+          "published": "2026-12-30T19:00:14+00:00",
+          "url": "https://www.youtube.com/watch?v=kV5lU7LDiEg",
+          "thumbnail": "https://i.ytimg.com/vi/kV5lU7LDiEg/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "OhSAFeRDzqE",
+          "videoId": "OhSAFeRDzqE",
+          "title": "【VCR STORY】オールドキッズ【GTA】#13",
+          "published": "2026-12-29T18:45:56+00:00",
+          "url": "https://www.youtube.com/watch?v=OhSAFeRDzqE",
+          "thumbnail": "https://i.ytimg.com/vi/OhSAFeRDzqE/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "s193ZYnj7FE",
+          "videoId": "s193ZYnj7FE",
+          "title": "【VCR STORY】ヤイストーリー【GTA】#12",
+          "published": "2026-12-28T18:53:27+00:00",
+          "url": "https://www.youtube.com/watch?v=s193ZYnj7FE",
+          "thumbnail": "https://i.ytimg.com/vi/s193ZYnj7FE/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "eUvCwF6ltBU",
+          "videoId": "eUvCwF6ltBU",
+          "title": "【VCR STORY】ニューメタタウン【GTA】#11",
+          "published": "2026-12-27T19:10:00+00:00",
+          "url": "https://www.youtube.com/watch?v=eUvCwF6ltBU",
+          "thumbnail": "https://i.ytimg.com/vi/eUvCwF6ltBU/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "9sOytMqYLG8",
+          "videoId": "9sOytMqYLG8",
+          "title": "【VCR STORY】アイリス王【GTA】#10",
+          "published": "2026-12-26T18:33:06+00:00",
+          "url": "https://www.youtube.com/watch?v=9sOytMqYLG8",
+          "thumbnail": "https://i.ytimg.com/vi/9sOytMqYLG8/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "arfjztqdGKk",
+          "videoId": "arfjztqdGKk",
+          "title": "【＃にじなな祭り】にじなな開封対決！！【イブラヒム/葛葉】",
+          "published": "2026-12-26T12:45:33+00:00",
+          "url": "https://www.youtube.com/watch?v=arfjztqdGKk",
+          "thumbnail": "https://i.ytimg.com/vi/arfjztqdGKk/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "NlWyZj0gLlw",
+          "videoId": "NlWyZj0gLlw",
+          "title": "【VCR STORY】コンテナ泥棒【GTA】#9",
+          "published": "2026-12-25T18:43:43+00:00",
+          "url": "https://www.youtube.com/watch?v=NlWyZj0gLlw",
+          "thumbnail": "https://i.ytimg.com/vi/NlWyZj0gLlw/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "xgjd-ovKr0U",
+          "videoId": "xgjd-ovKr0U",
+          "title": "【VCR STORY】ドゥワ貨物列車【GTA】#8",
+          "published": "2026-12-24T19:51:08+00:00",
+          "url": "https://www.youtube.com/watch?v=xgjd-ovKr0U",
+          "thumbnail": "https://i.ytimg.com/vi/xgjd-ovKr0U/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "-zkF-bLn19A",
+          "videoId": "-zkF-bLn19A",
+          "title": "【VCR STORY】ジッポマン【GTA】#7",
+          "published": "2026-12-23T21:46:44+00:00",
+          "url": "https://www.youtube.com/watch?v=-zkF-bLn19A",
+          "thumbnail": "https://i.ytimg.com/vi/-zkF-bLn19A/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "ti1VjMP9i1Q",
+          "videoId": "ti1VjMP9i1Q",
+          "title": "【#にじZIPPO】ZIPPOとコラボしちゃいます【叶と】",
+          "published": "2026-12-23T13:06:59+00:00",
+          "url": "https://www.youtube.com/watch?v=ti1VjMP9i1Q",
+          "thumbnail": "https://i.ytimg.com/vi/ti1VjMP9i1Q/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "piv7fJnkmI0",
+          "videoId": "piv7fJnkmI0",
+          "title": "【VCR STORY】非行場【GTA】#6",
+          "published": "2026-12-20T18:42:38+00:00",
+          "url": "https://www.youtube.com/watch?v=piv7fJnkmI0",
+          "thumbnail": "https://i.ytimg.com/vi/piv7fJnkmI0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "3xGbfksoM9c",
+          "videoId": "3xGbfksoM9c",
+          "title": "【VCR STORY】ナッツオイルリグ【GTA】#5",
+          "published": "2026-12-19T18:37:50+00:00",
+          "url": "https://www.youtube.com/watch?v=3xGbfksoM9c",
+          "thumbnail": "https://i.ytimg.com/vi/3xGbfksoM9c/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "W0C1FuTVgGs",
+          "videoId": "W0C1FuTVgGs",
+          "title": "【VCR STORY】びくドン界隈【GTA】#4",
+          "published": "2026-12-18T18:35:16+00:00",
+          "url": "https://www.youtube.com/watch?v=W0C1FuTVgGs",
+          "thumbnail": "https://i.ytimg.com/vi/W0C1FuTVgGs/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "da5mrjD3N78",
+          "videoId": "da5mrjD3N78",
+          "title": "【VCR STORY】金集め【金欠GTA】#3",
+          "published": "2026-12-17T18:37:04+00:00",
+          "url": "https://www.youtube.com/watch?v=da5mrjD3N78",
+          "thumbnail": "https://i.ytimg.com/vi/da5mrjD3N78/hqdefault.jpg",
+          "type": "live"
+        }
+      ],
+      "video": [
+        {
+          "id": "jiWSW80T4uU",
+          "videoId": "jiWSW80T4uU",
+          "title": "【VCR STORY】Day14｜神をも喰らう13人の閉会式 【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-31T08:10:10+00:00",
+          "url": "https://www.youtube.com/watch?v=jiWSW80T4uU",
+          "thumbnail": "https://i.ytimg.com/vi/jiWSW80T4uU/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "2NDilw-K7XA",
+          "videoId": "2NDilw-K7XA",
+          "title": "【VCR STORY】Day13｜怪盗キッドが大量発生し、収拾がつかなくなる葛葉たち 【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-30T08:22:15+00:00",
+          "url": "https://www.youtube.com/watch?v=2NDilw-K7XA",
+          "thumbnail": "https://i.ytimg.com/vi/2NDilw-K7XA/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "kUHjh11hQag",
+          "videoId": "kUHjh11hQag",
+          "title": "【VCR STORY】Day12｜閉店間際に90％ループの超覚醒を引き、盛大に期待値欠損する葛葉【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-29T09:09:50+00:00",
+          "url": "https://www.youtube.com/watch?v=kUHjh11hQag",
+          "thumbnail": "https://i.ytimg.com/vi/kUHjh11hQag/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "DcrmQXUN-I8",
+          "videoId": "DcrmQXUN-I8",
+          "title": "【VCR STORY】Day11｜ひょんなことから始まった赤ギャングvsピンクギャング、その結末やいかに【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-28T05:39:33+00:00",
+          "url": "https://www.youtube.com/watch?v=DcrmQXUN-I8",
+          "thumbnail": "https://i.ytimg.com/vi/DcrmQXUN-I8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "LENwraYd1jA",
+          "videoId": "LENwraYd1jA",
+          "title": "【VCR STORY】Day10｜葛葉、キッザニアで大人の偉大さを識る【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-27T03:51:05+00:00",
+          "url": "https://www.youtube.com/watch?v=LENwraYd1jA",
+          "thumbnail": "https://i.ytimg.com/vi/LENwraYd1jA/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "uMx5kLobp_s",
+          "videoId": "uMx5kLobp_s",
+          "title": "【VCR STORY】Day9｜わきを赤ちゃんで夕霧レイ絶叫→藍沢エマにより処刑開始【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-26T05:24:35+00:00",
+          "url": "https://www.youtube.com/watch?v=uMx5kLobp_s",
+          "thumbnail": "https://i.ytimg.com/vi/uMx5kLobp_s/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "JOv0BRX3MnY",
+          "videoId": "JOv0BRX3MnY",
+          "title": "【VCR STORY】Day8｜ク　リ　ボ　ッ　チ　お　て　ん　ば　吸　血　鬼（メンヘラ）【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T04:38:08+00:00",
+          "url": "https://www.youtube.com/watch?v=JOv0BRX3MnY",
+          "thumbnail": "https://i.ytimg.com/vi/JOv0BRX3MnY/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "QkWdhwRRREI",
+          "videoId": "QkWdhwRRREI",
+          "title": "【VCR STORY】Day7｜Mondoのバイクを強奪した葛葉、直後に不幸が連続する【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-24T08:01:59+00:00",
+          "url": "https://www.youtube.com/watch?v=QkWdhwRRREI",
+          "thumbnail": "https://i.ytimg.com/vi/QkWdhwRRREI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "LgY6-OqTboo",
+          "videoId": "LgY6-OqTboo",
+          "title": "【VCR STORY】Day6｜かるびのギトギトカー＆葛葉・レイの危険なドライブ【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-21T03:00:18+00:00",
+          "url": "https://www.youtube.com/watch?v=LgY6-OqTboo",
+          "thumbnail": "https://i.ytimg.com/vi/LgY6-OqTboo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "c05--cr4YFo",
+          "videoId": "c05--cr4YFo",
+          "title": "【VCR STORY】Day5｜今際の際、葛葉らを背負ったかるびの全力ダイブが奇跡を起こす【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-20T08:42:15+00:00",
+          "url": "https://www.youtube.com/watch?v=c05--cr4YFo",
+          "thumbnail": "https://i.ytimg.com/vi/c05--cr4YFo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "cL7U5V1Z9hs",
+          "videoId": "cL7U5V1Z9hs",
+          "title": "【VCR STORY】Day4｜有能IGLの作戦で盤面を制しユニオンリベンジを果たすもその報酬金額が…！？【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-19T04:06:34+00:00",
+          "url": "https://www.youtube.com/watch?v=cL7U5V1Z9hs",
+          "thumbnail": "https://i.ytimg.com/vi/cL7U5V1Z9hs/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "IX3Xh3NM5tM",
+          "videoId": "IX3Xh3NM5tM",
+          "title": "【VCR STORY】Day3｜お肉の組で培った絆、VCR STORYで再びよみがえる【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-18T07:16:43+00:00",
+          "url": "https://www.youtube.com/watch?v=IX3Xh3NM5tM",
+          "thumbnail": "https://i.ytimg.com/vi/IX3Xh3NM5tM/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "wp5dbaM_iyU",
+          "videoId": "wp5dbaM_iyU",
+          "title": "【VCR STORY】Day2｜伝説のマッチアップ再び！葛葉の冥封一閃によりザ・ポリス爆散【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-17T03:09:04+00:00",
+          "url": "https://www.youtube.com/watch?v=wp5dbaM_iyU",
+          "thumbnail": "https://i.ytimg.com/vi/wp5dbaM_iyU/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "kr47F-O9TNE",
+          "videoId": "kr47F-O9TNE",
+          "title": "【VCR STORY】Day1｜吸血鬼引きこもりニート葛葉、人生初の就職活動を経験し絶望する【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-16T09:04:13+00:00",
+          "url": "https://www.youtube.com/watch?v=kr47F-O9TNE",
+          "thumbnail": "https://i.ytimg.com/vi/kr47F-O9TNE/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "GJVxGFuESVw",
+          "videoId": "GJVxGFuESVw",
+          "title": "【#にじクアドラ】全試合接戦も一歩届かず…それでも最後まで強気を貫いたTEAM KUZUHAの集大成【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-14T10:00:39+00:00",
+          "url": "https://www.youtube.com/watch?v=GJVxGFuESVw",
+          "thumbnail": "https://i.ytimg.com/vi/GJVxGFuESVw/hqdefault.jpg",
+          "type": "video"
+        }
+      ],
+      "short": [
+        {
+          "id": "1tPsyqzdwHM",
+          "videoId": "1tPsyqzdwHM",
+          "title": "【VCR STORY】神成きゅぴに舐められる葛葉【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-30T23:26:21+00:00",
+          "url": "https://www.youtube.com/watch?v=1tPsyqzdwHM",
+          "thumbnail": "https://i.ytimg.com/vi/1tPsyqzdwHM/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "AZ0pQcpylYI",
+          "videoId": "AZ0pQcpylYI",
+          "title": "【VCR STORY】名探偵モノマネ集団【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-30T03:14:43+00:00",
+          "url": "https://www.youtube.com/watch?v=AZ0pQcpylYI",
+          "thumbnail": "https://i.ytimg.com/vi/AZ0pQcpylYI/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "enJH-_oURUs",
+          "videoId": "enJH-_oURUs",
+          "title": "【VCR STORY】葛葉の禁忌に触れるあっと【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-29T23:23:20+00:00",
+          "url": "https://www.youtube.com/watch?v=enJH-_oURUs",
+          "thumbnail": "https://i.ytimg.com/vi/enJH-_oURUs/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "NrWCRFB0cuI",
+          "videoId": "NrWCRFB0cuI",
+          "title": "【VCR STORY】宙を舞うりりむ【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-29T23:23:07+00:00",
+          "url": "https://www.youtube.com/watch?v=NrWCRFB0cuI",
+          "thumbnail": "https://i.ytimg.com/vi/NrWCRFB0cuI/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "7plzrcqCVZ8",
+          "videoId": "7plzrcqCVZ8",
+          "title": "【VCR STORY】ぺいんとの聞き間違い【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-29T03:00:19+00:00",
+          "url": "https://www.youtube.com/watch?v=7plzrcqCVZ8",
+          "thumbnail": "https://i.ytimg.com/vi/7plzrcqCVZ8/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "inw0BMAm-Kc",
+          "videoId": "inw0BMAm-Kc",
+          "title": "【VCR STORY】ノリが良すぎるぺいんと【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-29T03:00:12+00:00",
+          "url": "https://www.youtube.com/watch?v=inw0BMAm-Kc",
+          "thumbnail": "https://i.ytimg.com/vi/inw0BMAm-Kc/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "bLkWeYFvHKY",
+          "videoId": "bLkWeYFvHKY",
+          "title": "【VCR STORY】●●枠の中村悠一さん【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-28T22:00:25+00:00",
+          "url": "https://www.youtube.com/watch?v=bLkWeYFvHKY",
+          "thumbnail": "https://i.ytimg.com/vi/bLkWeYFvHKY/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "_Z4TDNNGVDU",
+          "videoId": "_Z4TDNNGVDU",
+          "title": "【VCR STORY】察しが良すぎる叶【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-28T05:39:48+00:00",
+          "url": "https://www.youtube.com/watch?v=_Z4TDNNGVDU",
+          "thumbnail": "https://i.ytimg.com/vi/_Z4TDNNGVDU/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "d5-RXCdSlTg",
+          "videoId": "d5-RXCdSlTg",
+          "title": "【VCR STORY】絶対に来ないMondo【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-26T22:00:11+00:00",
+          "url": "https://www.youtube.com/watch?v=d5-RXCdSlTg",
+          "thumbnail": "https://i.ytimg.com/vi/d5-RXCdSlTg/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "PDHgCb3q5gw",
+          "videoId": "PDHgCb3q5gw",
+          "title": "【VCR STORY】誇張したMondo【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-26T22:00:03+00:00",
+          "url": "https://www.youtube.com/watch?v=PDHgCb3q5gw",
+          "thumbnail": "https://i.ytimg.com/vi/PDHgCb3q5gw/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "q0fyZO4xNT4",
+          "videoId": "q0fyZO4xNT4",
+          "title": "【VCR STORY】バブわきをに絶叫する夕霧レイ【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T22:31:37+00:00",
+          "url": "https://www.youtube.com/watch?v=q0fyZO4xNT4",
+          "thumbnail": "https://i.ytimg.com/vi/q0fyZO4xNT4/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "DUlOEv4Md-k",
+          "videoId": "DUlOEv4Md-k",
+          "title": "【VCR STORY】ぺいんとを狙うNPC達【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T22:31:24+00:00",
+          "url": "https://www.youtube.com/watch?v=DUlOEv4Md-k",
+          "thumbnail": "https://i.ytimg.com/vi/DUlOEv4Md-k/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "-iPEVGTVPOk",
+          "videoId": "-iPEVGTVPOk",
+          "title": "【VCR STORY】ChroNoiR報告会【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T08:09:00+00:00",
+          "url": "https://www.youtube.com/watch?v=-iPEVGTVPOk",
+          "thumbnail": "https://i.ytimg.com/vi/-iPEVGTVPOk/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "6AgC46HTf4k",
+          "videoId": "6AgC46HTf4k",
+          "title": "【VCR STORY】リモーネ先生のプレゼント【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T08:08:46+00:00",
+          "url": "https://www.youtube.com/watch?v=6AgC46HTf4k",
+          "thumbnail": "https://i.ytimg.com/vi/6AgC46HTf4k/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "k8hW7aDaM64",
+          "videoId": "k8hW7aDaM64",
+          "title": "【VCR STORY】葛葉とりりむの声真似大会【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T08:08:34+00:00",
+          "url": "https://www.youtube.com/watch?v=k8hW7aDaM64",
+          "thumbnail": "https://i.ytimg.com/vi/k8hW7aDaM64/hqdefault.jpg",
+          "type": "short"
+        }
+      ],
+      "items": [
+        {
+          "id": "4GLugIeJInY",
+          "videoId": "4GLugIeJInY",
+          "title": "【雑】こしとし",
+          "published": "2026-12-31T17:24:37+00:00",
+          "url": "https://www.youtube.com/watch?v=4GLugIeJInY",
+          "thumbnail": "https://i.ytimg.com/vi/4GLugIeJInY/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "jiWSW80T4uU",
+          "videoId": "jiWSW80T4uU",
+          "title": "【VCR STORY】Day14｜神をも喰らう13人の閉会式 【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-31T08:10:10+00:00",
+          "url": "https://www.youtube.com/watch?v=jiWSW80T4uU",
+          "thumbnail": "https://i.ytimg.com/vi/jiWSW80T4uU/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "1tPsyqzdwHM",
+          "videoId": "1tPsyqzdwHM",
+          "title": "【VCR STORY】神成きゅぴに舐められる葛葉【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-30T23:26:21+00:00",
+          "url": "https://www.youtube.com/watch?v=1tPsyqzdwHM",
+          "thumbnail": "https://i.ytimg.com/vi/1tPsyqzdwHM/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "kV5lU7LDiEg",
+          "videoId": "kV5lU7LDiEg",
+          "title": "【VCR STORY】食べ放題【GTA】#14 最終回",
+          "published": "2026-12-30T19:00:14+00:00",
+          "url": "https://www.youtube.com/watch?v=kV5lU7LDiEg",
+          "thumbnail": "https://i.ytimg.com/vi/kV5lU7LDiEg/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "2NDilw-K7XA",
+          "videoId": "2NDilw-K7XA",
+          "title": "【VCR STORY】Day13｜怪盗キッドが大量発生し、収拾がつかなくなる葛葉たち 【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-30T08:22:15+00:00",
+          "url": "https://www.youtube.com/watch?v=2NDilw-K7XA",
+          "thumbnail": "https://i.ytimg.com/vi/2NDilw-K7XA/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "AZ0pQcpylYI",
+          "videoId": "AZ0pQcpylYI",
+          "title": "【VCR STORY】名探偵モノマネ集団【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-30T03:14:43+00:00",
+          "url": "https://www.youtube.com/watch?v=AZ0pQcpylYI",
+          "thumbnail": "https://i.ytimg.com/vi/AZ0pQcpylYI/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "enJH-_oURUs",
+          "videoId": "enJH-_oURUs",
+          "title": "【VCR STORY】葛葉の禁忌に触れるあっと【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-29T23:23:20+00:00",
+          "url": "https://www.youtube.com/watch?v=enJH-_oURUs",
+          "thumbnail": "https://i.ytimg.com/vi/enJH-_oURUs/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "NrWCRFB0cuI",
+          "videoId": "NrWCRFB0cuI",
+          "title": "【VCR STORY】宙を舞うりりむ【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-29T23:23:07+00:00",
+          "url": "https://www.youtube.com/watch?v=NrWCRFB0cuI",
+          "thumbnail": "https://i.ytimg.com/vi/NrWCRFB0cuI/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "OhSAFeRDzqE",
+          "videoId": "OhSAFeRDzqE",
+          "title": "【VCR STORY】オールドキッズ【GTA】#13",
+          "published": "2026-12-29T18:45:56+00:00",
+          "url": "https://www.youtube.com/watch?v=OhSAFeRDzqE",
+          "thumbnail": "https://i.ytimg.com/vi/OhSAFeRDzqE/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "kUHjh11hQag",
+          "videoId": "kUHjh11hQag",
+          "title": "【VCR STORY】Day12｜閉店間際に90％ループの超覚醒を引き、盛大に期待値欠損する葛葉【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-29T09:09:50+00:00",
+          "url": "https://www.youtube.com/watch?v=kUHjh11hQag",
+          "thumbnail": "https://i.ytimg.com/vi/kUHjh11hQag/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "7plzrcqCVZ8",
+          "videoId": "7plzrcqCVZ8",
+          "title": "【VCR STORY】ぺいんとの聞き間違い【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-29T03:00:19+00:00",
+          "url": "https://www.youtube.com/watch?v=7plzrcqCVZ8",
+          "thumbnail": "https://i.ytimg.com/vi/7plzrcqCVZ8/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "inw0BMAm-Kc",
+          "videoId": "inw0BMAm-Kc",
+          "title": "【VCR STORY】ノリが良すぎるぺいんと【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-29T03:00:12+00:00",
+          "url": "https://www.youtube.com/watch?v=inw0BMAm-Kc",
+          "thumbnail": "https://i.ytimg.com/vi/inw0BMAm-Kc/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "bLkWeYFvHKY",
+          "videoId": "bLkWeYFvHKY",
+          "title": "【VCR STORY】●●枠の中村悠一さん【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-28T22:00:25+00:00",
+          "url": "https://www.youtube.com/watch?v=bLkWeYFvHKY",
+          "thumbnail": "https://i.ytimg.com/vi/bLkWeYFvHKY/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "s193ZYnj7FE",
+          "videoId": "s193ZYnj7FE",
+          "title": "【VCR STORY】ヤイストーリー【GTA】#12",
+          "published": "2026-12-28T18:53:27+00:00",
+          "url": "https://www.youtube.com/watch?v=s193ZYnj7FE",
+          "thumbnail": "https://i.ytimg.com/vi/s193ZYnj7FE/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "_Z4TDNNGVDU",
+          "videoId": "_Z4TDNNGVDU",
+          "title": "【VCR STORY】察しが良すぎる叶【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-28T05:39:48+00:00",
+          "url": "https://www.youtube.com/watch?v=_Z4TDNNGVDU",
+          "thumbnail": "https://i.ytimg.com/vi/_Z4TDNNGVDU/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "DcrmQXUN-I8",
+          "videoId": "DcrmQXUN-I8",
+          "title": "【VCR STORY】Day11｜ひょんなことから始まった赤ギャングvsピンクギャング、その結末やいかに【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-28T05:39:33+00:00",
+          "url": "https://www.youtube.com/watch?v=DcrmQXUN-I8",
+          "thumbnail": "https://i.ytimg.com/vi/DcrmQXUN-I8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "eUvCwF6ltBU",
+          "videoId": "eUvCwF6ltBU",
+          "title": "【VCR STORY】ニューメタタウン【GTA】#11",
+          "published": "2026-12-27T19:10:00+00:00",
+          "url": "https://www.youtube.com/watch?v=eUvCwF6ltBU",
+          "thumbnail": "https://i.ytimg.com/vi/eUvCwF6ltBU/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "LENwraYd1jA",
+          "videoId": "LENwraYd1jA",
+          "title": "【VCR STORY】Day10｜葛葉、キッザニアで大人の偉大さを識る【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-27T03:51:05+00:00",
+          "url": "https://www.youtube.com/watch?v=LENwraYd1jA",
+          "thumbnail": "https://i.ytimg.com/vi/LENwraYd1jA/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "d5-RXCdSlTg",
+          "videoId": "d5-RXCdSlTg",
+          "title": "【VCR STORY】絶対に来ないMondo【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-26T22:00:11+00:00",
+          "url": "https://www.youtube.com/watch?v=d5-RXCdSlTg",
+          "thumbnail": "https://i.ytimg.com/vi/d5-RXCdSlTg/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "PDHgCb3q5gw",
+          "videoId": "PDHgCb3q5gw",
+          "title": "【VCR STORY】誇張したMondo【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-26T22:00:03+00:00",
+          "url": "https://www.youtube.com/watch?v=PDHgCb3q5gw",
+          "thumbnail": "https://i.ytimg.com/vi/PDHgCb3q5gw/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "9sOytMqYLG8",
+          "videoId": "9sOytMqYLG8",
+          "title": "【VCR STORY】アイリス王【GTA】#10",
+          "published": "2026-12-26T18:33:06+00:00",
+          "url": "https://www.youtube.com/watch?v=9sOytMqYLG8",
+          "thumbnail": "https://i.ytimg.com/vi/9sOytMqYLG8/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "arfjztqdGKk",
+          "videoId": "arfjztqdGKk",
+          "title": "【＃にじなな祭り】にじなな開封対決！！【イブラヒム/葛葉】",
+          "published": "2026-12-26T12:45:33+00:00",
+          "url": "https://www.youtube.com/watch?v=arfjztqdGKk",
+          "thumbnail": "https://i.ytimg.com/vi/arfjztqdGKk/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "uMx5kLobp_s",
+          "videoId": "uMx5kLobp_s",
+          "title": "【VCR STORY】Day9｜わきを赤ちゃんで夕霧レイ絶叫→藍沢エマにより処刑開始【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-26T05:24:35+00:00",
+          "url": "https://www.youtube.com/watch?v=uMx5kLobp_s",
+          "thumbnail": "https://i.ytimg.com/vi/uMx5kLobp_s/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "q0fyZO4xNT4",
+          "videoId": "q0fyZO4xNT4",
+          "title": "【VCR STORY】バブわきをに絶叫する夕霧レイ【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T22:31:37+00:00",
+          "url": "https://www.youtube.com/watch?v=q0fyZO4xNT4",
+          "thumbnail": "https://i.ytimg.com/vi/q0fyZO4xNT4/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "DUlOEv4Md-k",
+          "videoId": "DUlOEv4Md-k",
+          "title": "【VCR STORY】ぺいんとを狙うNPC達【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T22:31:24+00:00",
+          "url": "https://www.youtube.com/watch?v=DUlOEv4Md-k",
+          "thumbnail": "https://i.ytimg.com/vi/DUlOEv4Md-k/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "NlWyZj0gLlw",
+          "videoId": "NlWyZj0gLlw",
+          "title": "【VCR STORY】コンテナ泥棒【GTA】#9",
+          "published": "2026-12-25T18:43:43+00:00",
+          "url": "https://www.youtube.com/watch?v=NlWyZj0gLlw",
+          "thumbnail": "https://i.ytimg.com/vi/NlWyZj0gLlw/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "-iPEVGTVPOk",
+          "videoId": "-iPEVGTVPOk",
+          "title": "【VCR STORY】ChroNoiR報告会【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T08:09:00+00:00",
+          "url": "https://www.youtube.com/watch?v=-iPEVGTVPOk",
+          "thumbnail": "https://i.ytimg.com/vi/-iPEVGTVPOk/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "6AgC46HTf4k",
+          "videoId": "6AgC46HTf4k",
+          "title": "【VCR STORY】リモーネ先生のプレゼント【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T08:08:46+00:00",
+          "url": "https://www.youtube.com/watch?v=6AgC46HTf4k",
+          "thumbnail": "https://i.ytimg.com/vi/6AgC46HTf4k/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "k8hW7aDaM64",
+          "videoId": "k8hW7aDaM64",
+          "title": "【VCR STORY】葛葉とりりむの声真似大会【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T08:08:34+00:00",
+          "url": "https://www.youtube.com/watch?v=k8hW7aDaM64",
+          "thumbnail": "https://i.ytimg.com/vi/k8hW7aDaM64/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "JOv0BRX3MnY",
+          "videoId": "JOv0BRX3MnY",
+          "title": "【VCR STORY】Day8｜ク　リ　ボ　ッ　チ　お　て　ん　ば　吸　血　鬼（メンヘラ）【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-25T04:38:08+00:00",
+          "url": "https://www.youtube.com/watch?v=JOv0BRX3MnY",
+          "thumbnail": "https://i.ytimg.com/vi/JOv0BRX3MnY/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "xgjd-ovKr0U",
+          "videoId": "xgjd-ovKr0U",
+          "title": "【VCR STORY】ドゥワ貨物列車【GTA】#8",
+          "published": "2026-12-24T19:51:08+00:00",
+          "url": "https://www.youtube.com/watch?v=xgjd-ovKr0U",
+          "thumbnail": "https://i.ytimg.com/vi/xgjd-ovKr0U/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "QkWdhwRRREI",
+          "videoId": "QkWdhwRRREI",
+          "title": "【VCR STORY】Day7｜Mondoのバイクを強奪した葛葉、直後に不幸が連続する【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-24T08:01:59+00:00",
+          "url": "https://www.youtube.com/watch?v=QkWdhwRRREI",
+          "thumbnail": "https://i.ytimg.com/vi/QkWdhwRRREI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "-zkF-bLn19A",
+          "videoId": "-zkF-bLn19A",
+          "title": "【VCR STORY】ジッポマン【GTA】#7",
+          "published": "2026-12-23T21:46:44+00:00",
+          "url": "https://www.youtube.com/watch?v=-zkF-bLn19A",
+          "thumbnail": "https://i.ytimg.com/vi/-zkF-bLn19A/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "ti1VjMP9i1Q",
+          "videoId": "ti1VjMP9i1Q",
+          "title": "【#にじZIPPO】ZIPPOとコラボしちゃいます【叶と】",
+          "published": "2026-12-23T13:06:59+00:00",
+          "url": "https://www.youtube.com/watch?v=ti1VjMP9i1Q",
+          "thumbnail": "https://i.ytimg.com/vi/ti1VjMP9i1Q/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "LgY6-OqTboo",
+          "videoId": "LgY6-OqTboo",
+          "title": "【VCR STORY】Day6｜かるびのギトギトカー＆葛葉・レイの危険なドライブ【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-21T03:00:18+00:00",
+          "url": "https://www.youtube.com/watch?v=LgY6-OqTboo",
+          "thumbnail": "https://i.ytimg.com/vi/LgY6-OqTboo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "piv7fJnkmI0",
+          "videoId": "piv7fJnkmI0",
+          "title": "【VCR STORY】非行場【GTA】#6",
+          "published": "2026-12-20T18:42:38+00:00",
+          "url": "https://www.youtube.com/watch?v=piv7fJnkmI0",
+          "thumbnail": "https://i.ytimg.com/vi/piv7fJnkmI0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "c05--cr4YFo",
+          "videoId": "c05--cr4YFo",
+          "title": "【VCR STORY】Day5｜今際の際、葛葉らを背負ったかるびの全力ダイブが奇跡を起こす【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-20T08:42:15+00:00",
+          "url": "https://www.youtube.com/watch?v=c05--cr4YFo",
+          "thumbnail": "https://i.ytimg.com/vi/c05--cr4YFo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "3xGbfksoM9c",
+          "videoId": "3xGbfksoM9c",
+          "title": "【VCR STORY】ナッツオイルリグ【GTA】#5",
+          "published": "2026-12-19T18:37:50+00:00",
+          "url": "https://www.youtube.com/watch?v=3xGbfksoM9c",
+          "thumbnail": "https://i.ytimg.com/vi/3xGbfksoM9c/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "cL7U5V1Z9hs",
+          "videoId": "cL7U5V1Z9hs",
+          "title": "【VCR STORY】Day4｜有能IGLの作戦で盤面を制しユニオンリベンジを果たすもその報酬金額が…！？【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-19T04:06:34+00:00",
+          "url": "https://www.youtube.com/watch?v=cL7U5V1Z9hs",
+          "thumbnail": "https://i.ytimg.com/vi/cL7U5V1Z9hs/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "W0C1FuTVgGs",
+          "videoId": "W0C1FuTVgGs",
+          "title": "【VCR STORY】びくドン界隈【GTA】#4",
+          "published": "2026-12-18T18:35:16+00:00",
+          "url": "https://www.youtube.com/watch?v=W0C1FuTVgGs",
+          "thumbnail": "https://i.ytimg.com/vi/W0C1FuTVgGs/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "IX3Xh3NM5tM",
+          "videoId": "IX3Xh3NM5tM",
+          "title": "【VCR STORY】Day3｜お肉の組で培った絆、VCR STORYで再びよみがえる【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-18T07:16:43+00:00",
+          "url": "https://www.youtube.com/watch?v=IX3Xh3NM5tM",
+          "thumbnail": "https://i.ytimg.com/vi/IX3Xh3NM5tM/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "da5mrjD3N78",
+          "videoId": "da5mrjD3N78",
+          "title": "【VCR STORY】金集め【金欠GTA】#3",
+          "published": "2026-12-17T18:37:04+00:00",
+          "url": "https://www.youtube.com/watch?v=da5mrjD3N78",
+          "thumbnail": "https://i.ytimg.com/vi/da5mrjD3N78/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "wp5dbaM_iyU",
+          "videoId": "wp5dbaM_iyU",
+          "title": "【VCR STORY】Day2｜伝説のマッチアップ再び！葛葉の冥封一閃によりザ・ポリス爆散【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-17T03:09:04+00:00",
+          "url": "https://www.youtube.com/watch?v=wp5dbaM_iyU",
+          "thumbnail": "https://i.ytimg.com/vi/wp5dbaM_iyU/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "kr47F-O9TNE",
+          "videoId": "kr47F-O9TNE",
+          "title": "【VCR STORY】Day1｜吸血鬼引きこもりニート葛葉、人生初の就職活動を経験し絶望する【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-16T09:04:13+00:00",
+          "url": "https://www.youtube.com/watch?v=kr47F-O9TNE",
+          "thumbnail": "https://i.ytimg.com/vi/kr47F-O9TNE/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "GJVxGFuESVw",
+          "videoId": "GJVxGFuESVw",
+          "title": "【#にじクアドラ】全試合接戦も一歩届かず…それでも最後まで強気を貫いたTEAM KUZUHAの集大成【葛葉/にじさんじ/切り抜き】",
+          "published": "2026-12-14T10:00:39+00:00",
+          "url": "https://www.youtube.com/watch?v=GJVxGFuESVw",
+          "thumbnail": "https://i.ytimg.com/vi/GJVxGFuESVw/hqdefault.jpg",
+          "type": "video"
+        }
+      ]
     },
     "UCgZ0pH7j6c9z-pkOG3PYw1Q": {
-      "live": [],
-      "video": [],
-      "short": [],
-      "items": []
+      "live": [
+        {
+          "id": "9-pc0ev0Ysk",
+          "videoId": "9-pc0ev0Ysk",
+          "title": "【Trees Hate You】木にいじめられます【星導ショウ/にじさんじ】",
+          "published": "2026-12-30T14:41:42+00:00",
+          "url": "https://www.youtube.com/watch?v=9-pc0ev0Ysk",
+          "thumbnail": "https://i.ytimg.com/vi/9-pc0ev0Ysk/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "q3asrIp9hPA",
+          "videoId": "q3asrIp9hPA",
+          "title": "【雑談】良いお年を 他【星導ショウ/にじさんじ】",
+          "published": "2026-12-29T13:35:54+00:00",
+          "url": "https://www.youtube.com/watch?v=q3asrIp9hPA",
+          "thumbnail": "https://i.ytimg.com/vi/q3asrIp9hPA/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "bkrcKsUk1z0",
+          "videoId": "bkrcKsUk1z0",
+          "title": "【Seven Nights Ghost 2】ギャル（幽霊）と同棲します【星導ショウ/にじさんじ】",
+          "published": "2026-12-27T15:41:24+00:00",
+          "url": "https://www.youtube.com/watch?v=bkrcKsUk1z0",
+          "thumbnail": "https://i.ytimg.com/vi/bkrcKsUk1z0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "OuX_zecrOP4",
+          "videoId": "OuX_zecrOP4",
+          "title": "【最後のエレベーター】人間だけ乗せろ【星導ショウ/にじさんじ】",
+          "published": "2026-12-23T12:52:10+00:00",
+          "url": "https://www.youtube.com/watch?v=OuX_zecrOP4",
+          "thumbnail": "https://i.ytimg.com/vi/OuX_zecrOP4/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "0SgvWl6V42Y",
+          "videoId": "0SgvWl6V42Y",
+          "title": "【LIMINOID】夢のような世界を歩きます【星導ショウ/にじさんじ】",
+          "published": "2026-12-22T14:24:51+00:00",
+          "url": "https://www.youtube.com/watch?v=0SgvWl6V42Y",
+          "thumbnail": "https://i.ytimg.com/vi/0SgvWl6V42Y/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "DTy1CZI9rSE",
+          "videoId": "DTy1CZI9rSE",
+          "title": "【Capsule Hotel | カプセルホテル】新人夜勤スタッフです【星導ショウ/にじさんじ】",
+          "published": "2026-12-20T14:58:45+00:00",
+          "url": "https://www.youtube.com/watch?v=DTy1CZI9rSE",
+          "thumbnail": "https://i.ytimg.com/vi/DTy1CZI9rSE/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "xlzBcClRb4A",
+          "videoId": "xlzBcClRb4A",
+          "title": "【マリオカート ワールド】#格付けマリカ 一流運転手です【星導ショウ/にじさんじ】",
+          "published": "2026-12-18T13:28:10+00:00",
+          "url": "https://www.youtube.com/watch?v=xlzBcClRb4A",
+          "thumbnail": "https://i.ytimg.com/vi/xlzBcClRb4A/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "QoZQGvqPzMo",
+          "videoId": "QoZQGvqPzMo",
+          "title": "【REC:REWIND】逆ループホラーってなんだ…？【星導ショウ/にじさんじ】",
+          "published": "2026-12-15T13:58:33+00:00",
+          "url": "https://www.youtube.com/watch?v=QoZQGvqPzMo",
+          "thumbnail": "https://i.ytimg.com/vi/QoZQGvqPzMo/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "DJr8boQkkqQ",
+          "videoId": "DJr8boQkkqQ",
+          "title": "【Midnight Yakiniku | 深夜焼肉】美味そうなホラーゲーム【星導ショウ/にじさんじ】",
+          "published": "2026-12-14T14:51:37+00:00",
+          "url": "https://www.youtube.com/watch?v=DJr8boQkkqQ",
+          "thumbnail": "https://i.ytimg.com/vi/DJr8boQkkqQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "Uf35CnbTaJQ",
+          "videoId": "Uf35CnbTaJQ",
+          "title": "【APEX】Day1の弟子たち＋Day1さんでFPSです【星導ショウ/にじさんじ】",
+          "published": "2026-12-13T09:23:56+00:00",
+          "url": "https://www.youtube.com/watch?v=Uf35CnbTaJQ",
+          "thumbnail": "https://i.ytimg.com/vi/Uf35CnbTaJQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "oh6NeC5FH-U",
+          "videoId": "oh6NeC5FH-U",
+          "title": "【APEX】おや！？星導ショウのようすが……！（ソロ）【星導ショウ/にじさんじ】",
+          "published": "2026-12-12T16:31:26+00:00",
+          "url": "https://www.youtube.com/watch?v=oh6NeC5FH-U",
+          "thumbnail": "https://i.ytimg.com/vi/oh6NeC5FH-U/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "J5KSFubEvqw",
+          "videoId": "J5KSFubEvqw",
+          "title": "【恐応研式 恐怖診断】オリジナルのホラゲーを作ろう【星導ショウ/にじさんじ】",
+          "published": "2026-12-08T13:52:56+00:00",
+          "url": "https://www.youtube.com/watch?v=J5KSFubEvqw",
+          "thumbnail": "https://i.ytimg.com/vi/J5KSFubEvqw/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "kRAb-zNbWZ0",
+          "videoId": "kRAb-zNbWZ0",
+          "title": "【APEX】緊急で話題のゲームをプレイさせていただきます【星導ショウ/にじさんじ】",
+          "published": "2026-12-07T19:19:32+00:00",
+          "url": "https://www.youtube.com/watch?v=kRAb-zNbWZ0",
+          "thumbnail": "https://i.ytimg.com/vi/kRAb-zNbWZ0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "ZHEQu87G_Gg",
+          "videoId": "ZHEQu87G_Gg",
+          "title": "【雑談】11月って終わった？他【星導ショウ/にじさんじ】",
+          "published": "2026-12-06T12:35:12+00:00",
+          "url": "https://www.youtube.com/watch?v=ZHEQu87G_Gg",
+          "thumbnail": "https://i.ytimg.com/vi/ZHEQu87G_Gg/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "sdi2hvbptZQ",
+          "videoId": "sdi2hvbptZQ",
+          "title": "【#にじクアドラ】TEAM KANAE 本番ヤスオいきます【星導ショウ/にじさんじ】",
+          "published": "2026-12-05T12:26:57+00:00",
+          "url": "https://www.youtube.com/watch?v=sdi2hvbptZQ",
+          "thumbnail": "https://i.ytimg.com/vi/sdi2hvbptZQ/hqdefault.jpg",
+          "type": "live"
+        }
+      ],
+      "video": [
+        {
+          "id": "KqU_w7pb8g8",
+          "videoId": "KqU_w7pb8g8",
+          "title": "【歌ってみた】アンハッピーリフレイン/星導ショウ",
+          "published": "2026-12-06T12:00:11+00:00",
+          "url": "https://www.youtube.com/watch?v=KqU_w7pb8g8",
+          "thumbnail": "https://i.ytimg.com/vi/KqU_w7pb8g8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "ThSxM-piojY",
+          "videoId": "ThSxM-piojY",
+          "title": "【歌ってみた】さよーならまたいつか！/星導ショウ",
+          "published": "2026-09-10T12:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=ThSxM-piojY",
+          "thumbnail": "https://i.ytimg.com/vi/ThSxM-piojY/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "zDLyAvDHKD8",
+          "videoId": "zDLyAvDHKD8",
+          "title": "【歌ってみた】おしゃかしゃま/星導ショウ",
+          "published": "2026-06-13T12:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=zDLyAvDHKD8",
+          "thumbnail": "https://i.ytimg.com/vi/zDLyAvDHKD8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "HehRICcs_uE",
+          "videoId": "HehRICcs_uE",
+          "title": "【歌ってみた】地球の裏/星導ショウ",
+          "published": "2025-11-12T12:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=HehRICcs_uE",
+          "thumbnail": "https://i.ytimg.com/vi/HehRICcs_uE/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "QqtBFXVtf2Y",
+          "videoId": "QqtBFXVtf2Y",
+          "title": "シビルアイ/星導ショウ",
+          "published": "2025-09-11T12:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=QqtBFXVtf2Y",
+          "thumbnail": "https://i.ytimg.com/vi/QqtBFXVtf2Y/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "RF0Bw0ezNgw",
+          "videoId": "RF0Bw0ezNgw",
+          "title": "【歌ってみた】インソムニア/星導ショウ",
+          "published": "2025-04-04T13:05:07+00:00",
+          "url": "https://www.youtube.com/watch?v=RF0Bw0ezNgw",
+          "thumbnail": "https://i.ytimg.com/vi/RF0Bw0ezNgw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "PVf04LhqXxM",
+          "videoId": "PVf04LhqXxM",
+          "title": "【歌ってみた】ギラギラ/星導ショウ",
+          "published": "2025-02-11T11:50:06+00:00",
+          "url": "https://www.youtube.com/watch?v=PVf04LhqXxM",
+          "thumbnail": "https://i.ytimg.com/vi/PVf04LhqXxM/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "aWNUR2bY8l4",
+          "videoId": "aWNUR2bY8l4",
+          "title": "【歌ってみた】Sleepwalk/星導ショウ",
+          "published": "2024-11-09T12:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=aWNUR2bY8l4",
+          "thumbnail": "https://i.ytimg.com/vi/aWNUR2bY8l4/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "5hZH3p4D3Ac",
+          "videoId": "5hZH3p4D3Ac",
+          "title": "【歌ってみた】Dec./星導ショウ",
+          "published": "2024-07-27T12:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=5hZH3p4D3Ac",
+          "thumbnail": "https://i.ytimg.com/vi/5hZH3p4D3Ac/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "YLEXroVH6-I",
+          "videoId": "YLEXroVH6-I",
+          "title": "察しの悪い鑑定士",
+          "published": "2024-04-30T13:00:36+00:00",
+          "url": "https://www.youtube.com/watch?v=YLEXroVH6-I",
+          "thumbnail": "https://i.ytimg.com/vi/YLEXroVH6-I/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "8ihRBPJ62bI",
+          "videoId": "8ihRBPJ62bI",
+          "title": "【歌ってみた】きらり/星導ショウ",
+          "published": "2024-04-26T12:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=8ihRBPJ62bI",
+          "thumbnail": "https://i.ytimg.com/vi/8ihRBPJ62bI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "fVQZeUp9jDE",
+          "videoId": "fVQZeUp9jDE",
+          "title": "【歌ってみた】恋の魔法/星導ショウ",
+          "published": "2024-02-14T12:00:08+00:00",
+          "url": "https://www.youtube.com/watch?v=fVQZeUp9jDE",
+          "thumbnail": "https://i.ytimg.com/vi/fVQZeUp9jDE/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Unyij8dnJ_M",
+          "videoId": "Unyij8dnJ_M",
+          "title": "【歌ってみた】人間みたいね/星導ショウ",
+          "published": "2023-11-22T12:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=Unyij8dnJ_M",
+          "thumbnail": "https://i.ytimg.com/vi/Unyij8dnJ_M/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "y9Q8JkJARfI",
+          "videoId": "y9Q8JkJARfI",
+          "title": "【歌ってみた】パーペキヒーロー/MECHATU-A",
+          "published": "2023-09-30T09:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=y9Q8JkJARfI",
+          "thumbnail": "https://i.ytimg.com/vi/y9Q8JkJARfI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "6_QzzNnudDc",
+          "videoId": "6_QzzNnudDc",
+          "title": "【歌ってみた】銃の部品/宇佐美リト × 星導ショウ",
+          "published": "2023-09-03T12:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=6_QzzNnudDc",
+          "thumbnail": "https://i.ytimg.com/vi/6_QzzNnudDc/hqdefault.jpg",
+          "type": "video"
+        }
+      ],
+      "short": [
+        {
+          "id": "1Tskyg1CJ18",
+          "videoId": "1Tskyg1CJ18",
+          "title": "捌 -HACHI- /星導ショウ × 緋八マナ × 小柳ロウ",
+          "published": "2026-09-29T11:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=1Tskyg1CJ18",
+          "thumbnail": "https://i.ytimg.com/vi/1Tskyg1CJ18/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "xLnPdCKU14s",
+          "videoId": "xLnPdCKU14s",
+          "title": "【不安ごと】都市伝説を読み上げる星導ショウ #にじさんじ #shorts",
+          "published": "2026-08-03T13:00:43+00:00",
+          "url": "https://www.youtube.com/watch?v=xLnPdCKU14s",
+          "thumbnail": "https://i.ytimg.com/vi/xLnPdCKU14s/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "yZEOtWX7Zg8",
+          "videoId": "yZEOtWX7Zg8",
+          "title": "【だる絡み背後霊】配慮の行き届いているゲーム #にじさんじ #星導ショウ",
+          "published": "2026-07-19T12:49:22+00:00",
+          "url": "https://www.youtube.com/watch?v=yZEOtWX7Zg8",
+          "thumbnail": "https://i.ytimg.com/vi/yZEOtWX7Zg8/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "Dn_sG8peeG4",
+          "videoId": "Dn_sG8peeG4",
+          "title": "【The Way Home】スミンかな？ #にじさんじ #星導ショウ",
+          "published": "2026-07-18T13:04:00+00:00",
+          "url": "https://www.youtube.com/watch?v=Dn_sG8peeG4",
+          "thumbnail": "https://i.ytimg.com/vi/Dn_sG8peeG4/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "728qqrb-tlw",
+          "videoId": "728qqrb-tlw",
+          "title": "【グロ注意】ヤブ医者RTA #shorts #にじさんじ #星導ショウ",
+          "published": "2026-07-12T13:34:45+00:00",
+          "url": "https://www.youtube.com/watch?v=728qqrb-tlw",
+          "thumbnail": "https://i.ytimg.com/vi/728qqrb-tlw/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "gf7_K9cFG7s",
+          "videoId": "gf7_K9cFG7s",
+          "title": "大→犬 #shorts #にじさんじ #星導ショウ",
+          "published": "2026-07-10T11:00:56+00:00",
+          "url": "https://www.youtube.com/watch?v=gf7_K9cFG7s",
+          "thumbnail": "https://i.ytimg.com/vi/gf7_K9cFG7s/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "_uwsxy8WfOc",
+          "videoId": "_uwsxy8WfOc",
+          "title": "カタカナでGOGO！ #にじさんじ #shorts #星導ショウ #漢字でgo",
+          "published": "2026-07-09T12:07:31+00:00",
+          "url": "https://www.youtube.com/watch?v=_uwsxy8WfOc",
+          "thumbnail": "https://i.ytimg.com/vi/_uwsxy8WfOc/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "vQKwcVguS1E",
+          "videoId": "vQKwcVguS1E",
+          "title": "【歌ってみた】モニタリング/星導ショウ #shorts",
+          "published": "2026-03-21T11:39:15+00:00",
+          "url": "https://www.youtube.com/watch?v=vQKwcVguS1E",
+          "thumbnail": "https://i.ytimg.com/vi/vQKwcVguS1E/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "I_7R1ExoTmc",
+          "videoId": "I_7R1ExoTmc",
+          "title": "#SitR広島 ネット配信視聴チケット好評発売中。#星導ショウ  #shorts",
+          "published": "2025-10-23T10:00:36+00:00",
+          "url": "https://www.youtube.com/watch?v=I_7R1ExoTmc",
+          "thumbnail": "https://i.ytimg.com/vi/I_7R1ExoTmc/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "H2lmmvMdoow",
+          "videoId": "H2lmmvMdoow",
+          "title": "シビルアイ/星導ショウ(3サビver.) #shorts #にじさんじ #星導ショウ #シビルアイ",
+          "published": "2025-09-17T11:00:36+00:00",
+          "url": "https://www.youtube.com/watch?v=H2lmmvMdoow",
+          "thumbnail": "https://i.ytimg.com/vi/H2lmmvMdoow/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "sacwujA247s",
+          "videoId": "sacwujA247s",
+          "title": "シビルアイ/星導ショウ(2サビver.) #shorts #にじさんじ #星導ショウ #シビルアイ",
+          "published": "2025-09-16T11:01:41+00:00",
+          "url": "https://www.youtube.com/watch?v=sacwujA247s",
+          "thumbnail": "https://i.ytimg.com/vi/sacwujA247s/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "hU74jIHmUV0",
+          "videoId": "hU74jIHmUV0",
+          "title": "シビルアイ/星導ショウ(1サビver.) #shorts #にじさんじ #星導ショウ #シビルアイ",
+          "published": "2025-09-15T11:01:15+00:00",
+          "url": "https://www.youtube.com/watch?v=hU74jIHmUV0",
+          "thumbnail": "https://i.ytimg.com/vi/hU74jIHmUV0/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "jVCUQR5-GZI",
+          "videoId": "jVCUQR5-GZI",
+          "title": "くしゃみっぽい名前の魚１選  #にじさんじ #星導ショウ #shorts #vtuber",
+          "published": "2024-12-17T12:30:40+00:00",
+          "url": "https://www.youtube.com/watch?v=jVCUQR5-GZI",
+          "thumbnail": "https://i.ytimg.com/vi/jVCUQR5-GZI/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "jkK0sNp0kOU",
+          "videoId": "jkK0sNp0kOU",
+          "title": "くしゃみっぽい名前の動物３選 #にじさんじ #星導ショウ  #vtuber #shorts",
+          "published": "2024-12-16T12:30:42+00:00",
+          "url": "https://www.youtube.com/watch?v=jkK0sNp0kOU",
+          "thumbnail": "https://i.ytimg.com/vi/jkK0sNp0kOU/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "Z2BYM6jgEqA",
+          "videoId": "Z2BYM6jgEqA",
+          "title": "やばい噛み方 #vtuber #にじさんじ #shorts #星導ショウ",
+          "published": "2024-04-08T12:00:26+00:00",
+          "url": "https://www.youtube.com/watch?v=Z2BYM6jgEqA",
+          "thumbnail": "https://i.ytimg.com/vi/Z2BYM6jgEqA/hqdefault.jpg",
+          "type": "short"
+        }
+      ],
+      "items": [
+        {
+          "id": "9-pc0ev0Ysk",
+          "videoId": "9-pc0ev0Ysk",
+          "title": "【Trees Hate You】木にいじめられます【星導ショウ/にじさんじ】",
+          "published": "2026-12-30T14:41:42+00:00",
+          "url": "https://www.youtube.com/watch?v=9-pc0ev0Ysk",
+          "thumbnail": "https://i.ytimg.com/vi/9-pc0ev0Ysk/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "q3asrIp9hPA",
+          "videoId": "q3asrIp9hPA",
+          "title": "【雑談】良いお年を 他【星導ショウ/にじさんじ】",
+          "published": "2026-12-29T13:35:54+00:00",
+          "url": "https://www.youtube.com/watch?v=q3asrIp9hPA",
+          "thumbnail": "https://i.ytimg.com/vi/q3asrIp9hPA/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "bkrcKsUk1z0",
+          "videoId": "bkrcKsUk1z0",
+          "title": "【Seven Nights Ghost 2】ギャル（幽霊）と同棲します【星導ショウ/にじさんじ】",
+          "published": "2026-12-27T15:41:24+00:00",
+          "url": "https://www.youtube.com/watch?v=bkrcKsUk1z0",
+          "thumbnail": "https://i.ytimg.com/vi/bkrcKsUk1z0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "OuX_zecrOP4",
+          "videoId": "OuX_zecrOP4",
+          "title": "【最後のエレベーター】人間だけ乗せろ【星導ショウ/にじさんじ】",
+          "published": "2026-12-23T12:52:10+00:00",
+          "url": "https://www.youtube.com/watch?v=OuX_zecrOP4",
+          "thumbnail": "https://i.ytimg.com/vi/OuX_zecrOP4/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "0SgvWl6V42Y",
+          "videoId": "0SgvWl6V42Y",
+          "title": "【LIMINOID】夢のような世界を歩きます【星導ショウ/にじさんじ】",
+          "published": "2026-12-22T14:24:51+00:00",
+          "url": "https://www.youtube.com/watch?v=0SgvWl6V42Y",
+          "thumbnail": "https://i.ytimg.com/vi/0SgvWl6V42Y/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "DTy1CZI9rSE",
+          "videoId": "DTy1CZI9rSE",
+          "title": "【Capsule Hotel | カプセルホテル】新人夜勤スタッフです【星導ショウ/にじさんじ】",
+          "published": "2026-12-20T14:58:45+00:00",
+          "url": "https://www.youtube.com/watch?v=DTy1CZI9rSE",
+          "thumbnail": "https://i.ytimg.com/vi/DTy1CZI9rSE/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "xlzBcClRb4A",
+          "videoId": "xlzBcClRb4A",
+          "title": "【マリオカート ワールド】#格付けマリカ 一流運転手です【星導ショウ/にじさんじ】",
+          "published": "2026-12-18T13:28:10+00:00",
+          "url": "https://www.youtube.com/watch?v=xlzBcClRb4A",
+          "thumbnail": "https://i.ytimg.com/vi/xlzBcClRb4A/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "QoZQGvqPzMo",
+          "videoId": "QoZQGvqPzMo",
+          "title": "【REC:REWIND】逆ループホラーってなんだ…？【星導ショウ/にじさんじ】",
+          "published": "2026-12-15T13:58:33+00:00",
+          "url": "https://www.youtube.com/watch?v=QoZQGvqPzMo",
+          "thumbnail": "https://i.ytimg.com/vi/QoZQGvqPzMo/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "DJr8boQkkqQ",
+          "videoId": "DJr8boQkkqQ",
+          "title": "【Midnight Yakiniku | 深夜焼肉】美味そうなホラーゲーム【星導ショウ/にじさんじ】",
+          "published": "2026-12-14T14:51:37+00:00",
+          "url": "https://www.youtube.com/watch?v=DJr8boQkkqQ",
+          "thumbnail": "https://i.ytimg.com/vi/DJr8boQkkqQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "Uf35CnbTaJQ",
+          "videoId": "Uf35CnbTaJQ",
+          "title": "【APEX】Day1の弟子たち＋Day1さんでFPSです【星導ショウ/にじさんじ】",
+          "published": "2026-12-13T09:23:56+00:00",
+          "url": "https://www.youtube.com/watch?v=Uf35CnbTaJQ",
+          "thumbnail": "https://i.ytimg.com/vi/Uf35CnbTaJQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "oh6NeC5FH-U",
+          "videoId": "oh6NeC5FH-U",
+          "title": "【APEX】おや！？星導ショウのようすが……！（ソロ）【星導ショウ/にじさんじ】",
+          "published": "2026-12-12T16:31:26+00:00",
+          "url": "https://www.youtube.com/watch?v=oh6NeC5FH-U",
+          "thumbnail": "https://i.ytimg.com/vi/oh6NeC5FH-U/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "J5KSFubEvqw",
+          "videoId": "J5KSFubEvqw",
+          "title": "【恐応研式 恐怖診断】オリジナルのホラゲーを作ろう【星導ショウ/にじさんじ】",
+          "published": "2026-12-08T13:52:56+00:00",
+          "url": "https://www.youtube.com/watch?v=J5KSFubEvqw",
+          "thumbnail": "https://i.ytimg.com/vi/J5KSFubEvqw/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "kRAb-zNbWZ0",
+          "videoId": "kRAb-zNbWZ0",
+          "title": "【APEX】緊急で話題のゲームをプレイさせていただきます【星導ショウ/にじさんじ】",
+          "published": "2026-12-07T19:19:32+00:00",
+          "url": "https://www.youtube.com/watch?v=kRAb-zNbWZ0",
+          "thumbnail": "https://i.ytimg.com/vi/kRAb-zNbWZ0/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "ZHEQu87G_Gg",
+          "videoId": "ZHEQu87G_Gg",
+          "title": "【雑談】11月って終わった？他【星導ショウ/にじさんじ】",
+          "published": "2026-12-06T12:35:12+00:00",
+          "url": "https://www.youtube.com/watch?v=ZHEQu87G_Gg",
+          "thumbnail": "https://i.ytimg.com/vi/ZHEQu87G_Gg/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "KqU_w7pb8g8",
+          "videoId": "KqU_w7pb8g8",
+          "title": "【歌ってみた】アンハッピーリフレイン/星導ショウ",
+          "published": "2026-12-06T12:00:11+00:00",
+          "url": "https://www.youtube.com/watch?v=KqU_w7pb8g8",
+          "thumbnail": "https://i.ytimg.com/vi/KqU_w7pb8g8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "sdi2hvbptZQ",
+          "videoId": "sdi2hvbptZQ",
+          "title": "【#にじクアドラ】TEAM KANAE 本番ヤスオいきます【星導ショウ/にじさんじ】",
+          "published": "2026-12-05T12:26:57+00:00",
+          "url": "https://www.youtube.com/watch?v=sdi2hvbptZQ",
+          "thumbnail": "https://i.ytimg.com/vi/sdi2hvbptZQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "1Tskyg1CJ18",
+          "videoId": "1Tskyg1CJ18",
+          "title": "捌 -HACHI- /星導ショウ × 緋八マナ × 小柳ロウ",
+          "published": "2026-09-29T11:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=1Tskyg1CJ18",
+          "thumbnail": "https://i.ytimg.com/vi/1Tskyg1CJ18/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "ThSxM-piojY",
+          "videoId": "ThSxM-piojY",
+          "title": "【歌ってみた】さよーならまたいつか！/星導ショウ",
+          "published": "2026-09-10T12:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=ThSxM-piojY",
+          "thumbnail": "https://i.ytimg.com/vi/ThSxM-piojY/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "xLnPdCKU14s",
+          "videoId": "xLnPdCKU14s",
+          "title": "【不安ごと】都市伝説を読み上げる星導ショウ #にじさんじ #shorts",
+          "published": "2026-08-03T13:00:43+00:00",
+          "url": "https://www.youtube.com/watch?v=xLnPdCKU14s",
+          "thumbnail": "https://i.ytimg.com/vi/xLnPdCKU14s/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "yZEOtWX7Zg8",
+          "videoId": "yZEOtWX7Zg8",
+          "title": "【だる絡み背後霊】配慮の行き届いているゲーム #にじさんじ #星導ショウ",
+          "published": "2026-07-19T12:49:22+00:00",
+          "url": "https://www.youtube.com/watch?v=yZEOtWX7Zg8",
+          "thumbnail": "https://i.ytimg.com/vi/yZEOtWX7Zg8/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "Dn_sG8peeG4",
+          "videoId": "Dn_sG8peeG4",
+          "title": "【The Way Home】スミンかな？ #にじさんじ #星導ショウ",
+          "published": "2026-07-18T13:04:00+00:00",
+          "url": "https://www.youtube.com/watch?v=Dn_sG8peeG4",
+          "thumbnail": "https://i.ytimg.com/vi/Dn_sG8peeG4/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "728qqrb-tlw",
+          "videoId": "728qqrb-tlw",
+          "title": "【グロ注意】ヤブ医者RTA #shorts #にじさんじ #星導ショウ",
+          "published": "2026-07-12T13:34:45+00:00",
+          "url": "https://www.youtube.com/watch?v=728qqrb-tlw",
+          "thumbnail": "https://i.ytimg.com/vi/728qqrb-tlw/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "gf7_K9cFG7s",
+          "videoId": "gf7_K9cFG7s",
+          "title": "大→犬 #shorts #にじさんじ #星導ショウ",
+          "published": "2026-07-10T11:00:56+00:00",
+          "url": "https://www.youtube.com/watch?v=gf7_K9cFG7s",
+          "thumbnail": "https://i.ytimg.com/vi/gf7_K9cFG7s/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "_uwsxy8WfOc",
+          "videoId": "_uwsxy8WfOc",
+          "title": "カタカナでGOGO！ #にじさんじ #shorts #星導ショウ #漢字でgo",
+          "published": "2026-07-09T12:07:31+00:00",
+          "url": "https://www.youtube.com/watch?v=_uwsxy8WfOc",
+          "thumbnail": "https://i.ytimg.com/vi/_uwsxy8WfOc/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "zDLyAvDHKD8",
+          "videoId": "zDLyAvDHKD8",
+          "title": "【歌ってみた】おしゃかしゃま/星導ショウ",
+          "published": "2026-06-13T12:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=zDLyAvDHKD8",
+          "thumbnail": "https://i.ytimg.com/vi/zDLyAvDHKD8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "vQKwcVguS1E",
+          "videoId": "vQKwcVguS1E",
+          "title": "【歌ってみた】モニタリング/星導ショウ #shorts",
+          "published": "2026-03-21T11:39:15+00:00",
+          "url": "https://www.youtube.com/watch?v=vQKwcVguS1E",
+          "thumbnail": "https://i.ytimg.com/vi/vQKwcVguS1E/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "HehRICcs_uE",
+          "videoId": "HehRICcs_uE",
+          "title": "【歌ってみた】地球の裏/星導ショウ",
+          "published": "2025-11-12T12:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=HehRICcs_uE",
+          "thumbnail": "https://i.ytimg.com/vi/HehRICcs_uE/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "I_7R1ExoTmc",
+          "videoId": "I_7R1ExoTmc",
+          "title": "#SitR広島 ネット配信視聴チケット好評発売中。#星導ショウ  #shorts",
+          "published": "2025-10-23T10:00:36+00:00",
+          "url": "https://www.youtube.com/watch?v=I_7R1ExoTmc",
+          "thumbnail": "https://i.ytimg.com/vi/I_7R1ExoTmc/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "H2lmmvMdoow",
+          "videoId": "H2lmmvMdoow",
+          "title": "シビルアイ/星導ショウ(3サビver.) #shorts #にじさんじ #星導ショウ #シビルアイ",
+          "published": "2025-09-17T11:00:36+00:00",
+          "url": "https://www.youtube.com/watch?v=H2lmmvMdoow",
+          "thumbnail": "https://i.ytimg.com/vi/H2lmmvMdoow/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "sacwujA247s",
+          "videoId": "sacwujA247s",
+          "title": "シビルアイ/星導ショウ(2サビver.) #shorts #にじさんじ #星導ショウ #シビルアイ",
+          "published": "2025-09-16T11:01:41+00:00",
+          "url": "https://www.youtube.com/watch?v=sacwujA247s",
+          "thumbnail": "https://i.ytimg.com/vi/sacwujA247s/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "hU74jIHmUV0",
+          "videoId": "hU74jIHmUV0",
+          "title": "シビルアイ/星導ショウ(1サビver.) #shorts #にじさんじ #星導ショウ #シビルアイ",
+          "published": "2025-09-15T11:01:15+00:00",
+          "url": "https://www.youtube.com/watch?v=hU74jIHmUV0",
+          "thumbnail": "https://i.ytimg.com/vi/hU74jIHmUV0/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "QqtBFXVtf2Y",
+          "videoId": "QqtBFXVtf2Y",
+          "title": "シビルアイ/星導ショウ",
+          "published": "2025-09-11T12:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=QqtBFXVtf2Y",
+          "thumbnail": "https://i.ytimg.com/vi/QqtBFXVtf2Y/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "RF0Bw0ezNgw",
+          "videoId": "RF0Bw0ezNgw",
+          "title": "【歌ってみた】インソムニア/星導ショウ",
+          "published": "2025-04-04T13:05:07+00:00",
+          "url": "https://www.youtube.com/watch?v=RF0Bw0ezNgw",
+          "thumbnail": "https://i.ytimg.com/vi/RF0Bw0ezNgw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "PVf04LhqXxM",
+          "videoId": "PVf04LhqXxM",
+          "title": "【歌ってみた】ギラギラ/星導ショウ",
+          "published": "2025-02-11T11:50:06+00:00",
+          "url": "https://www.youtube.com/watch?v=PVf04LhqXxM",
+          "thumbnail": "https://i.ytimg.com/vi/PVf04LhqXxM/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "jVCUQR5-GZI",
+          "videoId": "jVCUQR5-GZI",
+          "title": "くしゃみっぽい名前の魚１選  #にじさんじ #星導ショウ #shorts #vtuber",
+          "published": "2024-12-17T12:30:40+00:00",
+          "url": "https://www.youtube.com/watch?v=jVCUQR5-GZI",
+          "thumbnail": "https://i.ytimg.com/vi/jVCUQR5-GZI/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "jkK0sNp0kOU",
+          "videoId": "jkK0sNp0kOU",
+          "title": "くしゃみっぽい名前の動物３選 #にじさんじ #星導ショウ  #vtuber #shorts",
+          "published": "2024-12-16T12:30:42+00:00",
+          "url": "https://www.youtube.com/watch?v=jkK0sNp0kOU",
+          "thumbnail": "https://i.ytimg.com/vi/jkK0sNp0kOU/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "aWNUR2bY8l4",
+          "videoId": "aWNUR2bY8l4",
+          "title": "【歌ってみた】Sleepwalk/星導ショウ",
+          "published": "2024-11-09T12:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=aWNUR2bY8l4",
+          "thumbnail": "https://i.ytimg.com/vi/aWNUR2bY8l4/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "5hZH3p4D3Ac",
+          "videoId": "5hZH3p4D3Ac",
+          "title": "【歌ってみた】Dec./星導ショウ",
+          "published": "2024-07-27T12:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=5hZH3p4D3Ac",
+          "thumbnail": "https://i.ytimg.com/vi/5hZH3p4D3Ac/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "YLEXroVH6-I",
+          "videoId": "YLEXroVH6-I",
+          "title": "察しの悪い鑑定士",
+          "published": "2024-04-30T13:00:36+00:00",
+          "url": "https://www.youtube.com/watch?v=YLEXroVH6-I",
+          "thumbnail": "https://i.ytimg.com/vi/YLEXroVH6-I/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "8ihRBPJ62bI",
+          "videoId": "8ihRBPJ62bI",
+          "title": "【歌ってみた】きらり/星導ショウ",
+          "published": "2024-04-26T12:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=8ihRBPJ62bI",
+          "thumbnail": "https://i.ytimg.com/vi/8ihRBPJ62bI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Z2BYM6jgEqA",
+          "videoId": "Z2BYM6jgEqA",
+          "title": "やばい噛み方 #vtuber #にじさんじ #shorts #星導ショウ",
+          "published": "2024-04-08T12:00:26+00:00",
+          "url": "https://www.youtube.com/watch?v=Z2BYM6jgEqA",
+          "thumbnail": "https://i.ytimg.com/vi/Z2BYM6jgEqA/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "fVQZeUp9jDE",
+          "videoId": "fVQZeUp9jDE",
+          "title": "【歌ってみた】恋の魔法/星導ショウ",
+          "published": "2024-02-14T12:00:08+00:00",
+          "url": "https://www.youtube.com/watch?v=fVQZeUp9jDE",
+          "thumbnail": "https://i.ytimg.com/vi/fVQZeUp9jDE/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Unyij8dnJ_M",
+          "videoId": "Unyij8dnJ_M",
+          "title": "【歌ってみた】人間みたいね/星導ショウ",
+          "published": "2023-11-22T12:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=Unyij8dnJ_M",
+          "thumbnail": "https://i.ytimg.com/vi/Unyij8dnJ_M/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "y9Q8JkJARfI",
+          "videoId": "y9Q8JkJARfI",
+          "title": "【歌ってみた】パーペキヒーロー/MECHATU-A",
+          "published": "2023-09-30T09:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=y9Q8JkJARfI",
+          "thumbnail": "https://i.ytimg.com/vi/y9Q8JkJARfI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "6_QzzNnudDc",
+          "videoId": "6_QzzNnudDc",
+          "title": "【歌ってみた】銃の部品/宇佐美リト × 星導ショウ",
+          "published": "2023-09-03T12:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=6_QzzNnudDc",
+          "thumbnail": "https://i.ytimg.com/vi/6_QzzNnudDc/hqdefault.jpg",
+          "type": "video"
+        }
+      ]
     },
     "UCqc7_so3xdZJnSlfDjphwpg": {
-      "live": [],
-      "video": [],
-      "short": [],
-      "items": []
+      "live": [
+        {
+          "id": "n7dEvT4Fx8M",
+          "videoId": "n7dEvT4Fx8M",
+          "title": "【リネージュ クラシック】新作MMORPGを教えてもらう　w/yukishiroコーチ,Cpt,kinako",
+          "published": "2026-12-04T12:07:23+00:00",
+          "url": "https://www.youtube.com/watch?v=n7dEvT4Fx8M",
+          "thumbnail": "https://i.ytimg.com/vi/n7dEvT4Fx8M/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "sL2W6qzk0ss",
+          "videoId": "sL2W6qzk0ss",
+          "title": "necesse#1",
+          "published": "2026-03-09T12:13:10+00:00",
+          "url": "https://www.youtube.com/watch?v=sL2W6qzk0ss",
+          "thumbnail": "https://i.ytimg.com/vi/sL2W6qzk0ss/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "38H8U3i7vfY",
+          "videoId": "38H8U3i7vfY",
+          "title": "ソニックレーシング クロスワールド#PR",
+          "published": "2026-02-28T08:58:33+00:00",
+          "url": "https://www.youtube.com/watch?v=38H8U3i7vfY",
+          "thumbnail": "https://i.ytimg.com/vi/38H8U3i7vfY/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "nqZqUHR7iTQ",
+          "videoId": "nqZqUHR7iTQ",
+          "title": "o",
+          "published": "2026-01-14T13:53:27+00:00",
+          "url": "https://www.youtube.com/watch?v=nqZqUHR7iTQ",
+          "thumbnail": "https://i.ytimg.com/vi/nqZqUHR7iTQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "Up5cHlmTUhs",
+          "videoId": "Up5cHlmTUhs",
+          "title": "「#RiotGamesONE2025」「#ライアットクアドラスロン」day3",
+          "published": "2025-12-07T07:37:29+00:00",
+          "url": "https://www.youtube.com/watch?v=Up5cHlmTUhs",
+          "thumbnail": "https://i.ytimg.com/vi/Up5cHlmTUhs/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "mY3_l1Wf9Rw",
+          "videoId": "mY3_l1Wf9Rw",
+          "title": "「#RiotGamesONE2025」「#ライアットクアドラスロン」",
+          "published": "2025-12-05T13:34:51+00:00",
+          "url": "https://www.youtube.com/watch?v=mY3_l1Wf9Rw",
+          "thumbnail": "https://i.ytimg.com/vi/mY3_l1Wf9Rw/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "ijsHHkzXG9s",
+          "videoId": "ijsHHkzXG9s",
+          "title": "「#RiotGamesONE2025」「#ライアットクアドラスロン」",
+          "published": "2025-12-03T11:12:30+00:00",
+          "url": "https://www.youtube.com/watch?v=ijsHHkzXG9s",
+          "thumbnail": "https://i.ytimg.com/vi/ijsHHkzXG9s/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "SLYooyyPtjs",
+          "videoId": "SLYooyyPtjs",
+          "title": "「#RiotGamesONE2025」「#ライアットクアドラスロン」",
+          "published": "2025-12-03T10:04:19+00:00",
+          "url": "https://www.youtube.com/watch?v=SLYooyyPtjs",
+          "thumbnail": "https://i.ytimg.com/vi/SLYooyyPtjs/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "mDTmcExfoNg",
+          "videoId": "mDTmcExfoNg",
+          "title": "スカーミッシュトーナメント",
+          "published": "2025-11-15T15:19:01+00:00",
+          "url": "https://www.youtube.com/watch?v=mDTmcExfoNg",
+          "thumbnail": "https://i.ytimg.com/vi/mDTmcExfoNg/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "PHoRBAZ7Vpk",
+          "videoId": "PHoRBAZ7Vpk",
+          "title": "a",
+          "published": "2025-11-14T16:20:56+00:00",
+          "url": "https://www.youtube.com/watch?v=PHoRBAZ7Vpk",
+          "thumbnail": "https://i.ytimg.com/vi/PHoRBAZ7Vpk/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "EueRvJXqeic",
+          "videoId": "EueRvJXqeic",
+          "title": "デルタフォース #PR",
+          "published": "2025-09-21T11:05:34+00:00",
+          "url": "https://www.youtube.com/watch?v=EueRvJXqeic",
+          "thumbnail": "https://i.ytimg.com/vi/EueRvJXqeic/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "D4KHxCOFO-8",
+          "videoId": "D4KHxCOFO-8",
+          "title": "rank yaru#PR #SUPERVIVEpartner",
+          "published": "2025-08-29T14:02:02+00:00",
+          "url": "https://www.youtube.com/watch?v=D4KHxCOFO-8",
+          "thumbnail": "https://i.ytimg.com/vi/D4KHxCOFO-8/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "rhSYC9P_gJM",
+          "videoId": "rhSYC9P_gJM",
+          "title": "いまから SUPERVIVE #PR #SUPERVIVEpartner",
+          "published": "2025-08-27T13:57:07+00:00",
+          "url": "https://www.youtube.com/watch?v=rhSYC9P_gJM",
+          "thumbnail": "https://i.ytimg.com/vi/rhSYC9P_gJM/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "jh88DNPhH-E",
+          "videoId": "jh88DNPhH-E",
+          "title": "#PR SUPERVIVEyarimasu #SUPERVIVEpartner",
+          "published": "2025-08-17T12:00:22+00:00",
+          "url": "https://www.youtube.com/watch?v=jh88DNPhH-E",
+          "thumbnail": "https://i.ytimg.com/vi/jh88DNPhH-E/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "tUT8kyxYtPQ",
+          "videoId": "tUT8kyxYtPQ",
+          "title": "#madtown",
+          "published": "2025-06-27T11:22:33+00:00",
+          "url": "https://www.youtube.com/watch?v=tUT8kyxYtPQ",
+          "thumbnail": "https://i.ytimg.com/vi/tUT8kyxYtPQ/hqdefault.jpg",
+          "type": "live"
+        }
+      ],
+      "video": [
+        {
+          "id": "UXAFYcw5Mn8",
+          "videoId": "UXAFYcw5Mn8",
+          "title": "いろんな人から金回収してたら、KR勢だけ理由も聞かずに二言返事で貸してくれた【VCR STORY/GTA5】",
+          "published": "2026-12-31T07:28:47+00:00",
+          "url": "https://www.youtube.com/watch?v=UXAFYcw5Mn8",
+          "thumbnail": "https://i.ytimg.com/vi/UXAFYcw5Mn8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "SSPWT69GP3I",
+          "videoId": "SSPWT69GP3I",
+          "title": "怪盗キッドなりきり犯罪に参加するも最後にはマジレスするMondo【VCR STORY/GTA5】",
+          "published": "2026-12-30T06:41:11+00:00",
+          "url": "https://www.youtube.com/watch?v=SSPWT69GP3I",
+          "thumbnail": "https://i.ytimg.com/vi/SSPWT69GP3I/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "XxqXBQmg_p4",
+          "videoId": "XxqXBQmg_p4",
+          "title": "エビオが披露した韓国語が親の悪口だと嘘をつき焦らせるMondo【VCR STORY/GTA5】",
+          "published": "2026-12-29T03:11:21+00:00",
+          "url": "https://www.youtube.com/watch?v=XxqXBQmg_p4",
+          "thumbnail": "https://i.ytimg.com/vi/XxqXBQmg_p4/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "0ckP-aXWeGo",
+          "videoId": "0ckP-aXWeGo",
+          "title": "大型成功0のピンクギャングによるパシフィック銀行強盗をウォチパしながらガチ解説するMondo【VCR STORY/GTA5】",
+          "published": "2026-12-28T07:16:30+00:00",
+          "url": "https://www.youtube.com/watch?v=0ckP-aXWeGo",
+          "thumbnail": "https://i.ytimg.com/vi/0ckP-aXWeGo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "HJUb2eP1xOI",
+          "videoId": "HJUb2eP1xOI",
+          "title": "貨物船攻略のために20台のバイクを投入するMondo【VCR STORY/GTA5】",
+          "published": "2026-12-27T06:50:03+00:00",
+          "url": "https://www.youtube.com/watch?v=HJUb2eP1xOI",
+          "thumbnail": "https://i.ytimg.com/vi/HJUb2eP1xOI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "MQUfa0JTmwU",
+          "videoId": "MQUfa0JTmwU",
+          "title": "ひなーのの前でらっだぁを傭兵に誘ったら…【VCR STORY/GTA5】",
+          "published": "2026-12-26T06:36:41+00:00",
+          "url": "https://www.youtube.com/watch?v=MQUfa0JTmwU",
+          "thumbnail": "https://i.ytimg.com/vi/MQUfa0JTmwU/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "UlnDqplyUsw",
+          "videoId": "UlnDqplyUsw",
+          "title": "ついにSellyを傭兵に誘うことができ、パシフィック銀行強盗に完全勝利するSHENRIR【VCR STORY/GTA5】",
+          "published": "2026-12-25T07:36:20+00:00",
+          "url": "https://www.youtube.com/watch?v=UlnDqplyUsw",
+          "thumbnail": "https://i.ytimg.com/vi/UlnDqplyUsw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "eaXyiznxxUo",
+          "videoId": "eaXyiznxxUo",
+          "title": "怖いもの知らずの葛葉がMondoのバイクを奪って逃走した結果…【VCR STORY/GTA5】",
+          "published": "2026-12-24T07:53:56+00:00",
+          "url": "https://www.youtube.com/watch?v=eaXyiznxxUo",
+          "thumbnail": "https://i.ytimg.com/vi/eaXyiznxxUo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "LmkwOjPYUhQ",
+          "videoId": "LmkwOjPYUhQ",
+          "title": "【大型客船強盗】船内壊滅からの完全勝利を収めるShenrir【VCR STORY/GTA5】",
+          "published": "2026-12-21T09:18:39+00:00",
+          "url": "https://www.youtube.com/watch?v=LmkwOjPYUhQ",
+          "thumbnail": "https://i.ytimg.com/vi/LmkwOjPYUhQ/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "PqbnUJqIf5E",
+          "videoId": "PqbnUJqIf5E",
+          "title": "りりむからブレキルに挑戦させたことを感謝されるMondo【VCR STORY/GTA5】",
+          "published": "2026-12-20T03:01:57+00:00",
+          "url": "https://www.youtube.com/watch?v=PqbnUJqIf5E",
+          "thumbnail": "https://i.ytimg.com/vi/PqbnUJqIf5E/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "NiYU8cGkQvg",
+          "videoId": "NiYU8cGkQvg",
+          "title": "【前代未聞】パトカー15台とチェイスすることになったMondo【VCR STORY/GTA5】",
+          "published": "2026-12-19T07:05:46+00:00",
+          "url": "https://www.youtube.com/watch?v=NiYU8cGkQvg",
+          "thumbnail": "https://i.ytimg.com/vi/NiYU8cGkQvg/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "cvtALwVqBp8",
+          "videoId": "cvtALwVqBp8",
+          "title": "ヘリを爆破させた葛葉に早口で畳み掛けるMondo【VCR STORY/GTA5】",
+          "published": "2026-12-18T07:15:49+00:00",
+          "url": "https://www.youtube.com/watch?v=cvtALwVqBp8",
+          "thumbnail": "https://i.ytimg.com/vi/cvtALwVqBp8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "rqDF616lJ1w",
+          "videoId": "rqDF616lJ1w",
+          "title": "いつもの煽りチェイスをしながら逃げ切ろうとするがついに捕まってしまうMondo【VCR STORY/GTA5】",
+          "published": "2026-12-17T04:27:58+00:00",
+          "url": "https://www.youtube.com/watch?v=rqDF616lJ1w",
+          "thumbnail": "https://i.ytimg.com/vi/rqDF616lJ1w/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "E6GzE41t3i0",
+          "videoId": "E6GzE41t3i0",
+          "title": "熟考に熟考を重ねギャングに入ることを決めたMondo【VCR STORY/GTA5】",
+          "published": "2026-12-16T07:51:56+00:00",
+          "url": "https://www.youtube.com/watch?v=E6GzE41t3i0",
+          "thumbnail": "https://i.ytimg.com/vi/E6GzE41t3i0/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Ag-85gzjYWo",
+          "videoId": "Ag-85gzjYWo",
+          "title": "らっだぁの登場にテンションが上がって煽り散らかすMondo【VCR STORY/GTA5】",
+          "published": "2026-12-15T02:00:32+00:00",
+          "url": "https://www.youtube.com/watch?v=Ag-85gzjYWo",
+          "thumbnail": "https://i.ytimg.com/vi/Ag-85gzjYWo/hqdefault.jpg",
+          "type": "video"
+        }
+      ],
+      "short": [
+        {
+          "id": "zery4c4EAOA",
+          "videoId": "zery4c4EAOA",
+          "title": "ラスチャレイージーでした #shorts",
+          "published": "2023-08-22T10:00:46+00:00",
+          "url": "https://www.youtube.com/watch?v=zery4c4EAOA",
+          "thumbnail": "https://i.ytimg.com/vi/zery4c4EAOA/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "KyIJS8BZ08Q",
+          "videoId": "KyIJS8BZ08Q",
+          "title": "目の前でいきなり服を脱ぎ出すあかりんさんに焦るMondo #shorts 【VCRGTA/スト鯖】",
+          "published": "2023-07-29T12:03:31+00:00",
+          "url": "https://www.youtube.com/watch?v=KyIJS8BZ08Q",
+          "thumbnail": "https://i.ytimg.com/vi/KyIJS8BZ08Q/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "gCSj2OOZIDo",
+          "videoId": "gCSj2OOZIDo",
+          "title": "マドマギウルトが強すぎて笑うしかないw #shorts 【Apex/エーペックス】",
+          "published": "2023-02-12T13:00:33+00:00",
+          "url": "https://www.youtube.com/watch?v=gCSj2OOZIDo",
+          "thumbnail": "https://i.ytimg.com/vi/gCSj2OOZIDo/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "YxPBwAQirzs",
+          "videoId": "YxPBwAQirzs",
+          "title": "韓国人がLOL強い理由 #shorts",
+          "published": "2023-02-12T03:00:14+00:00",
+          "url": "https://www.youtube.com/watch?v=YxPBwAQirzs",
+          "thumbnail": "https://i.ytimg.com/vi/YxPBwAQirzs/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "CQdS44XQc7U",
+          "videoId": "CQdS44XQc7U",
+          "title": "Mondoには彼女ができないと決めつけるウォッカ #shorts",
+          "published": "2023-02-11T13:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=CQdS44XQc7U",
+          "thumbnail": "https://i.ytimg.com/vi/CQdS44XQc7U/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "B13JwRAoUBw",
+          "videoId": "B13JwRAoUBw",
+          "title": "ウォッカに悪口を言わせて楽しむ韓国人2人 #shorts",
+          "published": "2023-02-11T03:00:04+00:00",
+          "url": "https://www.youtube.com/watch?v=B13JwRAoUBw",
+          "thumbnail": "https://i.ytimg.com/vi/B13JwRAoUBw/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "IVGn6xfzjqc",
+          "videoId": "IVGn6xfzjqc",
+          "title": "配信中にZederの同棲をバラすMondo #shorts",
+          "published": "2023-02-10T10:23:41+00:00",
+          "url": "https://www.youtube.com/watch?v=IVGn6xfzjqc",
+          "thumbnail": "https://i.ytimg.com/vi/IVGn6xfzjqc/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "rtVWapSiSP4",
+          "videoId": "rtVWapSiSP4",
+          "title": "バンガとデジスコ強すぎたw w w #shorts【エーペックス/APEX】",
+          "published": "2022-09-02T08:01:05+00:00",
+          "url": "https://www.youtube.com/watch?v=rtVWapSiSP4",
+          "thumbnail": "https://i.ytimg.com/vi/rtVWapSiSP4/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "5I9bCaJnkLw",
+          "videoId": "5I9bCaJnkLw",
+          "title": "test2",
+          "published": "2022-05-27T15:00:16+00:00",
+          "url": "https://www.youtube.com/watch?v=5I9bCaJnkLw",
+          "thumbnail": "https://i.ytimg.com/vi/5I9bCaJnkLw/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "S2fvEI5ZuK4",
+          "videoId": "S2fvEI5ZuK4",
+          "title": "入国審査で一発アウトの返答をしようとするMondo #Shorts",
+          "published": "2022-03-23T12:05:45+00:00",
+          "url": "https://www.youtube.com/watch?v=S2fvEI5ZuK4",
+          "thumbnail": "https://i.ytimg.com/vi/S2fvEI5ZuK4/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "SqeHe1viVP0",
+          "videoId": "SqeHe1viVP0",
+          "title": "いい感じに勝った試合で振り分けられたランクに納得がいかないMondo【Valorant/ヴァロラント】",
+          "published": "2022-03-01T12:43:40+00:00",
+          "url": "https://www.youtube.com/watch?v=SqeHe1viVP0",
+          "thumbnail": "https://i.ytimg.com/vi/SqeHe1viVP0/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "iNKfXNWoWfE",
+          "videoId": "iNKfXNWoWfE",
+          "title": "久しぶりのApexでエイムが心配なMondo #Shorts【エーペックス/APEX】",
+          "published": "2022-02-25T13:00:23+00:00",
+          "url": "https://www.youtube.com/watch?v=iNKfXNWoWfE",
+          "thumbnail": "https://i.ytimg.com/vi/iNKfXNWoWfE/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "XWkELfn8X4c",
+          "videoId": "XWkELfn8X4c",
+          "title": "新モード\"コントロール\"を試したMondoの評価は？【エーペックス/APEX】",
+          "published": "2022-02-17T12:00:15+00:00",
+          "url": "https://www.youtube.com/watch?v=XWkELfn8X4c",
+          "thumbnail": "https://i.ytimg.com/vi/XWkELfn8X4c/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "lq4UA3ms4kw",
+          "videoId": "lq4UA3ms4kw",
+          "title": "渋谷ハルが美味すぎた #Shorts【エーペックス/APEX】",
+          "published": "2022-02-09T11:20:17+00:00",
+          "url": "https://www.youtube.com/watch?v=lq4UA3ms4kw",
+          "thumbnail": "https://i.ytimg.com/vi/lq4UA3ms4kw/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "F1882GzK7bk",
+          "videoId": "F1882GzK7bk",
+          "title": "ホラー？化け物と戦うMondo #Shorts",
+          "published": "2022-02-08T12:18:30+00:00",
+          "url": "https://www.youtube.com/watch?v=F1882GzK7bk",
+          "thumbnail": "https://i.ytimg.com/vi/F1882GzK7bk/hqdefault.jpg",
+          "type": "short"
+        }
+      ],
+      "items": [
+        {
+          "id": "UXAFYcw5Mn8",
+          "videoId": "UXAFYcw5Mn8",
+          "title": "いろんな人から金回収してたら、KR勢だけ理由も聞かずに二言返事で貸してくれた【VCR STORY/GTA5】",
+          "published": "2026-12-31T07:28:47+00:00",
+          "url": "https://www.youtube.com/watch?v=UXAFYcw5Mn8",
+          "thumbnail": "https://i.ytimg.com/vi/UXAFYcw5Mn8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "SSPWT69GP3I",
+          "videoId": "SSPWT69GP3I",
+          "title": "怪盗キッドなりきり犯罪に参加するも最後にはマジレスするMondo【VCR STORY/GTA5】",
+          "published": "2026-12-30T06:41:11+00:00",
+          "url": "https://www.youtube.com/watch?v=SSPWT69GP3I",
+          "thumbnail": "https://i.ytimg.com/vi/SSPWT69GP3I/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "XxqXBQmg_p4",
+          "videoId": "XxqXBQmg_p4",
+          "title": "エビオが披露した韓国語が親の悪口だと嘘をつき焦らせるMondo【VCR STORY/GTA5】",
+          "published": "2026-12-29T03:11:21+00:00",
+          "url": "https://www.youtube.com/watch?v=XxqXBQmg_p4",
+          "thumbnail": "https://i.ytimg.com/vi/XxqXBQmg_p4/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "0ckP-aXWeGo",
+          "videoId": "0ckP-aXWeGo",
+          "title": "大型成功0のピンクギャングによるパシフィック銀行強盗をウォチパしながらガチ解説するMondo【VCR STORY/GTA5】",
+          "published": "2026-12-28T07:16:30+00:00",
+          "url": "https://www.youtube.com/watch?v=0ckP-aXWeGo",
+          "thumbnail": "https://i.ytimg.com/vi/0ckP-aXWeGo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "HJUb2eP1xOI",
+          "videoId": "HJUb2eP1xOI",
+          "title": "貨物船攻略のために20台のバイクを投入するMondo【VCR STORY/GTA5】",
+          "published": "2026-12-27T06:50:03+00:00",
+          "url": "https://www.youtube.com/watch?v=HJUb2eP1xOI",
+          "thumbnail": "https://i.ytimg.com/vi/HJUb2eP1xOI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "MQUfa0JTmwU",
+          "videoId": "MQUfa0JTmwU",
+          "title": "ひなーのの前でらっだぁを傭兵に誘ったら…【VCR STORY/GTA5】",
+          "published": "2026-12-26T06:36:41+00:00",
+          "url": "https://www.youtube.com/watch?v=MQUfa0JTmwU",
+          "thumbnail": "https://i.ytimg.com/vi/MQUfa0JTmwU/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "UlnDqplyUsw",
+          "videoId": "UlnDqplyUsw",
+          "title": "ついにSellyを傭兵に誘うことができ、パシフィック銀行強盗に完全勝利するSHENRIR【VCR STORY/GTA5】",
+          "published": "2026-12-25T07:36:20+00:00",
+          "url": "https://www.youtube.com/watch?v=UlnDqplyUsw",
+          "thumbnail": "https://i.ytimg.com/vi/UlnDqplyUsw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "eaXyiznxxUo",
+          "videoId": "eaXyiznxxUo",
+          "title": "怖いもの知らずの葛葉がMondoのバイクを奪って逃走した結果…【VCR STORY/GTA5】",
+          "published": "2026-12-24T07:53:56+00:00",
+          "url": "https://www.youtube.com/watch?v=eaXyiznxxUo",
+          "thumbnail": "https://i.ytimg.com/vi/eaXyiznxxUo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "LmkwOjPYUhQ",
+          "videoId": "LmkwOjPYUhQ",
+          "title": "【大型客船強盗】船内壊滅からの完全勝利を収めるShenrir【VCR STORY/GTA5】",
+          "published": "2026-12-21T09:18:39+00:00",
+          "url": "https://www.youtube.com/watch?v=LmkwOjPYUhQ",
+          "thumbnail": "https://i.ytimg.com/vi/LmkwOjPYUhQ/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "PqbnUJqIf5E",
+          "videoId": "PqbnUJqIf5E",
+          "title": "りりむからブレキルに挑戦させたことを感謝されるMondo【VCR STORY/GTA5】",
+          "published": "2026-12-20T03:01:57+00:00",
+          "url": "https://www.youtube.com/watch?v=PqbnUJqIf5E",
+          "thumbnail": "https://i.ytimg.com/vi/PqbnUJqIf5E/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "NiYU8cGkQvg",
+          "videoId": "NiYU8cGkQvg",
+          "title": "【前代未聞】パトカー15台とチェイスすることになったMondo【VCR STORY/GTA5】",
+          "published": "2026-12-19T07:05:46+00:00",
+          "url": "https://www.youtube.com/watch?v=NiYU8cGkQvg",
+          "thumbnail": "https://i.ytimg.com/vi/NiYU8cGkQvg/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "cvtALwVqBp8",
+          "videoId": "cvtALwVqBp8",
+          "title": "ヘリを爆破させた葛葉に早口で畳み掛けるMondo【VCR STORY/GTA5】",
+          "published": "2026-12-18T07:15:49+00:00",
+          "url": "https://www.youtube.com/watch?v=cvtALwVqBp8",
+          "thumbnail": "https://i.ytimg.com/vi/cvtALwVqBp8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "rqDF616lJ1w",
+          "videoId": "rqDF616lJ1w",
+          "title": "いつもの煽りチェイスをしながら逃げ切ろうとするがついに捕まってしまうMondo【VCR STORY/GTA5】",
+          "published": "2026-12-17T04:27:58+00:00",
+          "url": "https://www.youtube.com/watch?v=rqDF616lJ1w",
+          "thumbnail": "https://i.ytimg.com/vi/rqDF616lJ1w/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "E6GzE41t3i0",
+          "videoId": "E6GzE41t3i0",
+          "title": "熟考に熟考を重ねギャングに入ることを決めたMondo【VCR STORY/GTA5】",
+          "published": "2026-12-16T07:51:56+00:00",
+          "url": "https://www.youtube.com/watch?v=E6GzE41t3i0",
+          "thumbnail": "https://i.ytimg.com/vi/E6GzE41t3i0/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Ag-85gzjYWo",
+          "videoId": "Ag-85gzjYWo",
+          "title": "らっだぁの登場にテンションが上がって煽り散らかすMondo【VCR STORY/GTA5】",
+          "published": "2026-12-15T02:00:32+00:00",
+          "url": "https://www.youtube.com/watch?v=Ag-85gzjYWo",
+          "thumbnail": "https://i.ytimg.com/vi/Ag-85gzjYWo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "n7dEvT4Fx8M",
+          "videoId": "n7dEvT4Fx8M",
+          "title": "【リネージュ クラシック】新作MMORPGを教えてもらう　w/yukishiroコーチ,Cpt,kinako",
+          "published": "2026-12-04T12:07:23+00:00",
+          "url": "https://www.youtube.com/watch?v=n7dEvT4Fx8M",
+          "thumbnail": "https://i.ytimg.com/vi/n7dEvT4Fx8M/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "sL2W6qzk0ss",
+          "videoId": "sL2W6qzk0ss",
+          "title": "necesse#1",
+          "published": "2026-03-09T12:13:10+00:00",
+          "url": "https://www.youtube.com/watch?v=sL2W6qzk0ss",
+          "thumbnail": "https://i.ytimg.com/vi/sL2W6qzk0ss/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "38H8U3i7vfY",
+          "videoId": "38H8U3i7vfY",
+          "title": "ソニックレーシング クロスワールド#PR",
+          "published": "2026-02-28T08:58:33+00:00",
+          "url": "https://www.youtube.com/watch?v=38H8U3i7vfY",
+          "thumbnail": "https://i.ytimg.com/vi/38H8U3i7vfY/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "nqZqUHR7iTQ",
+          "videoId": "nqZqUHR7iTQ",
+          "title": "o",
+          "published": "2026-01-14T13:53:27+00:00",
+          "url": "https://www.youtube.com/watch?v=nqZqUHR7iTQ",
+          "thumbnail": "https://i.ytimg.com/vi/nqZqUHR7iTQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "Up5cHlmTUhs",
+          "videoId": "Up5cHlmTUhs",
+          "title": "「#RiotGamesONE2025」「#ライアットクアドラスロン」day3",
+          "published": "2025-12-07T07:37:29+00:00",
+          "url": "https://www.youtube.com/watch?v=Up5cHlmTUhs",
+          "thumbnail": "https://i.ytimg.com/vi/Up5cHlmTUhs/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "mY3_l1Wf9Rw",
+          "videoId": "mY3_l1Wf9Rw",
+          "title": "「#RiotGamesONE2025」「#ライアットクアドラスロン」",
+          "published": "2025-12-05T13:34:51+00:00",
+          "url": "https://www.youtube.com/watch?v=mY3_l1Wf9Rw",
+          "thumbnail": "https://i.ytimg.com/vi/mY3_l1Wf9Rw/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "ijsHHkzXG9s",
+          "videoId": "ijsHHkzXG9s",
+          "title": "「#RiotGamesONE2025」「#ライアットクアドラスロン」",
+          "published": "2025-12-03T11:12:30+00:00",
+          "url": "https://www.youtube.com/watch?v=ijsHHkzXG9s",
+          "thumbnail": "https://i.ytimg.com/vi/ijsHHkzXG9s/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "SLYooyyPtjs",
+          "videoId": "SLYooyyPtjs",
+          "title": "「#RiotGamesONE2025」「#ライアットクアドラスロン」",
+          "published": "2025-12-03T10:04:19+00:00",
+          "url": "https://www.youtube.com/watch?v=SLYooyyPtjs",
+          "thumbnail": "https://i.ytimg.com/vi/SLYooyyPtjs/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "mDTmcExfoNg",
+          "videoId": "mDTmcExfoNg",
+          "title": "スカーミッシュトーナメント",
+          "published": "2025-11-15T15:19:01+00:00",
+          "url": "https://www.youtube.com/watch?v=mDTmcExfoNg",
+          "thumbnail": "https://i.ytimg.com/vi/mDTmcExfoNg/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "PHoRBAZ7Vpk",
+          "videoId": "PHoRBAZ7Vpk",
+          "title": "a",
+          "published": "2025-11-14T16:20:56+00:00",
+          "url": "https://www.youtube.com/watch?v=PHoRBAZ7Vpk",
+          "thumbnail": "https://i.ytimg.com/vi/PHoRBAZ7Vpk/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "EueRvJXqeic",
+          "videoId": "EueRvJXqeic",
+          "title": "デルタフォース #PR",
+          "published": "2025-09-21T11:05:34+00:00",
+          "url": "https://www.youtube.com/watch?v=EueRvJXqeic",
+          "thumbnail": "https://i.ytimg.com/vi/EueRvJXqeic/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "D4KHxCOFO-8",
+          "videoId": "D4KHxCOFO-8",
+          "title": "rank yaru#PR #SUPERVIVEpartner",
+          "published": "2025-08-29T14:02:02+00:00",
+          "url": "https://www.youtube.com/watch?v=D4KHxCOFO-8",
+          "thumbnail": "https://i.ytimg.com/vi/D4KHxCOFO-8/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "rhSYC9P_gJM",
+          "videoId": "rhSYC9P_gJM",
+          "title": "いまから SUPERVIVE #PR #SUPERVIVEpartner",
+          "published": "2025-08-27T13:57:07+00:00",
+          "url": "https://www.youtube.com/watch?v=rhSYC9P_gJM",
+          "thumbnail": "https://i.ytimg.com/vi/rhSYC9P_gJM/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "jh88DNPhH-E",
+          "videoId": "jh88DNPhH-E",
+          "title": "#PR SUPERVIVEyarimasu #SUPERVIVEpartner",
+          "published": "2025-08-17T12:00:22+00:00",
+          "url": "https://www.youtube.com/watch?v=jh88DNPhH-E",
+          "thumbnail": "https://i.ytimg.com/vi/jh88DNPhH-E/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "tUT8kyxYtPQ",
+          "videoId": "tUT8kyxYtPQ",
+          "title": "#madtown",
+          "published": "2025-06-27T11:22:33+00:00",
+          "url": "https://www.youtube.com/watch?v=tUT8kyxYtPQ",
+          "thumbnail": "https://i.ytimg.com/vi/tUT8kyxYtPQ/hqdefault.jpg",
+          "type": "live"
+        },
+        {
+          "id": "zery4c4EAOA",
+          "videoId": "zery4c4EAOA",
+          "title": "ラスチャレイージーでした #shorts",
+          "published": "2023-08-22T10:00:46+00:00",
+          "url": "https://www.youtube.com/watch?v=zery4c4EAOA",
+          "thumbnail": "https://i.ytimg.com/vi/zery4c4EAOA/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "KyIJS8BZ08Q",
+          "videoId": "KyIJS8BZ08Q",
+          "title": "目の前でいきなり服を脱ぎ出すあかりんさんに焦るMondo #shorts 【VCRGTA/スト鯖】",
+          "published": "2023-07-29T12:03:31+00:00",
+          "url": "https://www.youtube.com/watch?v=KyIJS8BZ08Q",
+          "thumbnail": "https://i.ytimg.com/vi/KyIJS8BZ08Q/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "gCSj2OOZIDo",
+          "videoId": "gCSj2OOZIDo",
+          "title": "マドマギウルトが強すぎて笑うしかないw #shorts 【Apex/エーペックス】",
+          "published": "2023-02-12T13:00:33+00:00",
+          "url": "https://www.youtube.com/watch?v=gCSj2OOZIDo",
+          "thumbnail": "https://i.ytimg.com/vi/gCSj2OOZIDo/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "YxPBwAQirzs",
+          "videoId": "YxPBwAQirzs",
+          "title": "韓国人がLOL強い理由 #shorts",
+          "published": "2023-02-12T03:00:14+00:00",
+          "url": "https://www.youtube.com/watch?v=YxPBwAQirzs",
+          "thumbnail": "https://i.ytimg.com/vi/YxPBwAQirzs/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "CQdS44XQc7U",
+          "videoId": "CQdS44XQc7U",
+          "title": "Mondoには彼女ができないと決めつけるウォッカ #shorts",
+          "published": "2023-02-11T13:00:07+00:00",
+          "url": "https://www.youtube.com/watch?v=CQdS44XQc7U",
+          "thumbnail": "https://i.ytimg.com/vi/CQdS44XQc7U/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "B13JwRAoUBw",
+          "videoId": "B13JwRAoUBw",
+          "title": "ウォッカに悪口を言わせて楽しむ韓国人2人 #shorts",
+          "published": "2023-02-11T03:00:04+00:00",
+          "url": "https://www.youtube.com/watch?v=B13JwRAoUBw",
+          "thumbnail": "https://i.ytimg.com/vi/B13JwRAoUBw/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "IVGn6xfzjqc",
+          "videoId": "IVGn6xfzjqc",
+          "title": "配信中にZederの同棲をバラすMondo #shorts",
+          "published": "2023-02-10T10:23:41+00:00",
+          "url": "https://www.youtube.com/watch?v=IVGn6xfzjqc",
+          "thumbnail": "https://i.ytimg.com/vi/IVGn6xfzjqc/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "rtVWapSiSP4",
+          "videoId": "rtVWapSiSP4",
+          "title": "バンガとデジスコ強すぎたw w w #shorts【エーペックス/APEX】",
+          "published": "2022-09-02T08:01:05+00:00",
+          "url": "https://www.youtube.com/watch?v=rtVWapSiSP4",
+          "thumbnail": "https://i.ytimg.com/vi/rtVWapSiSP4/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "5I9bCaJnkLw",
+          "videoId": "5I9bCaJnkLw",
+          "title": "test2",
+          "published": "2022-05-27T15:00:16+00:00",
+          "url": "https://www.youtube.com/watch?v=5I9bCaJnkLw",
+          "thumbnail": "https://i.ytimg.com/vi/5I9bCaJnkLw/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "S2fvEI5ZuK4",
+          "videoId": "S2fvEI5ZuK4",
+          "title": "入国審査で一発アウトの返答をしようとするMondo #Shorts",
+          "published": "2022-03-23T12:05:45+00:00",
+          "url": "https://www.youtube.com/watch?v=S2fvEI5ZuK4",
+          "thumbnail": "https://i.ytimg.com/vi/S2fvEI5ZuK4/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "SqeHe1viVP0",
+          "videoId": "SqeHe1viVP0",
+          "title": "いい感じに勝った試合で振り分けられたランクに納得がいかないMondo【Valorant/ヴァロラント】",
+          "published": "2022-03-01T12:43:40+00:00",
+          "url": "https://www.youtube.com/watch?v=SqeHe1viVP0",
+          "thumbnail": "https://i.ytimg.com/vi/SqeHe1viVP0/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "iNKfXNWoWfE",
+          "videoId": "iNKfXNWoWfE",
+          "title": "久しぶりのApexでエイムが心配なMondo #Shorts【エーペックス/APEX】",
+          "published": "2022-02-25T13:00:23+00:00",
+          "url": "https://www.youtube.com/watch?v=iNKfXNWoWfE",
+          "thumbnail": "https://i.ytimg.com/vi/iNKfXNWoWfE/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "XWkELfn8X4c",
+          "videoId": "XWkELfn8X4c",
+          "title": "新モード\"コントロール\"を試したMondoの評価は？【エーペックス/APEX】",
+          "published": "2022-02-17T12:00:15+00:00",
+          "url": "https://www.youtube.com/watch?v=XWkELfn8X4c",
+          "thumbnail": "https://i.ytimg.com/vi/XWkELfn8X4c/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "lq4UA3ms4kw",
+          "videoId": "lq4UA3ms4kw",
+          "title": "渋谷ハルが美味すぎた #Shorts【エーペックス/APEX】",
+          "published": "2022-02-09T11:20:17+00:00",
+          "url": "https://www.youtube.com/watch?v=lq4UA3ms4kw",
+          "thumbnail": "https://i.ytimg.com/vi/lq4UA3ms4kw/hqdefault.jpg",
+          "type": "short"
+        },
+        {
+          "id": "F1882GzK7bk",
+          "videoId": "F1882GzK7bk",
+          "title": "ホラー？化け物と戦うMondo #Shorts",
+          "published": "2022-02-08T12:18:30+00:00",
+          "url": "https://www.youtube.com/watch?v=F1882GzK7bk",
+          "thumbnail": "https://i.ytimg.com/vi/F1882GzK7bk/hqdefault.jpg",
+          "type": "short"
+        }
+      ]
     },
     "UCWueV72q02od55xENhVrI8g": {
-      "live": [],
-      "video": [],
+      "live": [
+        {
+          "id": "tlaSXl8fa8k",
+          "videoId": "tlaSXl8fa8k",
+          "title": "マイクラバーサス行くぞぉ～!!! 青チーム ※メンバー概要欄【minecraft】",
+          "published": "2023-05-13T13:29:14+00:00",
+          "url": "https://www.youtube.com/watch?v=tlaSXl8fa8k",
+          "thumbnail": "https://i.ytimg.com/vi/tlaSXl8fa8k/hqdefault.jpg",
+          "type": "live"
+        }
+      ],
+      "video": [
+        {
+          "id": "hq6Ur__ifB8",
+          "videoId": "hq6Ur__ifB8",
+          "title": "【#VCRSTORY】みんながロスになるくらい最高の絆で結ばれたFoxy Tempestの最終日【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-30T23:02:26+00:00",
+          "url": "https://www.youtube.com/watch?v=hq6Ur__ifB8",
+          "thumbnail": "https://i.ytimg.com/vi/hq6Ur__ifB8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "u15LbLhGzSM",
+          "videoId": "u15LbLhGzSM",
+          "title": "【#VCRSTORY】夢を乗せた激アツ脱出でユニオンヘイストに挑み、アマルの結婚式で笑いが止まらなくなるバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-30T07:00:23+00:00",
+          "url": "https://www.youtube.com/watch?v=u15LbLhGzSM",
+          "thumbnail": "https://i.ytimg.com/vi/u15LbLhGzSM/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "3gJBMw1TFFw",
+          "videoId": "3gJBMw1TFFw",
+          "title": "【#VCRSTORY】ネタで終わるつもりのアマルにガチで告白させるドッキリを仕掛けるバニラたち【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-29T07:24:26+00:00",
+          "url": "https://www.youtube.com/watch?v=3gJBMw1TFFw",
+          "thumbnail": "https://i.ytimg.com/vi/3gJBMw1TFFw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "zpoXcjNcByo",
+          "videoId": "zpoXcjNcByo",
+          "title": "【#VCRSTORY】大量の警察を掻い潜り、逃走する仲間のパシフィック銀行を神視点でお届けするバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-28T07:00:39+00:00",
+          "url": "https://www.youtube.com/watch?v=zpoXcjNcByo",
+          "thumbnail": "https://i.ytimg.com/vi/zpoXcjNcByo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "phtsQ6AN6DY",
+          "videoId": "phtsQ6AN6DY",
+          "title": "【#VCRSTORY】トラブル続きのメイズバンクで大きな罰金を食らうが、仲間との絆を再確認するバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-27T07:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=phtsQ6AN6DY",
+          "thumbnail": "https://i.ytimg.com/vi/phtsQ6AN6DY/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "AkylQ2lluZw",
+          "videoId": "AkylQ2lluZw",
+          "title": "可愛すぎるサンリオの仲間たちの世界で協力パーティを楽しむバニラたち【サンリオ パーティランド/バニラ/切り抜き】",
+          "published": "2026-12-26T12:06:48+00:00",
+          "url": "https://www.youtube.com/watch?v=AkylQ2lluZw",
+          "thumbnail": "https://i.ytimg.com/vi/AkylQ2lluZw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "ZvYcCHQKjro",
+          "videoId": "ZvYcCHQKjro",
+          "title": "【#VCRSTORY】全員が臨機応変に対応して限界に挑むサーバールーム強盗リベンジ！【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-26T07:10:09+00:00",
+          "url": "https://www.youtube.com/watch?v=ZvYcCHQKjro",
+          "thumbnail": "https://i.ytimg.com/vi/ZvYcCHQKjro/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "UKhicK7uPEE",
+          "videoId": "UKhicK7uPEE",
+          "title": "【#VCRSTORY】クリスマスなのに男だけで筋トレしながら恋バナをするバニラたち【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-25T07:00:15+00:00",
+          "url": "https://www.youtube.com/watch?v=UKhicK7uPEE",
+          "thumbnail": "https://i.ytimg.com/vi/UKhicK7uPEE/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Oo93Mk0sQMQ",
+          "videoId": "Oo93Mk0sQMQ",
+          "title": "【#VCRSTORY】初の貨物列車にも挑戦！ヘリで全てを担うオールラウンダーバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-24T07:00:32+00:00",
+          "url": "https://www.youtube.com/watch?v=Oo93Mk0sQMQ",
+          "thumbnail": "https://i.ytimg.com/vi/Oo93Mk0sQMQ/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Dl77PBFvNUw",
+          "videoId": "Dl77PBFvNUw",
+          "title": "【#VCRSTORY】サプライズでお祝いを受けて、最高の1年が始まりだしたバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-21T09:00:19+00:00",
+          "url": "https://www.youtube.com/watch?v=Dl77PBFvNUw",
+          "thumbnail": "https://i.ytimg.com/vi/Dl77PBFvNUw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "c3spE0bkmHI",
+          "videoId": "c3spE0bkmHI",
+          "title": "【#VCRSTORY】ロングチェイスを楽しんだ後に、きなこを煽り倒すバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-20T07:00:38+00:00",
+          "url": "https://www.youtube.com/watch?v=c3spE0bkmHI",
+          "thumbnail": "https://i.ytimg.com/vi/c3spE0bkmHI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "DdbfqdOe1Ok",
+          "videoId": "DdbfqdOe1Ok",
+          "title": "【#VCRSTORY】初のクルーザー強盗で大暴れするCRたち【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-19T07:11:35+00:00",
+          "url": "https://www.youtube.com/watch?v=DdbfqdOe1Ok",
+          "thumbnail": "https://i.ytimg.com/vi/DdbfqdOe1Ok/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "jE7SDeaXFVw",
+          "videoId": "jE7SDeaXFVw",
+          "title": "【#VCRSTORY】傭兵らっだぁを迎えてFoxyTempest初の飛行場襲撃に挑むバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-18T06:00:26+00:00",
+          "url": "https://www.youtube.com/watch?v=jE7SDeaXFVw",
+          "thumbnail": "https://i.ytimg.com/vi/jE7SDeaXFVw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "coHyRbT2xSY",
+          "videoId": "coHyRbT2xSY",
+          "title": "【#VCRSTORY】不服な男性陣を押し通す、女性ウケの良いバニラのギャング服【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-17T07:00:09+00:00",
+          "url": "https://www.youtube.com/watch?v=coHyRbT2xSY",
+          "thumbnail": "https://i.ytimg.com/vi/coHyRbT2xSY/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "_nMXJGkLw7o",
+          "videoId": "_nMXJGkLw7o",
+          "title": "【#VCRSTORY】警察を辞めギャングで生きる決断をするも、色々と不安が多すぎるバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-16T09:00:13+00:00",
+          "url": "https://www.youtube.com/watch?v=_nMXJGkLw7o",
+          "thumbnail": "https://i.ytimg.com/vi/_nMXJGkLw7o/hqdefault.jpg",
+          "type": "video"
+        }
+      ],
       "short": [],
-      "items": []
+      "items": [
+        {
+          "id": "hq6Ur__ifB8",
+          "videoId": "hq6Ur__ifB8",
+          "title": "【#VCRSTORY】みんながロスになるくらい最高の絆で結ばれたFoxy Tempestの最終日【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-30T23:02:26+00:00",
+          "url": "https://www.youtube.com/watch?v=hq6Ur__ifB8",
+          "thumbnail": "https://i.ytimg.com/vi/hq6Ur__ifB8/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "u15LbLhGzSM",
+          "videoId": "u15LbLhGzSM",
+          "title": "【#VCRSTORY】夢を乗せた激アツ脱出でユニオンヘイストに挑み、アマルの結婚式で笑いが止まらなくなるバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-30T07:00:23+00:00",
+          "url": "https://www.youtube.com/watch?v=u15LbLhGzSM",
+          "thumbnail": "https://i.ytimg.com/vi/u15LbLhGzSM/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "3gJBMw1TFFw",
+          "videoId": "3gJBMw1TFFw",
+          "title": "【#VCRSTORY】ネタで終わるつもりのアマルにガチで告白させるドッキリを仕掛けるバニラたち【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-29T07:24:26+00:00",
+          "url": "https://www.youtube.com/watch?v=3gJBMw1TFFw",
+          "thumbnail": "https://i.ytimg.com/vi/3gJBMw1TFFw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "zpoXcjNcByo",
+          "videoId": "zpoXcjNcByo",
+          "title": "【#VCRSTORY】大量の警察を掻い潜り、逃走する仲間のパシフィック銀行を神視点でお届けするバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-28T07:00:39+00:00",
+          "url": "https://www.youtube.com/watch?v=zpoXcjNcByo",
+          "thumbnail": "https://i.ytimg.com/vi/zpoXcjNcByo/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "phtsQ6AN6DY",
+          "videoId": "phtsQ6AN6DY",
+          "title": "【#VCRSTORY】トラブル続きのメイズバンクで大きな罰金を食らうが、仲間との絆を再確認するバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-27T07:00:10+00:00",
+          "url": "https://www.youtube.com/watch?v=phtsQ6AN6DY",
+          "thumbnail": "https://i.ytimg.com/vi/phtsQ6AN6DY/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "AkylQ2lluZw",
+          "videoId": "AkylQ2lluZw",
+          "title": "可愛すぎるサンリオの仲間たちの世界で協力パーティを楽しむバニラたち【サンリオ パーティランド/バニラ/切り抜き】",
+          "published": "2026-12-26T12:06:48+00:00",
+          "url": "https://www.youtube.com/watch?v=AkylQ2lluZw",
+          "thumbnail": "https://i.ytimg.com/vi/AkylQ2lluZw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "ZvYcCHQKjro",
+          "videoId": "ZvYcCHQKjro",
+          "title": "【#VCRSTORY】全員が臨機応変に対応して限界に挑むサーバールーム強盗リベンジ！【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-26T07:10:09+00:00",
+          "url": "https://www.youtube.com/watch?v=ZvYcCHQKjro",
+          "thumbnail": "https://i.ytimg.com/vi/ZvYcCHQKjro/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "UKhicK7uPEE",
+          "videoId": "UKhicK7uPEE",
+          "title": "【#VCRSTORY】クリスマスなのに男だけで筋トレしながら恋バナをするバニラたち【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-25T07:00:15+00:00",
+          "url": "https://www.youtube.com/watch?v=UKhicK7uPEE",
+          "thumbnail": "https://i.ytimg.com/vi/UKhicK7uPEE/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Oo93Mk0sQMQ",
+          "videoId": "Oo93Mk0sQMQ",
+          "title": "【#VCRSTORY】初の貨物列車にも挑戦！ヘリで全てを担うオールラウンダーバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-24T07:00:32+00:00",
+          "url": "https://www.youtube.com/watch?v=Oo93Mk0sQMQ",
+          "thumbnail": "https://i.ytimg.com/vi/Oo93Mk0sQMQ/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "Dl77PBFvNUw",
+          "videoId": "Dl77PBFvNUw",
+          "title": "【#VCRSTORY】サプライズでお祝いを受けて、最高の1年が始まりだしたバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-21T09:00:19+00:00",
+          "url": "https://www.youtube.com/watch?v=Dl77PBFvNUw",
+          "thumbnail": "https://i.ytimg.com/vi/Dl77PBFvNUw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "c3spE0bkmHI",
+          "videoId": "c3spE0bkmHI",
+          "title": "【#VCRSTORY】ロングチェイスを楽しんだ後に、きなこを煽り倒すバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-20T07:00:38+00:00",
+          "url": "https://www.youtube.com/watch?v=c3spE0bkmHI",
+          "thumbnail": "https://i.ytimg.com/vi/c3spE0bkmHI/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "DdbfqdOe1Ok",
+          "videoId": "DdbfqdOe1Ok",
+          "title": "【#VCRSTORY】初のクルーザー強盗で大暴れするCRたち【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-19T07:11:35+00:00",
+          "url": "https://www.youtube.com/watch?v=DdbfqdOe1Ok",
+          "thumbnail": "https://i.ytimg.com/vi/DdbfqdOe1Ok/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "jE7SDeaXFVw",
+          "videoId": "jE7SDeaXFVw",
+          "title": "【#VCRSTORY】傭兵らっだぁを迎えてFoxyTempest初の飛行場襲撃に挑むバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-18T06:00:26+00:00",
+          "url": "https://www.youtube.com/watch?v=jE7SDeaXFVw",
+          "thumbnail": "https://i.ytimg.com/vi/jE7SDeaXFVw/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "coHyRbT2xSY",
+          "videoId": "coHyRbT2xSY",
+          "title": "【#VCRSTORY】不服な男性陣を押し通す、女性ウケの良いバニラのギャング服【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-17T07:00:09+00:00",
+          "url": "https://www.youtube.com/watch?v=coHyRbT2xSY",
+          "thumbnail": "https://i.ytimg.com/vi/coHyRbT2xSY/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "_nMXJGkLw7o",
+          "videoId": "_nMXJGkLw7o",
+          "title": "【#VCRSTORY】警察を辞めギャングで生きる決断をするも、色々と不安が多すぎるバニラ【GTA5/バニラ/切り抜き】",
+          "published": "2026-12-16T09:00:13+00:00",
+          "url": "https://www.youtube.com/watch?v=_nMXJGkLw7o",
+          "thumbnail": "https://i.ytimg.com/vi/_nMXJGkLw7o/hqdefault.jpg",
+          "type": "video"
+        },
+        {
+          "id": "tlaSXl8fa8k",
+          "videoId": "tlaSXl8fa8k",
+          "title": "マイクラバーサス行くぞぉ～!!! 青チーム ※メンバー概要欄【minecraft】",
+          "published": "2023-05-13T13:29:14+00:00",
+          "url": "https://www.youtube.com/watch?v=tlaSXl8fa8k",
+          "thumbnail": "https://i.ytimg.com/vi/tlaSXl8fa8k/hqdefault.jpg",
+          "type": "live"
+        }
+      ]
     }
   }
 }
